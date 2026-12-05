@@ -179,6 +179,10 @@
       }
       .lang-switch button.active { background: var(--gold); color: #171106; }
 
+      @media (min-width: 761px) and (max-width: 1180px) {
+        nav.main-nav a { font-size: 13px; padding: 9px 7px; }
+        .brand { font-size: 22px; letter-spacing: 0.09em; }
+      }
       @media (max-width: 760px) {
         nav.main-nav { display: none; }
         .brand { font-size: 21px; letter-spacing: 0.09em; }
@@ -514,6 +518,85 @@
       .player-frame .frame-error { color: #fff; padding: 24px; margin: 0; }
       .player-meta { color: var(--ink-2); font-size: 14px; font-weight: 600; margin-top: 12px; }
       .player-meta .cat { color: var(--gold-2); }
+
+      /* --- Lecteur : scène + contrôles personnalisés --- */
+      .player-stage { position: relative; background: #000; border-radius: 10px; }
+      .player-stage .player-frame { border-radius: 10px 10px 0 0; border-bottom: 0; }
+      .player-stage:fullscreen { border-radius: 0; display: flex; flex-direction: column; }
+      .player-stage:fullscreen .player-frame { flex: 1; aspect-ratio: auto; border: 0; border-radius: 0; }
+      .player-stage:-webkit-full-screen { display: flex; flex-direction: column; }
+      .player-stage:-webkit-full-screen .player-frame { flex: 1; aspect-ratio: auto; border: 0; border-radius: 0; }
+      .player-controls { background: #101013; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; padding: 10px 12px 12px; }
+      .player-stage:fullscreen .player-controls { border: 0; border-radius: 0; }
+      .pc-progress { display: flex; align-items: center; gap: 10px; }
+      .pc-time { font-size: 12.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .pc-range { flex: 1; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 99px; background: #2c2c33; outline: none; cursor: pointer; min-width: 0; }
+      .pc-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--gold-2); border: 2px solid #0c0c0e; box-shadow: 0 0 0 1px var(--gold); cursor: pointer; }
+      .pc-range::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--gold-2); border: 2px solid #0c0c0e; cursor: pointer; }
+      .pc-bar { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+      .pc-btn {
+        appearance: none; background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink);
+        width: 42px; height: 42px; border-radius: 10px; cursor: pointer; flex: none;
+        display: inline-flex; align-items: center; justify-content: center; font-family: inherit;
+      }
+      .pc-btn:hover { border-color: var(--gold); color: var(--gold-2); }
+      .pc-btn.on { border-color: var(--gold); color: var(--gold-2); background: rgba(217,169,44,0.12); }
+      .pc-btn.wide { width: auto; padding: 0 13px; font-size: 13.5px; font-weight: 800; gap: 7px; }
+      .pc-spacer { flex: 1; }
+      .pc-field { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+      .pc-field label { font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
+      .pc-select {
+        background: #17171b; color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+        font-family: inherit; font-size: 13px; font-weight: 700; padding: 9px 7px; max-width: 138px; cursor: pointer; min-height: 42px;
+      }
+      .pc-note { margin: 9px 2px 0; font-size: 13px; font-weight: 600; color: var(--gold-2); }
+      .pc-note:empty { display: none; }
+      .player-next-card {
+        position: absolute; right: 14px; bottom: 118px; z-index: 6; max-width: min(330px, calc(100% - 28px));
+        background: rgba(12,12,15,0.96); border: 1px solid rgba(217,169,44,0.5); border-radius: 12px; padding: 14px 16px;
+        box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+      }
+      .player-next-card .pn-kicker { margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold-2); }
+      .player-next-card .pn-title { margin: 0 0 11px; font-size: 16.5px; font-weight: 800; line-height: 1.3; }
+      .player-next-card .pn-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .player-next-card .pn-count { font-weight: 800; color: var(--gold-2); }
+      .player-resume {
+        position: absolute; left: 14px; bottom: 118px; z-index: 6; max-width: min(330px, calc(100% - 28px));
+        background: rgba(12,12,15,0.96); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+        display: flex; align-items: center; gap: 10px; box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+      }
+      .player-resume p { margin: 0; font-size: 14px; font-weight: 700; flex: 1; }
+      .player-resume button {
+        appearance: none; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 8px;
+        font-family: inherit; font-size: 13px; font-weight: 800; padding: 8px 11px; cursor: pointer; flex: none; min-height: 38px;
+      }
+      .player-resume button:hover { border-color: var(--gold); color: var(--gold-2); }
+      @media (max-width: 560px) {
+        .pc-field label { display: none; }
+        .pc-select { max-width: 104px; }
+        .player-next-card, .player-resume { bottom: 168px; }
+      }
+
+      /* --- SWIFTT Originals : bande dorée sur l'accueil --- */
+      .originals-band {
+        margin: 30px 0 6px; padding: 20px 0 10px;
+        background: linear-gradient(115deg, rgba(217,169,44,0.13) 0%, rgba(217,169,44,0.03) 55%, rgba(217,169,44,0) 100%);
+        border-top: 1px solid rgba(217,169,44,0.35); border-bottom: 1px solid rgba(217,169,44,0.35);
+      }
+      .originals-band .row-head { padding: 0 20px; margin-bottom: 2px; }
+      .originals-band .row-head h2 { display: inline-flex; align-items: center; gap: 10px; }
+      .originals-band .row-head h2 svg { color: var(--gold-2); flex: none; }
+      .originals-band .row-track { padding-left: 20px; padding-right: 20px; }
+
+      /* --- Catégories : pastilles de genres --- */
+      .cat-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+      .cat-chip {
+        appearance: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+        border-radius: 999px; padding: 12px 18px; font-family: inherit; font-size: 15px; font-weight: 800;
+        cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 48px;
+      }
+      .cat-chip:hover { border-color: var(--gold); color: var(--gold-2); }
+      .cat-chip .cc-count { font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
 
       /* ================= ADMIN ================= */
       .admin-overlay {
@@ -1062,9 +1145,11 @@
       <a class="brand" href="#top" data-i18n-aria="brand_home">SWIFTT <span class="b-gold">FLIX</span></a>
       <nav class="main-nav" data-i18n-aria="nav_label">
         <a href="#top" data-i18n="nav_home">Accueil</a>
-        <a href="#catalogue" data-i18n="nav_catalog">Catalogue</a>
-        <a href="#series-ia" data-i18n="nav_series">Séries IA</a>
-        <a href="#" class="discover-open" data-i18n="nav_discover">Découvrir</a>
+        <a href="#" class="space-open" data-space="films" data-i18n="nav_films">Films</a>
+        <a href="#" class="space-open" data-space="series" data-i18n="nav_series_label">Séries</a>
+        <a href="#" class="space-open" data-space="animations" data-i18n="nav_animations">Animations</a>
+        <a href="#" class="space-open" data-space="categories" data-i18n="nav_categories">Catégories</a>
+        <a href="#" class="space-open" data-space="originals" data-i18n="nav_originals">SWIFTT Originals</a>
         <a href="#" class="premium-open" data-i18n="nav_premium">Premium</a>
         <a href="#maliste" id="nav-mylist" data-i18n="nav_mylist">Ma Liste</a>
         <a href="#" class="admin-open admin-only" data-i18n="admin_btn">Admin</a>
@@ -1140,13 +1225,13 @@
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M9.5 20v-6h5v6"/></svg>
         <span data-i18n="nav_home">Accueil</span>
       </button>
-      <button type="button" data-bnav="discover">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m15.8 8.2-2 5-5 2 2-5z"/></svg>
-        <span data-i18n="nav_discover">Découvrir</span>
+      <button type="button" data-bnav="films">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M7 5v14M17 5v14M2.5 10h4.5M2.5 14h4.5M17 10h4.5M17 14h4.5"/></svg>
+        <span data-i18n="nav_films">Films</span>
       </button>
-      <button type="button" data-bnav="noel">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3.7 4.6h-2.2L17 12h-2.6l3.4 4.2H6.2L9.6 12H7l3.5-4.4H8.3L12 3Z"/><path d="M12 16.5V21"/></svg>
-        <span data-i18n="nav_noel">Noël</span>
+      <button type="button" data-bnav="series">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="13" rx="2.5"/><path d="m8 3 4 3.5L16 3"/></svg>
+        <span data-i18n="nav_series_label">Séries</span>
       </button>
       <button type="button" data-bnav="search">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -1180,7 +1265,11 @@
             <h4 data-i18n="footer_browse">Parcourir</h4>
             <ul>
               <li><a href="#top" data-i18n="nav_home">Accueil</a></li>
-              <li><a href="#" class="discover-open" data-i18n="nav_discover">Découvrir</a></li>
+              <li><a href="#" class="space-open" data-space="films" data-i18n="nav_films">Films</a></li>
+              <li><a href="#" class="space-open" data-space="series" data-i18n="nav_series_label">Séries</a></li>
+              <li><a href="#" class="space-open" data-space="animations" data-i18n="nav_animations">Animations</a></li>
+              <li><a href="#" class="space-open" data-space="categories" data-i18n="nav_categories">Catégories</a></li>
+              <li><a href="#" class="space-open" data-space="originals" data-i18n="nav_originals">SWIFTT Originals</a></li>
               <li><a href="#" class="search-open-link" data-i18n="nav_search">Recherche</a></li>
               <li><a href="#" class="mylist-open" data-i18n="nav_mylist">Ma Liste</a></li>
             </ul>
@@ -1327,7 +1416,7 @@
             <tr><th data-i18n="col_advantage">Avantage</th><th class="c" data-i18n="col_free">Gratuit</th><th class="c col-prem" data-i18n="col_prem">Premium</th></tr>
           </thead>
           <tbody>
-            <tr><td data-i18n="row_lecture">Lecture</td><td class="c" data-i18n="val_unlimited">Sans limite de durée</td><td class="c prem-c" data-i18n="val_unlimited">Sans limite de durée</td></tr>
+            <tr><td data-i18n="row_lecture">Lecture</td><td class="c" data-i18n="val_free_watch">Bandes-annonces et extraits</td><td class="c prem-c" data-i18n="val_full_watch">Films et séries complets, sans limite de durée</td></tr>
             <tr><td data-i18n="row_profiles">Profils</td><td class="c">1</td><td class="c prem-c">3</td></tr>
             <tr><td data-i18n="row_ads">Sans publicité</td><td class="c">—</td><td class="c prem-c"><span class="yes"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span> <span data-i18n="val_included">Inclus</span></td></tr>
           </tbody>
@@ -1362,7 +1451,7 @@
           </details>
           <details>
             <summary><span data-i18n="faq7_q">Que contient Premium ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
-            <p data-i18n="faq7_a">La lecture sans limite de durée, 3 profils et aucune publicité.</p>
+            <p data-i18n="faq7_a">Les films et séries complets, sans limite de durée, 3 profils et aucune publicité. En gratuit, vous regardez les bandes-annonces et les extraits.</p>
           </details>
         </div>
       </div>
@@ -1718,7 +1807,64 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
           </button>
         </div>
-        <div class="player-frame" id="player-frame"></div>
+        <div class="player-stage" id="player-stage">
+          <div class="player-frame" id="player-frame"></div>
+          <div class="player-resume" id="player-resume" hidden>
+            <p id="player-resume-text"></p>
+            <button type="button" id="player-restart" data-i18n="pl_restart">Recommencer</button>
+          </div>
+          <div class="player-next-card" id="player-next" hidden>
+            <p class="pn-kicker"><span data-i18n="pl_upnext">À suivre</span> · <span class="pn-count" id="player-next-count">8</span>s</p>
+            <p class="pn-title" id="player-next-title"></p>
+            <div class="pn-actions">
+              <button class="btn btn-gold" type="button" id="player-next-now" data-i18n="pl_next_now">Regarder maintenant</button>
+              <button class="btn btn-ghost" type="button" id="player-next-cancel" data-i18n="prof_cancel">Annuler</button>
+            </div>
+          </div>
+          <div class="player-controls" id="player-controls">
+            <div class="pc-progress">
+              <span class="pc-time" id="pc-cur">0:00</span>
+              <input class="pc-range" type="range" id="pc-range" min="0" max="1000" value="0" step="1" data-i18n-aria="pl_seek" aria-label="Position de lecture" />
+              <span class="pc-time" id="pc-dur">0:00</span>
+            </div>
+            <div class="pc-bar">
+              <button class="pc-btn" type="button" id="pc-play" data-i18n-aria="pl_pause" aria-label="Pause">
+                <svg id="pc-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z"/></svg>
+              </button>
+              <button class="pc-btn" type="button" id="pc-back" data-i18n-aria="pl_back10" aria-label="Reculer de 10 secondes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9.5 11 14"/><path d="M6.5 9.5H15a5 5 0 0 1 0 10h-3"/></svg>
+              </button>
+              <button class="pc-btn" type="button" id="pc-fwd" data-i18n-aria="pl_fwd10" aria-label="Avancer de 10 secondes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 5 4.5 4.5L13 14"/><path d="M17.5 9.5H9a5 5 0 0 0 0 10h3"/></svg>
+              </button>
+              <button class="pc-btn wide" type="button" id="pc-next" hidden>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5.2v13.6c0 .8.9 1.3 1.6.9l9.4-6.8a1.1 1.1 0 0 0 0-1.8L6.6 4.3C5.9 3.9 5 4.4 5 5.2Z"/><path d="M17.5 4.5h2.4v15h-2.4z"/></svg>
+                <span data-i18n="pl_next">Épisode suivant</span>
+              </button>
+              <span class="pc-spacer"></span>
+              <span class="pc-field">
+                <label for="pc-quality" data-i18n="pl_quality">Qualité</label>
+                <select class="pc-select" id="pc-quality">
+                  <option value="auto" data-i18n="pl_quality_auto">Automatique</option>
+                  <option value="source" data-i18n="pl_quality_source">Source (max)</option>
+                </select>
+              </span>
+              <span class="pc-field">
+                <label for="pc-audio" data-i18n="pl_audio">Audio</label>
+                <select class="pc-select" id="pc-audio">
+                  <option value="-1" data-i18n="pl_audio_default">Piste d'origine</option>
+                </select>
+              </span>
+              <button class="pc-btn" type="button" id="pc-subs" data-i18n-aria="pl_subs" aria-label="Sous-titres" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10.5 10.2a2.6 2.6 0 1 0 0 3.6M17.5 10.2a2.6 2.6 0 1 0 0 3.6"/></svg>
+              </button>
+              <button class="pc-btn" type="button" id="pc-fs" data-i18n-aria="pl_full" aria-label="Plein écran">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+              </button>
+            </div>
+            <p class="pc-note" id="pc-note" role="status"></p>
+          </div>
+        </div>
         <p class="player-meta" id="player-meta"></p>
       </div>
     </div>
@@ -1838,6 +1984,26 @@
           footer_free: "Toutes les vidéos sont des créations IA originales.",
           player_close: "Fermer le lecteur",
           player_error: "La vidéo n'a pas pu être lue. Vérifiez votre connexion, puis réessayez.",
+          pl_play: "Lecture",
+          pl_pause: "Pause",
+          pl_back10: "Reculer de 10 secondes",
+          pl_fwd10: "Avancer de 10 secondes",
+          pl_seek: "Position de lecture",
+          pl_quality: "Qualité",
+          pl_quality_auto: "Automatique",
+          pl_quality_source: "Source (max)",
+          pl_audio: "Audio",
+          pl_audio_default: "Piste d'origine",
+          pl_subs: "Sous-titres",
+          pl_subs_none: "Aucun sous-titre disponible pour cette vidéo.",
+          pl_full: "Plein écran",
+          pl_next: "Épisode suivant",
+          pl_next_now: "Regarder maintenant",
+          pl_upnext: "À suivre",
+          pl_restart: "Recommencer",
+          pl_resume: function (time) { return "Reprise à " + time; },
+          pl_slow: "Connexion lente détectée : le lecteur adapte la lecture à votre réseau pour éviter les coupures.",
+          pl_auto_net: function (net) { return "Qualité automatique — réseau détecté : " + net + ". Le lecteur adapte la lecture à votre connexion."; },
           watch_aria: function (t) { return "Regarder : " + t; },
           untitled: "Sans titre",
           admin_btn: "Admin",
@@ -1907,6 +2073,11 @@
           nav_premium: "Premium",
           nav_noel: "Noël",
           nav_search: "Recherche",
+          nav_films: "Films",
+          nav_series_label: "Séries",
+          nav_animations: "Animations",
+          nav_categories: "Catégories",
+          nav_originals: "SWIFTT Originals",
           back_aria: "Retour",
           close_aria: "Fermer",
           prem_aria: "Premium",
@@ -1916,6 +2087,17 @@
           spot_selection: "Sélection",
           see_all: "Tout voir",
           browse_title: "Découvrir",
+          browse_films: "Films",
+          browse_series: "Séries",
+          browse_anim: "Animations",
+          browse_originals: "SWIFTT Originals",
+          browse_categories: "Catégories",
+          categories_hint: "Tous les genres du catalogue — touchez un genre pour voir ses titres.",
+          space_empty: "Rien ici pour le moment — les prochains titres arrivent très bientôt.",
+          row_reco: "Recommandé pour vous",
+          row_originals: "SWIFTT Originals",
+          originals_note: "Les créations originales SWIFTT FLIX, produites en exclusivité pour la plateforme.",
+          row_films: "Films à l'affiche",
           browse_list_empty: "Votre liste est vide pour le moment. Touchez le bouton + sur une vidéo pour l'ajouter ici.",
           noel_h: "Noël à SWIFTT FLIX",
           noel_sub: "Toutes les vidéos et séries de Noël, au même endroit.",
@@ -1973,6 +2155,8 @@
           col_prem: "Premium",
           row_lecture: "Lecture",
           val_unlimited: "Sans limite de durée",
+          val_free_watch: "Bandes-annonces et extraits",
+          val_full_watch: "Films et séries complets, sans limite de durée",
           row_profiles: "Profils",
           row_ads: "Sans publicité",
           val_included: "Inclus",
@@ -1991,7 +2175,7 @@
           faq6_q: "Comment annuler mon abonnement carte ?",
           faq6_a: "Depuis votre profil, en un clic. L'accès Premium reste actif jusqu'à la fin de la période déjà payée, puis le compte repasse en Gratuit.",
           faq7_q: "Que contient Premium ?",
-          faq7_a: "La lecture sans limite de durée, 3 profils et aucune publicité.",
+          faq7_a: "Les films et séries complets, sans limite de durée, 3 profils et aucune publicité. En gratuit, vous regardez les bandes-annonces et les extraits.",
           pay_btn_mobile: function (p) { return "Payer " + p + " HTG avec MonCash / NatCash"; },
           pay_btn_card: function (p) { return "Payer " + p + " HTG par carte"; },
           pay_newhere: "Nouveau ici ?",
@@ -2052,9 +2236,9 @@
           footer_app: "Télécharger l'app",
           footer_made: "Conçu par ANDY SWIFTT",
           info_help_t: "Centre d'aide",
-          info_help_b: "<p><strong>Comment regarder une vidéo ?</strong></p><p>Touchez une carte du catalogue : la fiche s'ouvre, puis touchez « Regarder ». La lecture est sans limite de durée, sur toutes les vidéos.</p><p><strong>Ma Liste</strong></p><p>Touchez le bouton + sur une vidéo pour l'ajouter à votre liste, et retrouvez-la dans la rangée « Ma Liste » ou via l'onglet Ma Liste en bas de l'écran.</p><p><strong>Premium</strong></p><p>La page Premium détaille les formules (300 HTG par mois ou 750 HTG pour 3 mois), le paiement par MonCash / NatCash ou par carte, et les avantages.</p><p><strong>Ajouter des vidéos au catalogue</strong></p><p>Ouvrez l'espace Admin, choisissez plusieurs fichiers vidéo d'un coup : ils sont publiés immédiatement pour tous les visiteurs.</p>",
+          info_help_b: "<p><strong>Comment regarder une vidéo ?</strong></p><p>Touchez une carte du catalogue : la fiche s'ouvre, puis touchez « Regarder ». En gratuit, vous regardez les bandes-annonces et les extraits ; Premium débloque les films et séries complets, sans limite de durée.</p><p><strong>Le lecteur</strong></p><p>Avance et retour de 10 secondes, qualité automatique adaptée à votre connexion, sous-titres quand ils sont disponibles, plein écran — et la lecture reprend automatiquement là où vous l'aviez laissée.</p><p><strong>Ma Liste</strong></p><p>Touchez le bouton + sur une vidéo pour l'ajouter à votre liste, et retrouvez-la dans la rangée « Ma Liste » ou via l'onglet Ma Liste en bas de l'écran.</p><p><strong>Premium</strong></p><p>La page Premium détaille les formules (300 HTG par mois ou 750 HTG pour 3 mois), le paiement par MonCash / NatCash ou par carte, et les avantages.</p><p><strong>Ajouter des vidéos au catalogue</strong></p><p>Ouvrez l'espace Admin, choisissez plusieurs fichiers vidéo d'un coup : ils sont publiés immédiatement pour tous les visiteurs.</p>",
           info_terms_t: "Conditions",
-          info_terms_b: "<p>SWIFTT FLIX est la plateforme de vidéos IA d'Andy Swiftt, éditée par ANDY SWIFTT LLC. Toutes les vidéos publiées sont des créations IA originales.</p><p><strong>Lecture.</strong> Les vidéos se regardent sans limite de durée. Le catalogue reste accessible gratuitement, sans compte.</p><p><strong>Premium.</strong> Les formules Premium sont proposées à 300 HTG pour un mois et 750 HTG pour trois mois. Le paiement mobile (MonCash / NatCash) est un paiement unique, sans prélèvement automatique ; le renouvellement se fait par un nouveau paiement. Le paiement par carte peut inclure un essai gratuit de 3 jours, annulable en un clic avant la fin de l'essai.</p><p><strong>Contenu.</strong> Les vidéos restent la propriété de leurs créateurs et se regardent uniquement en streaming sur le site.</p>",
+          info_terms_b: "<p>SWIFTT FLIX est la plateforme de vidéos IA d'Andy Swiftt, éditée par ANDY SWIFTT LLC. Toutes les vidéos publiées sont des créations IA originales.</p><p><strong>Lecture.</strong> Le catalogue se parcourt gratuitement, sans compte : l'offre gratuite donne accès aux bandes-annonces et aux extraits. Les films et séries complets, sans limite de durée, sont réservés aux abonnés Premium.</p><p><strong>Premium.</strong> Les formules Premium sont proposées à 300 HTG pour un mois et 750 HTG pour trois mois. Le paiement mobile (MonCash / NatCash) est un paiement unique, sans prélèvement automatique ; le renouvellement se fait par un nouveau paiement. Le paiement par carte peut inclure un essai gratuit de 3 jours, annulable en un clic avant la fin de l'essai.</p><p><strong>Contenu.</strong> Les vidéos restent la propriété de leurs créateurs et se regardent uniquement en streaming sur le site.</p>",
           info_credits_t: "Crédits",
           info_credits_b: "<p><strong>SWIFTT FLIX</strong> — conçu et développé pour ANDY SWIFTT LLC.</p><p>Toutes les vidéos du catalogue sont des créations IA originales d'Andy Swiftt : clips musicaux, scènes IA et créations originales.</p>"
         },
@@ -2108,6 +2292,26 @@
           footer_free: "All videos are original AI creations.",
           player_close: "Close the player",
           player_error: "The video could not be played. Check your connection and try again.",
+          pl_play: "Play",
+          pl_pause: "Pause",
+          pl_back10: "Back 10 seconds",
+          pl_fwd10: "Forward 10 seconds",
+          pl_seek: "Playback position",
+          pl_quality: "Quality",
+          pl_quality_auto: "Automatic",
+          pl_quality_source: "Source (max)",
+          pl_audio: "Audio",
+          pl_audio_default: "Original track",
+          pl_subs: "Subtitles",
+          pl_subs_none: "No subtitles available for this video.",
+          pl_full: "Full screen",
+          pl_next: "Next episode",
+          pl_next_now: "Watch now",
+          pl_upnext: "Up next",
+          pl_restart: "Start over",
+          pl_resume: function (time) { return "Resume at " + time; },
+          pl_slow: "Slow connection detected: the player adapts playback to your network to avoid interruptions.",
+          pl_auto_net: function (net) { return "Automatic quality — network detected: " + net + ". The player adapts playback to your connection."; },
           watch_aria: function (t) { return "Watch: " + t; },
           untitled: "Untitled",
           admin_btn: "Admin",
@@ -2177,6 +2381,11 @@
           nav_premium: "Premium",
           nav_noel: "Christmas",
           nav_search: "Search",
+          nav_films: "Films",
+          nav_series_label: "Series",
+          nav_animations: "Animations",
+          nav_categories: "Categories",
+          nav_originals: "SWIFTT Originals",
           back_aria: "Back",
           close_aria: "Close",
           prem_aria: "Premium",
@@ -2186,6 +2395,17 @@
           spot_selection: "Selection",
           see_all: "See all",
           browse_title: "Discover",
+          browse_films: "Films",
+          browse_series: "Series",
+          browse_anim: "Animations",
+          browse_originals: "SWIFTT Originals",
+          browse_categories: "Categories",
+          categories_hint: "Every genre in the catalog — tap a genre to see its titles.",
+          space_empty: "Nothing here yet — new titles are coming very soon.",
+          row_reco: "Recommended for you",
+          row_originals: "SWIFTT Originals",
+          originals_note: "SWIFTT FLIX original creations, produced exclusively for the platform.",
+          row_films: "Featured films",
           browse_list_empty: "Your list is empty for now. Tap the + button on any video to add it here.",
           noel_h: "Christmas on SWIFTT FLIX",
           noel_sub: "All the Christmas videos and series, in one place.",
@@ -2243,6 +2463,8 @@
           col_prem: "Premium",
           row_lecture: "Watching",
           val_unlimited: "No duration limit",
+          val_free_watch: "Trailers and previews",
+          val_full_watch: "Full films and series, no duration limit",
           row_profiles: "Profiles",
           row_ads: "No ads",
           val_included: "Included",
@@ -2261,7 +2483,7 @@
           faq6_q: "How do I cancel my card subscription?",
           faq6_a: "From your profile, in one click. Premium stays active until the end of the period already paid, then the account goes back to Free.",
           faq7_q: "What does Premium include?",
-          faq7_a: "Watching with no duration limit, 3 profiles and no ads.",
+          faq7_a: "Full films and series with no duration limit, 3 profiles and no ads. On the free plan, you watch trailers and previews.",
           pay_btn_mobile: function (p) { return "Pay " + p + " HTG with MonCash / NatCash"; },
           pay_btn_card: function (p) { return "Pay " + p + " HTG by card"; },
           pay_newhere: "New here?",
@@ -2322,9 +2544,9 @@
           footer_app: "Download the app",
           footer_made: "Designed by ANDY SWIFTT",
           info_help_t: "Help center",
-          info_help_b: "<p><strong>How do I watch a video?</strong></p><p>Tap a catalog card: the details open, then tap “Watch”. Watching has no duration limit, on every video.</p><p><strong>My List</strong></p><p>Tap the + button on any video to add it to your list, and find it in the “My List” row or via the My List tab at the bottom of the screen.</p><p><strong>Premium</strong></p><p>The Premium page details the plans (300 HTG per month or 750 HTG for 3 months), payment by MonCash / NatCash or card, and the benefits.</p><p><strong>Adding videos to the catalog</strong></p><p>Open the Admin area and pick several video files at once: they are published right away for every visitor.</p>",
+          info_help_b: "<p><strong>How do I watch a video?</strong></p><p>Tap a catalog card: the details open, then tap “Watch”. On the free plan you watch trailers and previews; Premium unlocks the full films and series, with no duration limit.</p><p><strong>The player</strong></p><p>Skip forward or back 10 seconds, automatic quality adapted to your connection, subtitles when available, full screen — and playback automatically resumes where you left off.</p><p><strong>My List</strong></p><p>Tap the + button on any video to add it to your list, and find it in the “My List” row or via the My List tab at the bottom of the screen.</p><p><strong>Premium</strong></p><p>The Premium page details the plans (300 HTG per month or 750 HTG for 3 months), payment by MonCash / NatCash or card, and the benefits.</p><p><strong>Adding videos to the catalog</strong></p><p>Open the Admin area and pick several video files at once: they are published right away for every visitor.</p>",
           info_terms_t: "Terms",
-          info_terms_b: "<p>SWIFTT FLIX is Andy Swiftt's AI video platform, published by ANDY SWIFTT LLC. All published videos are original AI creations.</p><p><strong>Watching.</strong> Videos play with no duration limit. The catalog stays free to watch, with no account needed.</p><p><strong>Premium.</strong> Premium plans are 300 HTG for one month and 750 HTG for three months. Mobile payment (MonCash / NatCash) is a one-time payment with no automatic charge; renewal happens with a new payment. Card payment may include a 3-day free trial, cancellable in one click before the trial ends.</p><p><strong>Content.</strong> Videos remain their creators' property and are watched by streaming on the site only.</p>",
+          info_terms_b: "<p>SWIFTT FLIX is Andy Swiftt's AI video platform, published by ANDY SWIFTT LLC. All published videos are original AI creations.</p><p><strong>Watching.</strong> The catalog is free to browse, with no account needed: the free plan covers trailers and previews. Full films and series, with no duration limit, are reserved for Premium subscribers.</p><p><strong>Premium.</strong> Premium plans are 300 HTG for one month and 750 HTG for three months. Mobile payment (MonCash / NatCash) is a one-time payment with no automatic charge; renewal happens with a new payment. Card payment may include a 3-day free trial, cancellable in one click before the trial ends.</p><p><strong>Content.</strong> Videos remain their creators' property and are watched by streaming on the site only.</p>",
           info_credits_t: "Credits",
           info_credits_b: "<p><strong>SWIFTT FLIX</strong> — designed and built for ANDY SWIFTT LLC.</p><p>Every video in the catalog is an original AI creation by Andy Swiftt: music clips, AI scenes and original creations.</p>"
         }
@@ -2506,12 +2728,18 @@
           }
           rowsBox.appendChild(makeRow(t("row_trending"), VIDEOS, null, true, function () { openBrowse("all"); }));
           if (myList.length) rowsBox.appendChild(makeRow(t("row_mylist"), myList.slice(), "maliste", false));
+          var originalsList = VIDEOS.filter(isOriginalVideo);
+          if (originalsList.length) rowsBox.appendChild(makeOriginalsBand(originalsList));
           var seriesList = VIDEOS.filter(isSeriesVideo);
           if (seriesList.length) rowsBox.appendChild(makeSeriesBand(seriesList));
+          var reco = recoList();
+          if (reco.length) rowsBox.appendChild(makeRow(t("row_reco"), reco, null, false, function () { openBrowse("all"); }));
+          var filmsList = VIDEOS.filter(isFilmVideo);
+          if (filmsList.length >= 2 && filmsList.length < VIDEOS.length) rowsBox.appendChild(makeRow(t("row_films"), filmsList, null, false, function () { openBrowse("films"); }));
           var seen = [];
           VIDEOS.forEach(function (v) {
             var c = catOf(v);
-            if (c && seen.indexOf(c) === -1 && !isSeriesCategory(c)) seen.push(c);
+            if (c && seen.indexOf(c) === -1 && !isSeriesCategory(c) && !isOriginalCategory(c)) seen.push(c);
           });
           seen.forEach(function (c) {
             var list = VIDEOS.filter(function (v) { return catOf(v) === c; });
@@ -2525,6 +2753,54 @@
           return s.indexOf("série") !== -1 || s.indexOf("serie") !== -1 || s.indexOf("series") !== -1;
         }
         function isSeriesVideo(v) { return isSeriesCategory(catOf(v)); }
+        function isOriginalCategory(c) {
+          var s = (c || "").toLowerCase();
+          return s.indexOf("création") !== -1 || s.indexOf("creation") !== -1 || s.indexOf("original") !== -1;
+        }
+        function isOriginalVideo(v) { return isOriginalCategory(catOf(v)); }
+        function isAnimationVideo(v) { return catOf(v).toLowerCase().indexOf("animation") !== -1; }
+        function isFilmVideo(v) { return !isSeriesVideo(v) && !isAnimationVideo(v); }
+        function recoList() {
+          if (VIDEOS.length < 3) return [];
+          var pool = VIDEOS.slice(1).concat(VIDEOS.slice(0, 1));
+          var start = Math.floor(Date.now() / 86400000) % pool.length;
+          var out = [];
+          for (var i = 0; i < pool.length; i++) out.push(pool[(start + i) % pool.length]);
+          return out;
+        }
+        function makeOriginalsBand(list) {
+          var band = document.createElement("section");
+          band.className = "originals-band";
+          band.id = "originals";
+          var head = document.createElement("div");
+          head.className = "row-head";
+          var h2 = document.createElement("h2");
+          h2.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 5 3.2 11h12.6L21.5 5l-5.8 6.5L12 4.8l-3.7 6.7L2.5 5Z"/><path d="M5.5 20h13"/></svg>';
+          var titleSpan = document.createElement("span");
+          titleSpan.textContent = t("row_originals");
+          h2.appendChild(titleSpan);
+          head.appendChild(h2);
+          var cnt = document.createElement("span");
+          cnt.className = "row-count";
+          cnt.textContent = t("count_videos")(list.length);
+          head.appendChild(cnt);
+          var seeAll = document.createElement("button");
+          seeAll.type = "button";
+          seeAll.className = "see-all";
+          seeAll.innerHTML = esc(t("see_all")) + ' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+          seeAll.addEventListener("click", function () { openBrowse("originals"); });
+          head.appendChild(seeAll);
+          band.appendChild(head);
+          var note = document.createElement("p");
+          note.className = "series-note";
+          note.textContent = t("originals_note");
+          band.appendChild(note);
+          var track = document.createElement("div");
+          track.className = "row-track";
+          list.forEach(function (v) { track.appendChild(makeCard(v, false)); });
+          band.appendChild(track);
+          return band;
+        }
         function makeSeriesBand(list) {
           var band = document.createElement("section");
           band.className = "series-band";
@@ -2821,13 +3097,238 @@
           if (detailVideo) toggleList(detailVideo);
         });
 
-        /* ---------- Lecteur ---------- */
+        /* ---------- Lecteur ----------
+           Contrôles personnalisés : lecture/pause, ±10 s, qualité (automatique
+           selon la connexion — les fichiers sont des MP4 uniques, le lecteur
+           est prêt pour le HLS quand des versions transcodées existeront),
+           langue audio et sous-titres quand la vidéo en contient, plein écran
+           avec bascule paysage sur mobile, reprise à la dernière position et
+           passage automatique à l'épisode suivant. */
         var playerOverlay = document.getElementById("player");
         var frame = document.getElementById("player-frame");
+        var stage = document.getElementById("player-stage");
         var playerLastFocus = null;
+        var playerVideo = null;
+        var playerCurrent = null;
+        var playerNext = null;
+        var nextTimer = null;
+        var resumeTimer = null;
+        var stallCount = 0;
+        var lastProgressSave = 0;
+
+        var pcPlay = document.getElementById("pc-play");
+        var pcPlayIcon = document.getElementById("pc-play-icon");
+        var pcRange = document.getElementById("pc-range");
+        var pcCur = document.getElementById("pc-cur");
+        var pcDur = document.getElementById("pc-dur");
+        var pcNote = document.getElementById("pc-note");
+        var pcQuality = document.getElementById("pc-quality");
+        var pcAudio = document.getElementById("pc-audio");
+        var pcSubs = document.getElementById("pc-subs");
+        var pcNextBtn = document.getElementById("pc-next");
+        var resumeBox = document.getElementById("player-resume");
+        var nextCard = document.getElementById("player-next");
+
+        var ICON_PLAY = '<path d="M7 4.3v15.4c0 .8.9 1.3 1.6.9l11.6-7.7a1.1 1.1 0 0 0 0-1.8L8.6 3.4C7.9 3 7 3.5 7 4.3Z"/>';
+        var ICON_PAUSE = '<path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z"/>';
+
+        function fmtClock(s) {
+          if (!isFinite(s) || s < 0) s = 0;
+          s = Math.floor(s);
+          var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+          function pad(x) { return (x < 10 ? "0" : "") + x; }
+          return h > 0 ? h + ":" + pad(m) + ":" + pad(ss) : m + ":" + pad(ss);
+        }
+
+        /* ----- Reprise de lecture (position sauvegardée sur l'appareil) ----- */
+        var PROGRESS_KEY = "swifttflix_progress_v1";
+        function loadProgress() {
+          try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}"); } catch (e) { return {}; }
+        }
+        function progressKey(v) { return v ? (v.source || v.title || "") : ""; }
+        function saveProgress(force) {
+          if (!playerVideo || !playerCurrent) return;
+          var now = Date.now();
+          if (!force && now - lastProgressSave < 4000) return;
+          lastProgressSave = now;
+          var d = playerVideo.duration, c = playerVideo.currentTime;
+          if (!isFinite(d) || d <= 0) return;
+          var k = progressKey(playerCurrent);
+          if (!k) return;
+          var all = loadProgress();
+          if (c > 5 && c < d - 8) all[k] = Math.floor(c); else delete all[k];
+          try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(all)); } catch (e) {}
+        }
+        function savedPosition(v) {
+          var n = loadProgress()[progressKey(v)];
+          return (typeof n === "number" && n > 0) ? n : 0;
+        }
+
+        /* ----- Épisode / vidéo suivante ----- */
+        function computeNext(v) {
+          if (!v) return null;
+          if (isSeriesVideo(v)) {
+            var s = VIDEOS.filter(isSeriesVideo);
+            var i = s.indexOf(v);
+            if (i !== -1) return s[i + 1] || null;
+          }
+          var j = VIDEOS.indexOf(v);
+          return (j !== -1 && VIDEOS[j + 1]) ? VIDEOS[j + 1] : null;
+        }
+        function hideNextCard() {
+          nextCard.hidden = true;
+          if (nextTimer) { clearInterval(nextTimer); nextTimer = null; }
+        }
+        function showNextCard() {
+          if (!playerNext) return;
+          document.getElementById("player-next-title").textContent = playerNext.title || t("untitled");
+          var countEl = document.getElementById("player-next-count");
+          var n = 8;
+          countEl.textContent = n;
+          nextCard.hidden = false;
+          if (nextTimer) clearInterval(nextTimer);
+          nextTimer = setInterval(function () {
+            n--;
+            if (n <= 0) { playNext(); return; }
+            countEl.textContent = n;
+          }, 1000);
+        }
+        function playNext() {
+          var nx = playerNext;
+          hideNextCard();
+          if (nx) openPlayer(nx);
+        }
+        document.getElementById("player-next-now").addEventListener("click", playNext);
+        document.getElementById("player-next-cancel").addEventListener("click", hideNextCard);
+        pcNextBtn.addEventListener("click", playNext);
+
+        /* ----- Qualité automatique selon la connexion ----- */
+        function netLabel() {
+          var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          if (!c || !c.effectiveType) return "";
+          return c.effectiveType.toUpperCase();
+        }
+        function showAutoNote() {
+          var n = netLabel();
+          pcNote.textContent = n ? t("pl_auto_net")(n) : "";
+        }
+        pcQuality.addEventListener("change", function () {
+          if (pcQuality.value === "auto") showAutoNote();
+          else pcNote.textContent = "";
+        });
+
+        /* ----- Contrôles ----- */
+        function syncPlayBtn() {
+          if (!playerVideo) return;
+          var paused = playerVideo.paused || playerVideo.ended;
+          pcPlayIcon.innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
+          pcPlay.setAttribute("aria-label", paused ? t("pl_play") : t("pl_pause"));
+          pcPlay.setAttribute("data-i18n-aria", paused ? "pl_play" : "pl_pause");
+        }
+        function togglePlay() {
+          if (!playerVideo) return;
+          if (playerVideo.paused || playerVideo.ended) { var p = playerVideo.play(); if (p && p.catch) p.catch(function () {}); }
+          else playerVideo.pause();
+        }
+        pcPlay.addEventListener("click", togglePlay);
+        document.getElementById("pc-back").addEventListener("click", function () {
+          if (playerVideo) playerVideo.currentTime = Math.max(0, playerVideo.currentTime - 10);
+        });
+        document.getElementById("pc-fwd").addEventListener("click", function () {
+          if (playerVideo && isFinite(playerVideo.duration)) playerVideo.currentTime = Math.min(playerVideo.duration, playerVideo.currentTime + 10);
+        });
+        pcRange.addEventListener("input", function () {
+          if (!playerVideo || !isFinite(playerVideo.duration) || playerVideo.duration <= 0) return;
+          playerVideo.currentTime = (parseInt(pcRange.value, 10) / 1000) * playerVideo.duration;
+        });
+        pcAudio.addEventListener("change", function () {
+          if (!playerVideo || !playerVideo.audioTracks) return;
+          var idx = parseInt(pcAudio.value, 10);
+          for (var i = 0; i < playerVideo.audioTracks.length; i++) {
+            playerVideo.audioTracks[i].enabled = (idx === -1 && i === 0) || i === idx;
+          }
+        });
+        pcSubs.addEventListener("click", function () {
+          if (!playerVideo) return;
+          var tracks = playerVideo.textTracks;
+          if (!tracks || !tracks.length) {
+            pcNote.textContent = t("pl_subs_none");
+            return;
+          }
+          var showing = tracks[0].mode === "showing";
+          for (var i = 0; i < tracks.length; i++) tracks[i].mode = showing ? "hidden" : "showing";
+          pcSubs.classList.toggle("on", !showing);
+          pcSubs.setAttribute("aria-pressed", showing ? "false" : "true");
+        });
+        function lockLandscape() {
+          try {
+            if (screen.orientation && screen.orientation.lock && window.matchMedia("(pointer: coarse)").matches) {
+              var pr = screen.orientation.lock("landscape");
+              if (pr && pr.catch) pr.catch(function () {});
+            }
+          } catch (e) {}
+        }
+        document.getElementById("pc-fs").addEventListener("click", function () {
+          var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+          if (fsEl) {
+            var exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) exit.call(document);
+            return;
+          }
+          var req = stage.requestFullscreen || stage.webkitRequestFullscreen;
+          if (req) {
+            var p = req.call(stage);
+            if (p && p.then) p.then(lockLandscape).catch(function () {});
+            else setTimeout(lockLandscape, 60);
+          }
+        });
+        document.getElementById("player-restart").addEventListener("click", function () {
+          if (!playerVideo) return;
+          playerVideo.currentTime = 0;
+          resumeBox.hidden = true;
+          var p = playerVideo.play(); if (p && p.catch) p.catch(function () {});
+        });
+        document.addEventListener("keydown", function (e) {
+          if (!playerOverlay.classList.contains("open") || !playerVideo) return;
+          var tag = (e.target && e.target.tagName) || "";
+          if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+          if (e.key === " " || e.key === "k") { e.preventDefault(); togglePlay(); }
+          else if (e.key === "ArrowRight") { e.preventDefault(); playerVideo.currentTime = Math.min(playerVideo.duration || 0, playerVideo.currentTime + 10); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); playerVideo.currentTime = Math.max(0, playerVideo.currentTime - 10); }
+          else if (e.key === "f") { document.getElementById("pc-fs").click(); }
+        });
+
+        function buildAudioOptions(vid) {
+          if (!vid.audioTracks || vid.audioTracks.length <= 1) return;
+          pcAudio.innerHTML = "";
+          var def = document.createElement("option");
+          def.value = "-1";
+          def.textContent = t("pl_audio_default");
+          pcAudio.appendChild(def);
+          for (var i = 0; i < vid.audioTracks.length; i++) {
+            var tr = vid.audioTracks[i];
+            var o = document.createElement("option");
+            o.value = String(i);
+            o.textContent = tr.label || tr.language || ("Audio " + (i + 1));
+            pcAudio.appendChild(o);
+          }
+        }
 
         function openPlayer(v) {
           playerLastFocus = document.activeElement;
+          playerCurrent = v;
+          playerNext = computeNext(v);
+          stallCount = 0;
+          hideNextCard();
+          resumeBox.hidden = true;
+          pcNote.textContent = "";
+          pcRange.value = 0;
+          pcRange.style.background = "";
+          pcCur.textContent = "0:00";
+          pcDur.textContent = "0:00";
+          pcSubs.classList.remove("on");
+          pcSubs.setAttribute("aria-pressed", "false");
+          pcNextBtn.hidden = !playerNext;
           document.getElementById("player-title").textContent = v.title || t("untitled");
           var metaParts = [];
           if (v.category) metaParts.push('<span class="cat">' + esc(v.category) + "</span>");
@@ -2836,6 +3337,7 @@
 
           frame.innerHTML = "";
           frame.classList.toggle("square", v.ratio === "1:1");
+          playerVideo = null;
           if (!v.source) {
             var err = document.createElement("p");
             err.className = "frame-error";
@@ -2844,11 +3346,45 @@
           } else {
             var vid = document.createElement("video");
             vid.src = v.source;
-            vid.controls = true;
             vid.autoplay = true;
-            vid.preload = "metadata";
+            vid.preload = "auto";
             vid.setAttribute("playsinline", "");
             if (v.poster) vid.poster = v.poster;
+            playerVideo = vid;
+            vid.addEventListener("loadedmetadata", function () {
+              pcDur.textContent = fmtClock(vid.duration);
+              buildAudioOptions(vid);
+              var pos = savedPosition(v);
+              if (pos > 5 && isFinite(vid.duration) && pos < vid.duration - 10) {
+                try { vid.currentTime = pos; } catch (e) {}
+                document.getElementById("player-resume-text").textContent = t("pl_resume")(fmtClock(pos));
+                resumeBox.hidden = false;
+                if (resumeTimer) clearTimeout(resumeTimer);
+                resumeTimer = setTimeout(function () { resumeBox.hidden = true; }, 7000);
+              }
+              if (pcQuality.value === "auto") showAutoNote();
+            });
+            vid.addEventListener("timeupdate", function () {
+              if (isFinite(vid.duration) && vid.duration > 0) {
+                var pct = (vid.currentTime / vid.duration) * 100;
+                pcRange.value = Math.round((vid.currentTime / vid.duration) * 1000);
+                pcRange.style.background = "linear-gradient(90deg, var(--gold) " + pct + "%, #2c2c33 " + pct + "%)";
+              }
+              pcCur.textContent = fmtClock(vid.currentTime);
+              saveProgress(false);
+            });
+            vid.addEventListener("play", syncPlayBtn);
+            vid.addEventListener("pause", function () { syncPlayBtn(); saveProgress(true); });
+            vid.addEventListener("waiting", function () {
+              stallCount++;
+              if (stallCount >= 2 && pcQuality.value === "auto") pcNote.textContent = t("pl_slow");
+            });
+            vid.addEventListener("ended", function () {
+              saveProgress(true);
+              syncPlayBtn();
+              showNextCard();
+            });
+            vid.addEventListener("click", togglePlay);
             vid.addEventListener("error", function () {
               if (!frame.querySelector(".frame-error")) {
                 var e2 = document.createElement("p");
@@ -2858,6 +3394,7 @@
               }
             });
             frame.appendChild(vid);
+            syncPlayBtn();
           }
           playerOverlay.hidden = false;
           playerOverlay.classList.add("open");
@@ -2865,9 +3402,20 @@
           document.getElementById("player-close").focus();
         }
         function closePlayer() {
-          var vid = frame.querySelector("video");
-          if (vid) { try { vid.pause(); } catch (e) {} }
+          saveProgress(true);
+          hideNextCard();
+          resumeBox.hidden = true;
+          if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+          if (playerVideo) { try { playerVideo.pause(); } catch (e) {} }
+          playerVideo = null;
+          playerCurrent = null;
+          playerNext = null;
           frame.innerHTML = "";
+          var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+          if (fsEl && stage.contains(fsEl)) {
+            var exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) { try { exit.call(document); } catch (e) {} }
+          }
           playerOverlay.classList.remove("open");
           playerOverlay.hidden = true;
           if (!detailOverlay.classList.contains("open")) document.body.style.overflow = "";
@@ -3907,16 +4455,67 @@
             b.classList.toggle("active", b.getAttribute("data-bnav") === name);
           });
         }
+        function browseListFor(mode) {
+          if (mode === "list") return myList.slice();
+          if (mode === "films") return VIDEOS.filter(isFilmVideo);
+          if (mode === "series") return VIDEOS.filter(isSeriesVideo);
+          if (mode === "animations") return VIDEOS.filter(isAnimationVideo);
+          if (mode === "originals") return VIDEOS.filter(isOriginalVideo);
+          if (mode.indexOf("cat:") === 0) {
+            var c = mode.slice(4);
+            return VIDEOS.filter(function (v) { return catOf(v) === c; });
+          }
+          return VIDEOS.slice();
+        }
+        function browseTitleFor(mode) {
+          if (mode === "list") return t("row_mylist");
+          if (mode === "films") return t("browse_films");
+          if (mode === "series") return t("browse_series");
+          if (mode === "animations") return t("browse_anim");
+          if (mode === "originals") return t("browse_originals");
+          if (mode === "categories") return t("browse_categories");
+          if (mode.indexOf("cat:") === 0) return mode.slice(4);
+          return t("browse_title");
+        }
+        function allCategories() {
+          var seen = [];
+          VIDEOS.forEach(function (v) {
+            var c = catOf(v);
+            if (c && seen.indexOf(c) === -1) seen.push(c);
+          });
+          return seen;
+        }
         function renderBrowse() {
-          var list = browseMode === "list" ? myList.slice() : VIDEOS.slice();
-          document.getElementById("browse-title").textContent = browseMode === "list" ? t("row_mylist") : t("browse_title");
-          document.getElementById("browse-sub").textContent = t("count_videos")(list.length);
           var grid = document.getElementById("browse-grid");
           var state = document.getElementById("browse-state");
           grid.innerHTML = "";
           state.innerHTML = "";
+          document.getElementById("browse-title").textContent = browseTitleFor(browseMode);
+          if (browseMode === "categories") {
+            document.getElementById("browse-sub").textContent = t("categories_hint");
+            var cats = allCategories();
+            if (!cats.length) {
+              state.innerHTML = '<div class="no-result">' + esc(t("space_empty")) + "</div>";
+              return;
+            }
+            var chips = document.createElement("div");
+            chips.className = "cat-chips";
+            cats.forEach(function (c) {
+              var n = VIDEOS.filter(function (v) { return catOf(v) === c; }).length;
+              var chip = document.createElement("button");
+              chip.type = "button";
+              chip.className = "cat-chip";
+              chip.innerHTML = esc(c) + ' <span class="cc-count">' + n + "</span>";
+              chip.addEventListener("click", function () { openBrowse("cat:" + c); });
+              chips.appendChild(chip);
+            });
+            state.appendChild(chips);
+            return;
+          }
+          var list = browseListFor(browseMode);
+          document.getElementById("browse-sub").textContent = t("count_videos")(list.length);
           if (!list.length) {
-            state.innerHTML = '<div class="no-result">' + esc(browseMode === "list" ? t("browse_list_empty") : t("empty_text")) + "</div>";
+            state.innerHTML = '<div class="no-result">' + esc(browseMode === "list" ? t("browse_list_empty") : (browseMode === "all" ? t("empty_text") : t("space_empty"))) + "</div>";
             return;
           }
           list.forEach(function (v) { grid.appendChild(makeCard(v, false)); });
@@ -3931,7 +4530,7 @@
           catalogueBox.hidden = true;
           browseView.hidden = false;
           renderBrowse();
-          setActiveNav(mode === "list" ? "list" : "discover");
+          setActiveNav(mode === "list" ? "list" : (mode === "films" ? "films" : (mode === "series" ? "series" : "")));
           browseView.scrollIntoView({ block: "start" });
         }
         function closeBrowse() {
@@ -4004,8 +4603,8 @@
           b.addEventListener("click", function () {
             var name = b.getAttribute("data-bnav");
             if (name === "home") goHome();
-            else if (name === "discover") openBrowse("all");
-            else if (name === "noel") { setActiveNav("noel"); openNoel(); }
+            else if (name === "films") openBrowse("films");
+            else if (name === "series") openBrowse("series");
             else if (name === "search") { setActiveNav("search"); openSearchUI(); }
             else if (name === "list") openBrowse("list");
           });
@@ -4038,6 +4637,7 @@
           if ((el = e.target.closest(".login-open"))) { e.preventDefault(); openLogin("login", false); return; }
           if ((el = e.target.closest(".profile-open"))) { e.preventDefault(); openProfile(); return; }
           if ((el = e.target.closest(".noel-open"))) { e.preventDefault(); openNoel(); return; }
+          if ((el = e.target.closest(".space-open"))) { e.preventDefault(); closeBrowse(); openBrowse(el.getAttribute("data-space")); return; }
           if ((el = e.target.closest(".discover-open"))) { e.preventDefault(); openBrowse("all"); return; }
           if ((el = e.target.closest(".mylist-open"))) { e.preventDefault(); openBrowse("list"); return; }
           if ((el = e.target.closest(".search-open-link"))) { e.preventDefault(); openSearchUI(); return; }
