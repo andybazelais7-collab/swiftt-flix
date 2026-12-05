@@ -969,10 +969,15 @@
 
       /* Profil : photo, badges à côté du nom, édition */
       .prof-head .prof-id { flex: 1; min-width: 0; }
-      .prof-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 3px; }
-      .prof-name-row h3 { margin: 0; }
-      .prof-name-row .prof-plan { margin-top: 0; }
-      .prof-name-row .owner-badge { margin-top: 0; margin-left: 0; }
+      .prof-name-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px 8px; margin-bottom: 14px; padding-right: 42px; }
+      .prof-name-row h3 { margin: 0; font-size: 20px; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .prof-name-row .prof-plan { margin-top: 0; flex: none; }
+      .prof-name-row .owner-badge { margin-top: 0; margin-left: 0; flex: none; white-space: nowrap; }
+      @media (max-width: 480px) {
+        .prof-name-row h3 { font-size: 17px; }
+        .prof-name-row .prof-plan { font-size: 10px; padding: 2px 8px; }
+        .prof-name-row .owner-badge { font-size: 10px; padding: 2px 8px; letter-spacing: 0.03em; }
+      }
       .prof-avatar { position: relative; overflow: hidden; }
       .prof-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
       .prof-avatar-btn {
@@ -1487,6 +1492,14 @@
         <button class="detail-close" id="profile-close" type="button" data-i18n-aria="close_aria" aria-label="Fermer" style="position:absolute;top:14px;right:14px;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
         </button>
+        <div class="prof-name-row">
+          <h3 id="prof-name">—</h3>
+          <span class="tag tag-gold prof-plan" id="prof-plan">Gratuit</span>
+          <span class="owner-badge" id="prof-owner-badge" hidden>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.4 7 9.3 4-1.9 7-4.8 7-9.3V5.8z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></svg>
+            <span data-i18n="prof_owner_badge">Propriétaire vérifié</span>
+          </span>
+        </div>
         <div class="prof-head">
           <div class="prof-avatar" id="prof-avatar">
             <span id="prof-avatar-letter">S</span>
@@ -1495,14 +1508,6 @@
             </button>
           </div>
           <div class="prof-id">
-            <div class="prof-name-row">
-              <h3 id="prof-name">—</h3>
-              <span class="tag tag-gold prof-plan" id="prof-plan">Gratuit</span>
-              <span class="owner-badge" id="prof-owner-badge" hidden>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.4 7 9.3 4-1.9 7-4.8 7-9.3V5.8z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></svg>
-                <span data-i18n="prof_owner_badge">Propriétaire vérifié</span>
-              </span>
-            </div>
             <p id="prof-email">—</p>
           </div>
         </div>
