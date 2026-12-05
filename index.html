@@ -1176,7 +1176,7 @@
             <div class="f-brand">SWIFTT <span class="b-gold">FLIX</span></div>
             <p data-i18n="footer_tag">Vidéos IA et créations originales d'Andy Swiftt — en français et en anglais.</p>
             <div class="footer-actions">
-              <button class="btn btn-gold premium-open" type="button">
+              <button class="btn btn-gold premium-open" id="footer-premium-btn" type="button">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 5 3.2 11h12.6L21.5 5l-5.8 6.5L12 4.8l-3.7 6.7L2.5 5Z"/><path d="M5.5 20h13"/></svg>
                 <span data-i18n="footer_premium">Passer à Premium</span>
               </button>
@@ -1495,10 +1495,6 @@
         <div class="prof-name-row">
           <h3 id="prof-name">—</h3>
           <span class="tag tag-gold prof-plan" id="prof-plan">Gratuit</span>
-          <span class="owner-badge" id="prof-owner-badge" hidden>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.4 7 9.3 4-1.9 7-4.8 7-9.3V5.8z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></svg>
-            <span data-i18n="prof_owner_badge">Propriétaire vérifié</span>
-          </span>
         </div>
         <div class="prof-head">
           <div class="prof-avatar" id="prof-avatar">
@@ -1528,7 +1524,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3.5a2.8 2.8 0 1 1 4 4L8.5 20H4v-4.5Z"/><path d="m14.5 6 4 4"/></svg>
             <span data-i18n="prof_edit_btn">Modifier le profil</span>
           </button>
-          <button class="btn btn-gold premium-open" type="button">
+          <button class="btn btn-gold premium-open" id="prof-premium-btn" type="button">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 5 3.2 11h12.6L21.5 5l-5.8 6.5L12 4.8l-3.7 6.7L2.5 5Z"/><path d="M5.5 20h13"/></svg>
             <span data-i18n="prof_premium_btn">Passer à Premium</span>
           </button>
@@ -3541,6 +3537,14 @@
         });
 
         /* ----- Profil ----- */
+        /* Un compte déjà Premium / Pro VIP ne voit plus les boutons « Passer à Premium » */
+        function syncPremiumCtas() {
+          var pro = !!(sessionUser && sessionUser.plan === "vip");
+          var pb = document.getElementById("prof-premium-btn");
+          if (pb) pb.hidden = pro;
+          var fb = document.getElementById("footer-premium-btn");
+          if (fb) fb.hidden = pro;
+        }
         function updateProfileBtn() {
           var btn = document.getElementById("profile-btn");
           btn.classList.toggle("owner", !!(sessionUser && sessionUser.owner));
@@ -3552,6 +3556,7 @@
           } else {
             btn.innerHTML = PERSON_SVG;
           }
+          syncPremiumCtas();
         }
         function syncProfAvatar() {
           var box = document.getElementById("prof-avatar");
@@ -3580,8 +3585,8 @@
           var planEl = document.getElementById("prof-plan");
           planEl.textContent = sessionUser.owner ? t("prof_plan_vip") : t("prof_plan_free");
           planEl.classList.toggle("tag-vip", !!sessionUser.owner);
-          document.getElementById("prof-owner-badge").hidden = !sessionUser.owner;
           document.getElementById("prof-admin").hidden = !sessionUser.owner;
+          syncPremiumCtas();
         }
         function openProfile() {
           if (!sessionUser) { openLogin("login", false); return; }
