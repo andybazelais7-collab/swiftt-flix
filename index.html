@@ -969,6 +969,23 @@
       .door.today { outline: 2px solid #e5484d; outline-offset: 1px; }
       .door:disabled { opacity: 0.75; }
 
+      /* --- Supabase : synchro + upload par paquets --- */
+      .sync-note { max-width:1400px; margin:0 auto; padding:0 clamp(16px,4vw,54px); }
+      .sync-note p { margin:0 0 14px; padding:12px 16px; border-radius:10px; font-size:14.5px; font-weight:600;
+        background:rgba(217,169,44,.08); border:1px solid rgba(217,169,44,.35); color:var(--ink-2); }
+      .sync-note p strong { color:var(--gold-2); }
+      .thumb video.thumb-video { width:100%; height:100%; object-fit:cover; display:block; background:#000; }
+      .detail-hero video.detail-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+      .upload-drop { border:1.5px dashed var(--line); border-radius:12px; padding:22px; background:var(--bg-2); text-align:center; }
+      .upload-drop input[type=file] { width:100%; color:var(--ink-2); }
+      .upload-list { display:grid; gap:8px; margin-top:14px; }
+      .upload-item { display:flex; gap:10px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:14px; }
+      .upload-item .u-name { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; }
+      .upload-item .u-state { flex:none; font-weight:800; font-size:13px; color:var(--ink-3); }
+      .upload-item.ok .u-state { color:#7ce79b; } .upload-item.err .u-state { color:#ff9d8f; } .upload-item.busy .u-state { color:var(--gold-2); }
+      .upload-bar { height:8px; border-radius:99px; background:#26262c; overflow:hidden; margin-top:14px; }
+      .upload-bar i { display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--gold-deep),var(--gold-2)); transition:width .25s ease; }
+      .online-tag { color:#7ce79b !important; font-weight:800; }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .intro-logo, .intro-originals, .intro-status, .intro-bar, .intro-bar i, .search-field { animation: none; }
@@ -1065,6 +1082,7 @@
 
       <!-- ============ CATALOGUE : RANGÉES ============ -->
       <div id="catalogue">
+        <div class="sync-note" id="sync-note" hidden></div>
         <div class="rows" id="rows"></div>
         <div class="catalogue" id="catalogue-state"></div>
       </div>
@@ -1466,7 +1484,7 @@
             </button>
             <button type="button" data-atab="add">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              <span data-i18n="admin_tab_add">Ajouter une vidéo</span>
+              <span data-i18n="admin_tab_add">Ajouter des vidéos</span>
             </button>
             <button type="button" data-atab="export">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
@@ -1489,7 +1507,7 @@
                 <div class="stat-grid">
                   <div class="stat-card"><div class="stat-num" id="stat-total">0</div><div class="stat-label" data-i18n="admin_stat_total">Vidéos au catalogue</div></div>
                   <div class="stat-card"><div class="stat-num" id="stat-cats">0</div><div class="stat-label" data-i18n="admin_stat_cats">Catégories</div></div>
-                  <div class="stat-card"><div class="stat-num" id="stat-yt">0</div><div class="stat-label" data-i18n="admin_stat_yt">Vidéos YouTube</div></div>
+                  <div class="stat-card"><div class="stat-num" id="stat-yt">0</div><div class="stat-label" data-i18n="admin_stat_yt">Vidéos en ligne</div></div>
                   <div class="stat-card"><div class="stat-num" id="stat-files">0</div><div class="stat-label" data-i18n="admin_stat_files">Fichiers MP4</div></div>
                 </div>
                 <div class="stat-card" style="margin-bottom:8px;">
@@ -1502,7 +1520,7 @@
 
               <section data-apane="list" hidden>
                 <h2 data-i18n="admin_tab_list">Vidéos</h2>
-                <p class="admin-sub" data-i18n="admin_list_sub">Toutes les vidéos du catalogue : modifiez ou supprimez une entrée, les changements s'appliquent tout de suite sur le site.</p>
+                <p class="admin-sub" data-i18n="admin_list_sub">Toutes les vidéos du catalogue. Les vidéos « En ligne » viennent de Supabase et se gèrent depuis le tableau de bord Supabase.</p>
                 <div class="admin-search">
                   <input type="search" id="admin-search" data-i18n-ph="admin_search_ph" data-i18n-aria="admin_search_ph" placeholder="Rechercher dans le catalogue…" aria-label="Rechercher dans le catalogue" />
                 </div>
@@ -1510,59 +1528,35 @@
               </section>
 
               <section data-apane="add" hidden>
-                <h2 id="admin-form-heading" data-i18n="admin_add_heading">Ajouter une vidéo</h2>
-                <p class="admin-sub" data-i18n="admin_form_sub">Remplissez les champs : la vidéo apparaît dans le catalogue dès l'enregistrement.</p>
+                <h2 id="admin-form-heading" data-i18n="admin_add_heading">Ajouter des vidéos par paquet</h2>
+                <p class="admin-sub" data-i18n="admin_form_sub">Choisissez plusieurs fichiers vidéo d'un coup : ils sont envoyés dans Supabase et apparaissent pour tous les visiteurs, sans passer par GitHub.</p>
                 <form class="admin-form" id="admin-form">
-                  <div class="admin-field full">
-                    <label for="f-title" data-i18n="f_title">Titre</label>
-                    <input type="text" id="f-title" required />
-                  </div>
                   <div class="admin-field">
-                    <label for="f-category" data-i18n="f_category">Catégorie</label>
+                    <label for="f-category" data-i18n="f_category">Catégorie (pour tout le paquet)</label>
                     <input type="text" id="f-category" list="cat-list" required />
                     <datalist id="cat-list"></datalist>
                   </div>
                   <div class="admin-field">
-                    <label for="f-type" data-i18n="f_type">Type de source</label>
-                    <select id="f-type">
-                      <option value="youtube">YouTube</option>
-                      <option value="file">MP4</option>
-                    </select>
+                    <label for="f-title-single" data-i18n="f_title_single">Titre (si un seul fichier)</label>
+                    <input type="text" id="f-title-single" placeholder="Optionnel — sinon le nom du fichier est utilisé" />
                   </div>
                   <div class="admin-field full">
-                    <label for="f-source" data-i18n="f_source">Lien YouTube ou fichier MP4</label>
-                    <input type="text" id="f-source" required placeholder="https://youtu.be/… ou assets/video.mp4" />
-                  </div>
-                  <div class="admin-field full">
-                    <label for="f-poster" data-i18n="f_poster">Image de la carte (optionnel)</label>
-                    <input type="text" id="f-poster" placeholder="assets/image.jpg" />
-                  </div>
-                  <div class="admin-field">
-                    <label for="f-year" data-i18n="f_year">Année</label>
-                    <input type="number" id="f-year" min="2000" max="2100" placeholder="2026" />
-                  </div>
-                  <div class="admin-field">
-                    <label for="f-rating" data-i18n="f_rating">Note (sur 10)</label>
-                    <input type="number" id="f-rating" min="0" max="10" step="0.1" placeholder="8.5" />
-                  </div>
-                  <div class="admin-field">
-                    <label for="f-duration" data-i18n="f_duration">Durée</label>
-                    <input type="text" id="f-duration" placeholder="1:30" />
-                  </div>
-                  <div class="admin-field">
-                    <label for="f-featured" data-i18n="f_featured">Mettre à la une</label>
-                    <select id="f-featured">
-                      <option value="no" data-i18n="opt_no">Non</option>
-                      <option value="yes" data-i18n="opt_yes">Oui</option>
-                    </select>
+                    <label data-i18n="f_files">Fichiers vidéo MP4 — choisissez-en plusieurs d'un coup</label>
+                    <div class="upload-drop">
+                      <input type="file" id="f-files" accept="video/*,.mp4,.mov,.webm,.m4v" multiple />
+                      <p style="margin:10px 0 0;color:var(--ink-3);font-size:13.5px;" data-i18n="f_files_hint">Aucune limite de longueur. Chaque fichier monte dans Supabase, puis apparaît pour tous les visiteurs — sans GitHub.</p>
+                    </div>
+                    <div class="upload-bar" id="upload-bar-wrap" hidden><i id="upload-bar"></i></div>
+                    <div class="upload-list" id="upload-list"></div>
+                    <p class="admin-error" id="upload-status" hidden></p>
                   </div>
                   <div class="admin-field full">
                     <label for="f-desc" data-i18n="f_desc">Description</label>
                     <textarea id="f-desc"></textarea>
                   </div>
-                  <p class="admin-error" id="admin-form-error" hidden data-i18n="admin_form_error">Titre, catégorie et lien source sont obligatoires.</p>
+                  <p class="admin-error" id="admin-form-error" hidden data-i18n="admin_form_error">Choisissez au moins un fichier vidéo et une catégorie.</p>
                   <div class="admin-form-actions">
-                    <button class="btn btn-gold" type="submit" id="admin-save" data-i18n="admin_save">Enregistrer la vidéo</button>
+                    <button class="btn btn-gold" type="submit" id="admin-save" data-i18n="admin_save">Envoyer les vidéos</button>
                     <button class="btn btn-ghost" type="button" id="admin-cancel-edit" hidden data-i18n="admin_cancel_edit">Annuler la modification</button>
                   </div>
                 </form>
@@ -1570,8 +1564,8 @@
 
               <section data-apane="export" hidden>
                 <h2 data-i18n="admin_export_title">Exporter le catalogue</h2>
-                <p class="admin-sub" data-i18n="admin_export_sub">Les vidéos ajoutées ici s'affichent tout de suite sur le site, le temps de la visite. Pour les publier définitivement, copiez ce code et envoyez-le à SWIFTT AI, qui l'intégrera à la page.</p>
-                <div class="admin-note" data-i18n-html="admin_export_note"><strong>Astuce :</strong> le bouton « Télécharger » crée un fichier <strong>swiftt-flix-videos.js</strong> prêt à envoyer tel quel à SWIFTT AI.</div>
+                <p class="admin-sub" data-i18n="admin_export_sub">Le catalogue est en ligne sur Supabase : les vidéos ajoutées depuis l'onglet « Ajouter des vidéos » sont publiées immédiatement pour tous les visiteurs. Cet écran garde une copie du catalogue actuel, au cas où.</p>
+                <div class="admin-note" data-i18n-html="admin_export_note"><strong>En ligne :</strong> plus besoin d'envoyer de fichier — l'ajout par paquet publie directement les vidéos sur le site.</div>
                 <textarea class="export-code" id="export-code" readonly></textarea>
                 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
                   <button class="btn btn-gold" type="button" id="export-copy" data-i18n="admin_copy">Copier le code</button>
@@ -1634,51 +1628,51 @@
 
     <script>
       /* =====================================================================
-         SWIFTT FLIX — LISTE DES VIDÉOS / VIDEO LIST
+         SWIFTT FLIX — CATALOGUE EN LIGNE (Supabase)
          =====================================================================
-         C'est ICI que les vidéos s'ajoutent. Chaque vidéo = une entrée
-         dans la liste ci-dessous. Pour ajouter une vidéo, copiez un
-         exemple, retirez les « // », et changez les valeurs.
-
-         Les champs :
-           title       : titre de la vidéo
-           category    : "Musique", "Scène IA", "Comédie", "Publicité"…
-                         (chaque catégorie crée automatiquement sa rangée)
-           year        : année affichée (ex. 2026) — OPTIONNEL
-           rating      : note sur 10 affichée avec une étoile (ex. 8.7) — OPTIONNEL
-           duration    : durée affichée (ex. "0:45", "1:30")
-           description : résumé court affiché dans la fiche détail — OPTIONNEL
-           poster      : image de la carte (ex. "assets/nom-image.jpg") — OPTIONNEL
-           type        : "youtube" (lien YouTube « Non répertorié »)
-                         ou "file" (fichier MP4 dans le dossier assets/)
-           source      : le lien YouTube, ou le nom du fichier MP4
-           featured    : true = la vidéo apparaît en grand dans le hero
-
-         EXEMPLE — vidéo YouTube :
-         {
-           title: "Mon premier clip",
-           category: "Musique",
-           year: 2026,
-           rating: 8.7,
-           duration: "0:45",
-           description: "Un clip IA généré de A à Z.",
-           poster: "",
-           type: "youtube",
-           source: "https://youtu.be/XXXXXXX",
-           featured: true
-         },
-
-         EXEMPLE — fichier MP4 direct :
-         {
-           title: "Scène IA numéro 1",
-           category: "Scène IA",
-           duration: "1:12",
-           poster: "assets/scene-1.jpg",
-           type: "file",
-           source: "assets/scene-1.mp4"
-         },
+         Les vidéos viennent de Supabase : table « videos » + bucket public
+         « videos ». L'Admin du site envoie les fichiers MP4 par paquets ;
+         ils apparaissent ensuite pour tous les visiteurs, sans GitHub.
+         Aucune vidéo YouTube : lecture MP4 native uniquement, sans limite
+         de longueur.
       ===================================================================== */
-      var VIDEOS = [
+      /* ============ Supabase (catalogue en ligne) ============ */
+      var SUPABASE_URL = "https://fgobqfoohdyxsnkywsqz.supabase.co";
+      var SUPABASE_KEY = "sb_publishable_gCib_J5QBTdUmF6g88h48w_8J3IrUif";
+      function supaHeaders(extra) {
+        var h = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY };
+        if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
+        return h;
+      }
+      function publicVideoUrl(filePath) {
+        return SUPABASE_URL + "/storage/v1/object/public/videos/" + encodeURI(filePath);
+      }
+      function formatDuration(sec) {
+        var n = parseInt(sec, 10);
+        if (isNaN(n) || n < 0) return "";
+        var h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), ss = n % 60;
+        function pad(x) { return (x < 10 ? "0" : "") + x; }
+        return h > 0 ? h + ":" + pad(m) + ":" + pad(ss) : m + ":" + pad(ss);
+      }
+      function mapSupaRow(r, idx, total) {
+        return {
+          id: r.id,
+          title: r.title || "Sans titre",
+          category: r.category || "Création IA",
+          duration: formatDuration(r.duration_seconds),
+          duration_seconds: r.duration_seconds,
+          description: r.description || "",
+          poster: "",
+          type: "file",
+          source: publicVideoUrl(r.file_path),
+          file_path: r.file_path,
+          online: true,
+          featured: idx === 0
+        };
+      }
+
+      /* Vidéo locale de secours : affichée si le catalogue en ligne est vide ou injoignable. */
+      var FALLBACK_VIDEOS = [
         {
           title: "Première vidéo IA",
           category: "Création IA",
@@ -1692,6 +1686,8 @@
           featured: true
         }
       ];
+      var VIDEOS = FALLBACK_VIDEOS.slice();
+      var catalogOnline = false;
 
       /* ================= Traductions FR / EN ================= */
       var I18N = {
@@ -1741,7 +1737,7 @@
           footer_rights: "© 2026 SWIFTT FLIX. Tous droits réservés.",
           footer_free: "Toutes les vidéos sont des créations IA originales.",
           player_close: "Fermer le lecteur",
-          player_error: "Le lien YouTube n'est pas valide. Vérifiez le champ « source » de l'entrée.",
+          player_error: "La vidéo n'a pas pu être lue. Vérifiez votre connexion, puis réessayez.",
           watch_aria: function (t) { return "Regarder : " + t; },
           untitled: "Sans titre",
           admin_btn: "Admin",
@@ -1754,25 +1750,28 @@
           admin_unlock: "Entrer",
           admin_tab_dash: "Tableau de bord",
           admin_tab_list: "Vidéos",
-          admin_tab_add: "Ajouter une vidéo",
+          admin_tab_add: "Ajouter des vidéos",
           admin_tab_export: "Exporter",
           admin_dash_sub: "Vue d'ensemble du catalogue SWIFTT FLIX.",
           admin_stat_total: "Vidéos au catalogue",
           admin_stat_cats: "Catégories",
-          admin_stat_yt: "Vidéos YouTube",
+          admin_stat_yt: "Vidéos en ligne",
           admin_stat_files: "Fichiers MP4",
           admin_featured: "À la une",
           admin_recent: "Dernières vidéos",
           admin_none: "Aucune vidéo pour le moment. Ajoutez la première depuis l'onglet « Ajouter une vidéo ».",
-          admin_list_sub: "Toutes les vidéos du catalogue : modifiez ou supprimez une entrée, les changements s'appliquent tout de suite sur le site.",
+          admin_list_sub: "Toutes les vidéos du catalogue. Les vidéos « En ligne » viennent de Supabase et se gèrent depuis le tableau de bord Supabase.",
           admin_search_ph: "Rechercher dans le catalogue…",
-          admin_add_heading: "Ajouter une vidéo",
+          admin_add_heading: "Ajouter des vidéos par paquet",
           admin_edit_heading: "Modifier la vidéo",
-          admin_form_sub: "Remplissez les champs : la vidéo apparaît dans le catalogue dès l'enregistrement.",
+          admin_form_sub: "Choisissez plusieurs fichiers vidéo d'un coup : ils sont envoyés dans Supabase et apparaissent pour tous les visiteurs, sans passer par GitHub.",
           f_title: "Titre",
           f_category: "Catégorie",
+          f_files: "Fichiers vidéo MP4 — choisissez-en plusieurs d'un coup",
+          f_files_hint: "Aucune limite de longueur. Chaque fichier monte dans Supabase, puis apparaît pour tous les visiteurs — sans GitHub.",
+          f_title_single: "Titre (si un seul fichier)",
           f_type: "Type de source",
-          f_source: "Lien YouTube ou fichier MP4",
+          f_source: "Fichier MP4",
           f_poster: "Image de la carte (optionnel)",
           f_year: "Année",
           f_rating: "Note (sur 10)",
@@ -1781,16 +1780,16 @@
           f_desc: "Description",
           opt_no: "Non",
           opt_yes: "Oui",
-          admin_save: "Enregistrer la vidéo",
+          admin_save: "Envoyer les vidéos",
           admin_update: "Enregistrer les modifications",
           admin_cancel_edit: "Annuler la modification",
-          admin_form_error: "Titre, catégorie et lien source sont obligatoires.",
+          admin_form_error: "Choisissez au moins un fichier vidéo et une catégorie.",
           admin_edit: "Modifier",
           admin_delete: "Supprimer",
           admin_confirm_delete: "Confirmer ?",
           admin_export_title: "Exporter le catalogue",
-          admin_export_sub: "Les vidéos ajoutées ici s'affichent tout de suite sur le site, le temps de la visite. Pour les publier définitivement, copiez ce code et envoyez-le à SWIFTT AI, qui l'intégrera à la page.",
-          admin_export_note: "<strong>Astuce :</strong> le bouton « Télécharger » crée un fichier <strong>swiftt-flix-videos.js</strong> prêt à envoyer tel quel à SWIFTT AI.",
+          admin_export_sub: "Le catalogue est en ligne sur Supabase : les vidéos ajoutées depuis l'onglet « Ajouter des vidéos » sont publiées immédiatement pour tous les visiteurs. Cet écran garde une copie du catalogue actuel, au cas où.",
+          admin_export_note: "<strong>En ligne :</strong> plus besoin d'envoyer de fichier — l'ajout par paquet publie directement les vidéos sur le site.",
           admin_copy: "Copier le code",
           admin_copied: "Copié !",
           admin_download: "Télécharger le fichier (.js)",
@@ -1926,7 +1925,7 @@
           footer_app: "Télécharger l'app",
           footer_made: "Conçu par ANDY SWIFTT",
           info_help_t: "Centre d'aide",
-          info_help_b: "<p><strong>Comment regarder une vidéo ?</strong></p><p>Touchez une carte du catalogue : la fiche s'ouvre, puis touchez « Regarder ». La lecture est sans limite de durée, sur toutes les vidéos.</p><p><strong>Ma Liste</strong></p><p>Touchez le bouton + sur une vidéo pour l'ajouter à votre liste, et retrouvez-la dans la rangée « Ma Liste » ou via l'onglet Ma Liste en bas de l'écran.</p><p><strong>Téléchargements</strong></p><p>Sur les vidéos en fichier MP4, le bouton « Télécharger » de la fiche enregistre la vidéo sur votre appareil.</p><p><strong>Premium</strong></p><p>La page Premium détaille les formules (300 HTG par mois ou 750 HTG pour 3 mois), le paiement par MonCash / NatCash ou par carte, et les avantages.</p><p><strong>Ajouter une vidéo au catalogue</strong></p><p>Ouvrez l'espace Admin, ajoutez la vidéo, puis exportez le catalogue et envoyez le fichier à SWIFTT AI pour la publication définitive.</p>",
+          info_help_b: "<p><strong>Comment regarder une vidéo ?</strong></p><p>Touchez une carte du catalogue : la fiche s'ouvre, puis touchez « Regarder ». La lecture est sans limite de durée, sur toutes les vidéos.</p><p><strong>Ma Liste</strong></p><p>Touchez le bouton + sur une vidéo pour l'ajouter à votre liste, et retrouvez-la dans la rangée « Ma Liste » ou via l'onglet Ma Liste en bas de l'écran.</p><p><strong>Téléchargements</strong></p><p>Le bouton « Télécharger » de la fiche enregistre la vidéo sur votre appareil.</p><p><strong>Premium</strong></p><p>La page Premium détaille les formules (300 HTG par mois ou 750 HTG pour 3 mois), le paiement par MonCash / NatCash ou par carte, et les avantages.</p><p><strong>Ajouter des vidéos au catalogue</strong></p><p>Ouvrez l'espace Admin, choisissez plusieurs fichiers vidéo d'un coup : ils sont publiés immédiatement pour tous les visiteurs.</p>",
           info_terms_t: "Conditions",
           info_terms_b: "<p>SWIFTT FLIX est la plateforme de vidéos IA d'Andy Swiftt, éditée par ANDY SWIFTT LLC. Toutes les vidéos publiées sont des créations IA originales.</p><p><strong>Lecture.</strong> Les vidéos se regardent sans limite de durée. Le catalogue reste accessible gratuitement, sans compte.</p><p><strong>Premium.</strong> Les formules Premium sont proposées à 300 HTG pour un mois et 750 HTG pour trois mois. Le paiement mobile (MonCash / NatCash) est un paiement unique, sans prélèvement automatique ; le renouvellement se fait par un nouveau paiement. Le paiement par carte peut inclure un essai gratuit de 3 jours, annulable en un clic avant la fin de l'essai.</p><p><strong>Contenu.</strong> Les vidéos restent la propriété de leurs créateurs. Le téléchargement est réservé à un usage personnel.</p>",
           info_credits_t: "Crédits",
@@ -1978,7 +1977,7 @@
           footer_rights: "© 2026 SWIFTT FLIX. All rights reserved.",
           footer_free: "All videos are original AI creations.",
           player_close: "Close the player",
-          player_error: "The YouTube link is not valid. Check the entry's “source” field.",
+          player_error: "The video could not be played. Check your connection and try again.",
           watch_aria: function (t) { return "Watch: " + t; },
           untitled: "Untitled",
           admin_btn: "Admin",
@@ -1991,25 +1990,28 @@
           admin_unlock: "Enter",
           admin_tab_dash: "Dashboard",
           admin_tab_list: "Videos",
-          admin_tab_add: "Add a video",
+          admin_tab_add: "Add videos",
           admin_tab_export: "Export",
           admin_dash_sub: "Overview of the SWIFTT FLIX catalog.",
           admin_stat_total: "Videos in catalog",
           admin_stat_cats: "Categories",
-          admin_stat_yt: "YouTube videos",
+          admin_stat_yt: "Online videos",
           admin_stat_files: "MP4 files",
           admin_featured: "Featured",
           admin_recent: "Latest videos",
           admin_none: "No videos yet. Add the first one from the “Add a video” tab.",
-          admin_list_sub: "Every video in the catalog: edit or delete an entry, changes apply to the site right away.",
+          admin_list_sub: "Every video in the catalog. Videos marked “Online” come from Supabase and are managed from the Supabase dashboard.",
           admin_search_ph: "Search the catalog…",
-          admin_add_heading: "Add a video",
+          admin_add_heading: "Add videos in bulk",
           admin_edit_heading: "Edit video",
-          admin_form_sub: "Fill in the fields: the video appears in the catalog as soon as you save.",
+          admin_form_sub: "Pick several video files at once: they are uploaded to Supabase and appear for every visitor, with no GitHub step.",
           f_title: "Title",
           f_category: "Category",
+          f_files: "MP4 video files — pick several at once",
+          f_files_hint: "No length limit. Each file uploads to Supabase, then appears for every visitor — no GitHub.",
+          f_title_single: "Title (for a single file)",
           f_type: "Source type",
-          f_source: "YouTube link or MP4 file",
+          f_source: "MP4 file",
           f_poster: "Card image (optional)",
           f_year: "Year",
           f_rating: "Rating (out of 10)",
@@ -2018,16 +2020,16 @@
           f_desc: "Description",
           opt_no: "No",
           opt_yes: "Yes",
-          admin_save: "Save video",
+          admin_save: "Upload the videos",
           admin_update: "Save changes",
           admin_cancel_edit: "Cancel editing",
-          admin_form_error: "Title, category and source link are required.",
+          admin_form_error: "Pick at least one video file and a category.",
           admin_edit: "Edit",
           admin_delete: "Delete",
           admin_confirm_delete: "Confirm?",
           admin_export_title: "Export the catalog",
-          admin_export_sub: "Videos added here show on the site right away, for this visit. To publish them permanently, copy this code and send it to SWIFTT AI, who will add it to the page.",
-          admin_export_note: "<strong>Tip:</strong> the “Download” button creates a <strong>swiftt-flix-videos.js</strong> file ready to send as-is to SWIFTT AI.",
+          admin_export_sub: "The catalog lives on Supabase: videos added from the “Add videos” tab are published right away for every visitor. This screen keeps a backup copy of the current catalog.",
+          admin_export_note: "<strong>Online:</strong> no file to send anymore — bulk upload publishes videos straight to the site.",
           admin_copy: "Copy the code",
           admin_copied: "Copied!",
           admin_download: "Download the file (.js)",
@@ -2163,7 +2165,7 @@
           footer_app: "Download the app",
           footer_made: "Designed by ANDY SWIFTT",
           info_help_t: "Help center",
-          info_help_b: "<p><strong>How do I watch a video?</strong></p><p>Tap a catalog card: the details open, then tap “Watch”. Watching has no duration limit, on every video.</p><p><strong>My List</strong></p><p>Tap the + button on any video to add it to your list, and find it in the “My List” row or via the My List tab at the bottom of the screen.</p><p><strong>Downloads</strong></p><p>On MP4 file videos, the “Download” button in the details saves the video to your device.</p><p><strong>Premium</strong></p><p>The Premium page details the plans (300 HTG per month or 750 HTG for 3 months), payment by MonCash / NatCash or card, and the benefits.</p><p><strong>Adding a video to the catalog</strong></p><p>Open the Admin area, add the video, then export the catalog and send the file to SWIFTT AI for final publishing.</p>",
+          info_help_b: "<p><strong>How do I watch a video?</strong></p><p>Tap a catalog card: the details open, then tap “Watch”. Watching has no duration limit, on every video.</p><p><strong>My List</strong></p><p>Tap the + button on any video to add it to your list, and find it in the “My List” row or via the My List tab at the bottom of the screen.</p><p><strong>Downloads</strong></p><p>The “Download” button in the details saves the video to your device.</p><p><strong>Premium</strong></p><p>The Premium page details the plans (300 HTG per month or 750 HTG for 3 months), payment by MonCash / NatCash or card, and the benefits.</p><p><strong>Adding videos to the catalog</strong></p><p>Open the Admin area and pick several video files at once: they are published right away for every visitor.</p>",
           info_terms_t: "Terms",
           info_terms_b: "<p>SWIFTT FLIX is Andy Swiftt's AI video platform, published by ANDY SWIFTT LLC. All published videos are original AI creations.</p><p><strong>Watching.</strong> Videos play with no duration limit. The catalog stays free to watch, with no account needed.</p><p><strong>Premium.</strong> Premium plans are 300 HTG for one month and 750 HTG for three months. Mobile payment (MonCash / NatCash) is a one-time payment with no automatic charge; renewal happens with a new payment. Card payment may include a 3-day free trial, cancellable in one click before the trial ends.</p><p><strong>Content.</strong> Videos remain their creators' property. Downloads are for personal use only.</p>",
           info_credits_t: "Credits",
@@ -2190,12 +2192,36 @@
         var featuredVideo = null;
         var detailVideo = null;
 
-        function youtubeId(source) {
-          if (!source) return "";
-          var s = String(source).trim();
-          if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
-          var m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-          return m ? m[1] : "";
+        function setSyncNote(html) {
+          var box = document.getElementById("sync-note");
+          if (!box) return;
+          if (html) { box.innerHTML = "<p>" + html + "</p>"; box.hidden = false; }
+          else { box.innerHTML = ""; box.hidden = true; }
+        }
+        function loadCatalog() {
+          fetch(SUPABASE_URL + "/rest/v1/videos?select=id,title,category,file_path,duration_seconds,description,created_at&order=created_at.desc", { headers: supaHeaders() })
+            .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+            .then(function (rows) {
+              if (rows && rows.length) {
+                catalogOnline = true;
+                VIDEOS = rows.map(function (r, i) { return mapSupaRow(r, i, rows.length); });
+                setSyncNote("");
+              } else {
+                catalogOnline = false;
+                VIDEOS = FALLBACK_VIDEOS.slice();
+              }
+              refreshSite();
+              if (adminUnlocked) renderAdmin();
+            })
+            .catch(function () {
+              catalogOnline = false;
+              VIDEOS = FALLBACK_VIDEOS.slice();
+              setSyncNote(lang === "fr"
+                ? "<strong>Catalogue en ligne indisponible pour le moment</strong> — la vidéo de secours s'affiche. Vérifiez votre connexion, puis rechargez la page."
+                : "<strong>Online catalog unavailable right now</strong> — showing the backup video. Check your connection, then reload the page.");
+              refreshSite();
+              if (adminUnlocked) renderAdmin();
+            });
         }
         function catOf(v) { return (v.category || "").trim(); }
         function ratingText(v) {
@@ -2227,6 +2253,13 @@
             var img = document.createElement("img");
             img.src = v.poster; img.alt = ""; img.loading = "lazy";
             thumb.appendChild(img);
+          } else if (v.source) {
+            var tv = document.createElement("video");
+            tv.className = "thumb-video";
+            tv.src = v.source + "#t=0.5";
+            tv.muted = true; tv.setAttribute("playsinline", ""); tv.preload = "metadata";
+            tv.setAttribute("aria-hidden", "true");
+            thumb.appendChild(tv);
           } else {
             var ph = document.createElement("div");
             ph.className = "placeholder"; ph.setAttribute("aria-hidden", "true");
@@ -2377,6 +2410,12 @@
             var img = document.createElement("img");
             img.className = "spot-poster"; img.src = v.poster; img.alt = "";
             card.appendChild(img);
+          } else if (v.source) {
+            var sv = document.createElement("video");
+            sv.className = "spot-poster"; sv.src = v.source + "#t=0.5";
+            sv.muted = true; sv.setAttribute("playsinline", ""); sv.preload = "metadata";
+            sv.setAttribute("aria-hidden", "true");
+            card.appendChild(sv);
           } else {
             var ph = document.createElement("div");
             ph.className = "spot-poster-ph"; ph.setAttribute("aria-hidden", "true");
@@ -2516,11 +2555,17 @@
           detailVideo = v;
           detailLastFocus = document.activeElement;
           var heroBox = document.getElementById("detail-hero");
-          heroBox.querySelectorAll("img, .placeholder").forEach(function (n) { n.remove(); });
+          heroBox.querySelectorAll("img, .placeholder, video.detail-video").forEach(function (n) { n.remove(); });
           if (v.poster) {
             var img = document.createElement("img");
             img.src = v.poster; img.alt = "";
             heroBox.insertBefore(img, heroBox.firstChild);
+          } else if (v.source) {
+            var dv = document.createElement("video");
+            dv.className = "detail-video"; dv.src = v.source + "#t=0.5";
+            dv.muted = true; dv.setAttribute("playsinline", ""); dv.preload = "metadata";
+            dv.setAttribute("aria-hidden", "true");
+            heroBox.insertBefore(dv, heroBox.firstChild);
           } else {
             var ph = document.createElement("div");
             ph.className = "placeholder"; ph.setAttribute("aria-hidden", "true");
@@ -2561,7 +2606,7 @@
           }
 
           var dlBtn = document.getElementById("detail-download");
-          if (v.type === "file" && v.source) {
+          if (v.source) {
             dlBtn.hidden = false;
             dlBtn.href = v.source;
             dlBtn.setAttribute("download", "");
@@ -2608,28 +2653,27 @@
 
           frame.innerHTML = "";
           frame.classList.toggle("square", v.ratio === "1:1");
-          if (v.type === "youtube") {
-            var id = youtubeId(v.source);
-            if (id) {
-              var ifr = document.createElement("iframe");
-              ifr.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
-              ifr.title = v.title || "YouTube";
-              ifr.setAttribute("allow", "accelerometer; autoplay; encrypted-media; picture-in-picture");
-              ifr.setAttribute("allowfullscreen", "");
-              frame.appendChild(ifr);
-            } else {
-              var err = document.createElement("p");
-              err.className = "frame-error";
-              err.textContent = t("player_error");
-              frame.appendChild(err);
-            }
+          if (!v.source) {
+            var err = document.createElement("p");
+            err.className = "frame-error";
+            err.textContent = t("player_error");
+            frame.appendChild(err);
           } else {
             var vid = document.createElement("video");
             vid.src = v.source;
             vid.controls = true;
             vid.autoplay = true;
+            vid.preload = "metadata";
             vid.setAttribute("playsinline", "");
             if (v.poster) vid.poster = v.poster;
+            vid.addEventListener("error", function () {
+              if (!frame.querySelector(".frame-error")) {
+                var e2 = document.createElement("p");
+                e2.className = "frame-error";
+                e2.textContent = t("player_error");
+                frame.appendChild(e2);
+              }
+            });
             frame.appendChild(vid);
           }
           playerOverlay.hidden = false;
@@ -2790,6 +2834,12 @@
             var img = document.createElement("img");
             img.src = v.poster; img.alt = ""; img.loading = "lazy";
             thumb.appendChild(img);
+          } else if (v.source) {
+            var av = document.createElement("video");
+            av.src = v.source + "#t=0.5"; av.muted = true; av.preload = "metadata";
+            av.setAttribute("playsinline", ""); av.setAttribute("aria-hidden", "true");
+            av.style.cssText = "width:100%;height:100%;object-fit:cover;background:#000;";
+            thumb.appendChild(av);
           } else {
             var ph = document.createElement("div");
             ph.className = "placeholder"; ph.setAttribute("aria-hidden", "true");
@@ -2805,7 +2855,7 @@
           var p = document.createElement("p");
           var parts = [];
           if (catOf(v)) parts.push(catOf(v));
-          parts.push(v.type === "file" ? "MP4" : "YouTube");
+          parts.push("MP4");
           if (v.year) parts.push(v.year);
           if (v.duration) parts.push(v.duration);
           p.textContent = parts.join(" · ");
@@ -2815,9 +2865,15 @@
             ft.textContent = " · ★ " + t("admin_feat_tag");
             p.appendChild(ft);
           }
+          if (v.online) {
+            var ot = document.createElement("span");
+            ot.className = "online-tag";
+            ot.textContent = " · " + (lang === "fr" ? "En ligne" : "Online");
+            p.appendChild(ot);
+          }
           info.appendChild(p);
           item.appendChild(info);
-          if (withActions) {
+          if (withActions && !v.online) {
             var acts = document.createElement("div");
             acts.className = "a-actions";
             var editBtn = document.createElement("button");
@@ -2859,7 +2915,8 @@
           VIDEOS.forEach(function (v) {
             var c = catOf(v);
             if (c && cats.indexOf(c) === -1) cats.push(c);
-            if (v.type === "file") files++; else yt++;
+            files++;
+            if (v.online) yt++;
             if (v.featured && !feat) feat = v;
           });
           if (!feat && VIDEOS.length) feat = VIDEOS[0];
@@ -2917,74 +2974,116 @@
           renderSearch();
         }
 
-        /* Formulaire : ajout / modification */
-        var adminForm = document.getElementById("admin-form");
-        function fillForm(v) {
-          document.getElementById("f-title").value = v ? (v.title || "") : "";
-          document.getElementById("f-category").value = v ? (v.category || "") : "";
-          document.getElementById("f-type").value = v ? (v.type || "youtube") : "youtube";
-          document.getElementById("f-source").value = v ? (v.source || "") : "";
-          document.getElementById("f-poster").value = v ? (v.poster || "") : "";
-          document.getElementById("f-year").value = v ? (v.year || "") : "";
-          document.getElementById("f-rating").value = v ? (v.rating != null ? v.rating : "") : "";
-          document.getElementById("f-duration").value = v ? (v.duration || "") : "";
-          document.getElementById("f-featured").value = v && v.featured ? "yes" : "no";
-          document.getElementById("f-desc").value = v ? (v.description || "") : "";
-          document.getElementById("admin-form-error").hidden = true;
-        }
-        function startEdit(v) {
-          editingVideo = v;
-          fillForm(v);
-          document.getElementById("admin-form-heading").removeAttribute("data-i18n");
-          document.getElementById("admin-form-heading").textContent = t("admin_edit_heading");
-          document.getElementById("admin-save").removeAttribute("data-i18n");
-          document.getElementById("admin-save").textContent = t("admin_update");
-          document.getElementById("admin-cancel-edit").hidden = false;
-          showAdminTab("add");
-        }
+        /* Formulaire : envoi par paquets vers Supabase */
+        function fillForm(v) { /* l'ancien mode édition n'est plus utilisé */ }
+        function startEdit(v) { showAdminTab("add"); }
         function cancelEdit() {
           editingVideo = null;
-          fillForm(null);
-          document.getElementById("admin-form-heading").removeAttribute("data-i18n");
-          document.getElementById("admin-form-heading").textContent = t("admin_add_heading");
-          document.getElementById("admin-save").removeAttribute("data-i18n");
-          document.getElementById("admin-save").textContent = t("admin_save");
-          document.getElementById("admin-cancel-edit").hidden = true;
+          var ff = document.getElementById("f-files");
+          if (ff) ff.value = "";
+          document.getElementById("admin-form-error").hidden = true;
         }
         document.getElementById("admin-cancel-edit").addEventListener("click", cancelEdit);
+
+        function cleanTitle(name) {
+          var base = String(name || "").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
+          return base ? base.charAt(0).toUpperCase() + base.slice(1) : "Sans titre";
+        }
+        function safeFileName(name) {
+          return String(name || "video.mp4").toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/^-+|-+$/g, "") || "video.mp4";
+        }
+        function getFileDuration(file) {
+          return new Promise(function (resolve) {
+            var url = URL.createObjectURL(file);
+            var tmp = document.createElement("video");
+            tmp.preload = "metadata"; tmp.muted = true; tmp.src = url;
+            var done = false;
+            function finish(val) { if (done) return; done = true; URL.revokeObjectURL(url); resolve(val); }
+            tmp.addEventListener("loadedmetadata", function () { finish(isFinite(tmp.duration) ? Math.round(tmp.duration) : null); });
+            tmp.addEventListener("error", function () { finish(null); });
+            setTimeout(function () { finish(null); }, 12000);
+          });
+        }
+        var uploading = false;
         adminForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          var title = document.getElementById("f-title").value.trim();
-          var category = document.getElementById("f-category").value.trim();
-          var source = document.getElementById("f-source").value.trim();
+          if (uploading) return;
           var err = document.getElementById("admin-form-error");
-          if (!title || !category || !source) { err.hidden = false; return; }
+          var status = document.getElementById("upload-status");
+          var listBox = document.getElementById("upload-list");
+          var barWrap = document.getElementById("upload-bar-wrap");
+          var bar = document.getElementById("upload-bar");
+          var category = document.getElementById("f-category").value.trim();
+          var singleTitle = document.getElementById("f-title-single").value.trim();
+          var desc = document.getElementById("f-desc").value.trim();
+          var input = document.getElementById("f-files");
+          var files = input && input.files ? Array.prototype.slice.call(input.files) : [];
+          if (!files.length || !category) { err.hidden = false; return; }
           err.hidden = true;
-          var yearVal = document.getElementById("f-year").value.trim();
-          var ratingVal = document.getElementById("f-rating").value.trim();
-          var data = {
-            title: title,
-            category: category,
-            type: document.getElementById("f-type").value,
-            source: source,
-            poster: document.getElementById("f-poster").value.trim(),
-            year: yearVal ? parseInt(yearVal, 10) : "",
-            rating: ratingVal ? parseFloat(ratingVal) : "",
-            duration: document.getElementById("f-duration").value.trim(),
-            description: document.getElementById("f-desc").value.trim(),
-            featured: document.getElementById("f-featured").value === "yes"
-          };
-          if (data.featured) VIDEOS.forEach(function (o) { o.featured = false; });
-          if (editingVideo) {
-            Object.keys(data).forEach(function (k) { editingVideo[k] = data[k]; });
-          } else {
-            VIDEOS.push(data);
-          }
-          cancelEdit();
-          pendingDelete = null;
-          refreshSite();
-          renderAdmin();
-          showAdminTab("list");
+          uploading = true;
+          var saveBtn = document.getElementById("admin-save");
+          saveBtn.disabled = true;
+          listBox.innerHTML = "";
+          status.hidden = true;
+          barWrap.hidden = false;
+          bar.style.width = "0%";
+          var rows = files.map(function (f) {
+            var row = document.createElement("div");
+            row.className = "upload-item";
+            row.innerHTML = '<span class="u-name"></span><span class="u-state"></span>';
+            row.querySelector(".u-name").textContent = f.name;
+            row.querySelector(".u-state").textContent = lang === "fr" ? "En attente" : "Waiting";
+            listBox.appendChild(row);
+            return row;
+          });
+          var okCount = 0, failCount = 0;
+          var chain = Promise.resolve();
+          files.forEach(function (file, i) {
+            chain = chain.then(function () {
+              var row = rows[i];
+              var state = row.querySelector(".u-state");
+              row.classList.add("busy");
+              state.textContent = lang === "fr" ? "Envoi…" : "Uploading…";
+              var title = files.length === 1 && singleTitle ? singleTitle : cleanTitle(file.name);
+              var path = Date.now() + "-" + i + "-" + safeFileName(file.name);
+              return getFileDuration(file).then(function (dur) {
+                return fetch(SUPABASE_URL + "/storage/v1/object/videos/" + encodeURIComponent(path), {
+                  method: "POST",
+                  headers: supaHeaders({ "Content-Type": file.type || "video/mp4", "x-upsert": "false" }),
+                  body: file
+                }).then(function (r) {
+                  if (!r.ok) return r.text().then(function (txt) { throw new Error(txt || ("HTTP " + r.status)); });
+                  return fetch(SUPABASE_URL + "/rest/v1/videos", {
+                    method: "POST",
+                    headers: supaHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+                    body: JSON.stringify({ title: title, category: category, file_path: path, duration_seconds: dur, description: desc || null })
+                  });
+                }).then(function (r2) {
+                  if (r2 && !r2.ok) return r2.text().then(function (txt) { throw new Error(txt || ("HTTP " + r2.status)); });
+                });
+              }).then(function () {
+                okCount++;
+                row.classList.remove("busy"); row.classList.add("ok");
+                state.textContent = lang === "fr" ? "Publiée ✓" : "Published ✓";
+              }).catch(function () {
+                failCount++;
+                row.classList.remove("busy"); row.classList.add("err");
+                state.textContent = lang === "fr" ? "Échec — vérifiez le bucket « videos »" : "Failed — check the “videos” bucket";
+              }).then(function () {
+                bar.style.width = Math.round(((okCount + failCount) / files.length) * 100) + "%";
+              });
+            });
+          });
+          chain.then(function () {
+            uploading = false;
+            saveBtn.disabled = false;
+            status.hidden = false;
+            status.textContent = lang === "fr"
+              ? okCount + " vidéo(s) publiée(s)" + (failCount ? ", " + failCount + " échec(s). Les échecs viennent le plus souvent du bucket Supabase « videos » (public) ou de ses règles d'envoi." : ". Le catalogue se recharge.")
+              : okCount + " video(s) published" + (failCount ? ", " + failCount + " failed. Failures usually come from the public Supabase “videos” bucket or its upload policies." : ". Reloading the catalog.");
+            if (okCount) { input.value = ""; loadCatalog(); }
+            renderAdmin();
+          });
         });
 
         document.getElementById("admin-search").addEventListener("input", function () {
@@ -3004,7 +3103,7 @@
           if (v.description) lines.push('    description: ' + JSON.stringify(v.description) + ",");
           if (v.poster) lines.push('    poster: ' + JSON.stringify(v.poster) + ",");
           if (v.ratio) lines.push('    ratio: ' + JSON.stringify(v.ratio) + ",");
-          lines.push('    type: ' + JSON.stringify(v.type || "youtube") + ",");
+          lines.push('    type: ' + JSON.stringify(v.type || "file") + ",");
           lines.push('    source: ' + JSON.stringify(v.source || "") + (v.featured ? "," : ""));
           if (v.featured) lines.push("    featured: true");
           lines.push("  }");
@@ -3359,6 +3458,7 @@
 
         renderRows();
         setupHero();
+        loadCatalog();
       })();
     </script>
   </body>
