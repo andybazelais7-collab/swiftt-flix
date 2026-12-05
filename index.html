@@ -963,20 +963,54 @@
       #profile-btn.owner { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(217,169,44,0.55); }
       .prof-actions { display: grid; gap: 10px; }
 
-      /* Noël — calendrier de l'avent */
-      .noel-count-big { font-family: "Bebas Neue", sans-serif; font-size: clamp(44px, 9vw, 72px); color: var(--gold-2); line-height: 1; margin: 4px 0 6px; }
-      .noel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 10px; margin-top: 20px; }
-      .door {
-        aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--line);
-        background: var(--panel); color: var(--ink-2);
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-        font-family: "Bebas Neue", sans-serif; font-size: 25px; padding: 6px; cursor: default;
+      /* Noël — collection de vidéos et séries de Noël */
+      .noel-videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 12px; margin-top: 22px; }
+      .noel-videos-grid .card { width: auto; }
+
+      /* Profil : photo, badges à côté du nom, édition */
+      .prof-head .prof-id { flex: 1; min-width: 0; }
+      .prof-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 3px; }
+      .prof-name-row h3 { margin: 0; }
+      .prof-name-row .prof-plan { margin-top: 0; }
+      .prof-name-row .owner-badge { margin-top: 0; margin-left: 0; }
+      .prof-avatar { position: relative; overflow: hidden; }
+      .prof-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .prof-avatar-btn {
+        position: absolute; right: 0; bottom: 0; z-index: 2;
+        width: 24px; height: 24px; min-height: 24px; border-radius: 50%;
+        background: #141416; color: var(--gold-2); border: 1.5px solid var(--gold);
+        display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
       }
-      .door small { font-family: "Archivo", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); text-align: center; }
-      .door.openable { border-color: rgba(217,169,44,0.55); color: var(--gold-2); background: rgba(217,169,44,0.07); cursor: pointer; }
-      .door.openable small { color: var(--gold-2); }
-      .door.today { outline: 2px solid #e5484d; outline-offset: 1px; }
-      .door:disabled { opacity: 0.75; }
+      .prof-avatar-btn:hover { background: var(--gold); color: #171106; }
+      #profile-btn img.avatar-photo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+      .prof-edit { display: grid; gap: 10px; margin-bottom: 16px; }
+      .prof-edit label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+      .prof-edit input[type="text"] {
+        width: 100%; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
+        color: var(--ink); padding: 12px 14px; font-size: 15px; font-family: inherit; box-sizing: border-box;
+      }
+      .prof-edit input[type="text"]:focus { border-color: var(--gold); outline: none; }
+      .prof-edit-hint { margin: 0; color: var(--ink-3); font-size: 13.5px; }
+      .prof-edit-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+      /* Premium : moyens de paiement SWIFTT TOPUP */
+      .chip-binance { background: #f0b90b; color: #181a20; }
+      .chip-usdt { background: #26a17b; color: #fff; }
+      .topup-details { display: none; margin-top: 12px; border: 1px solid rgba(217,169,44,0.35); background: rgba(217,169,44,0.06); border-radius: 12px; padding: 6px 16px; }
+      .topup-details.show { display: block; }
+      .topup-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+      .topup-row:last-child { border-bottom: 0; }
+      .topup-row .t-info { flex: 1; min-width: 0; }
+      .topup-row .t-label { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
+      .topup-row .t-value { font-size: 16px; font-weight: 800; word-break: break-all; }
+      .topup-row .t-value small { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+      .copy-btn {
+        flex: none; background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+        border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+        min-height: 38px; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center;
+      }
+      .copy-btn:hover { border-color: var(--gold); color: var(--gold-2); }
+      .admin-hint { margin: 4px 0 0; color: var(--ink-3); font-size: 13px; }
 
       /* --- Supabase : synchro + upload par paquets --- */
       .sync-note { max-width:1400px; margin:0 auto; padding:0 clamp(16px,4vw,54px); }
@@ -1096,7 +1130,7 @@
       <div class="noel-band">
         <div class="noel-card">
           <h2 data-i18n="noel_h">Noël à SWIFTT FLIX</h2>
-          <p><span data-i18n="noel_sub">Vidéos IA et calendrier de l'avent.</span><strong class="noel-j" id="noel-j">J-21</strong></p>
+          <p><span data-i18n="noel_sub">Toutes les vidéos et séries de Noël, au même endroit.</span><strong class="noel-j" id="noel-j">J-21</strong></p>
           <button class="btn btn-gold noel-open" type="button">
             <span data-i18n="noel_btn">Ouvrir Noël</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
@@ -1258,6 +1292,39 @@
             </span>
             <span class="radio" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
           </button>
+          <button class="choice-card method-card" type="button" data-method="topup">
+            <span class="choice-main">
+              <span class="pay-chips"><span class="chip chip-moncash">MonCash</span><span class="chip chip-binance">Binance</span><span class="chip chip-usdt">USDT</span></span>
+              <span class="choice-name"><span data-i18n="method_topup_t">MonCash, Binance ou USDT</span><span class="tag tag-gold">SWIFTT TOPUP</span></span>
+              <span class="choice-sub" data-i18n="method_topup_sub1">Les mêmes moyens de paiement que sur SWIFTT TOPUP</span>
+              <span class="choice-sub" data-i18n="method_topup_sub2">Envoyez le montant aux coordonnées ci-dessous, puis gardez la confirmation comme preuve</span>
+            </span>
+            <span class="radio" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+          </button>
+          <div class="topup-details" id="topup-details">
+            <div class="topup-row">
+              <div class="t-info">
+                <span class="t-label">MonCash</span>
+                <span class="t-value">+509 3497 9011</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="+50934979011" data-i18n="copy_btn">Copier</button>
+            </div>
+            <div class="topup-row">
+              <div class="t-info">
+                <span class="t-label">Binance</span>
+                <span class="t-value">andybazelais<small>UID : 1253095098</small></span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="1253095098" data-i18n="copy_btn">Copier</button>
+            </div>
+            <div class="topup-row">
+              <div class="t-info">
+                <span class="t-label">USDT — Binance Pay</span>
+                <span class="t-value">app.binance.com/uni-qr/RKPDR3cs</span>
+              </div>
+              <a class="copy-btn" href="https://app.binance.com/uni-qr/RKPDR3cs" target="_blank" rel="noopener" data-i18n="topup_open">Ouvrir</a>
+              <button class="copy-btn" type="button" data-copy="https://app.binance.com/uni-qr/RKPDR3cs" data-i18n="copy_btn">Copier</button>
+            </div>
+          </div>
         </div>
         <ul class="check-list">
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="prem_check1">Vous choisissez MonCash ou NatCash sur la page sécurisée de l'opérateur</span></li>
@@ -1421,18 +1488,41 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
         </button>
         <div class="prof-head">
-          <div class="prof-avatar" id="prof-avatar">S</div>
-          <div>
-            <h3 id="prof-name">—</h3>
+          <div class="prof-avatar" id="prof-avatar">
+            <span id="prof-avatar-letter">S</span>
+            <button class="prof-avatar-btn" id="prof-photo-btn" type="button" data-i18n-aria="prof_photo_btn" aria-label="Changer la photo de profil">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h2.5l2-2.5h7L17.5 8H20a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+            </button>
+          </div>
+          <div class="prof-id">
+            <div class="prof-name-row">
+              <h3 id="prof-name">—</h3>
+              <span class="tag tag-gold prof-plan" id="prof-plan">Gratuit</span>
+              <span class="owner-badge" id="prof-owner-badge" hidden>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.4 7 9.3 4-1.9 7-4.8 7-9.3V5.8z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></svg>
+                <span data-i18n="prof_owner_badge">Propriétaire vérifié</span>
+              </span>
+            </div>
             <p id="prof-email">—</p>
-            <span class="tag tag-gold prof-plan" id="prof-plan">Gratuit</span>
-            <span class="owner-badge" id="prof-owner-badge" hidden>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.4 7 9.3 4-1.9 7-4.8 7-9.3V5.8z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></svg>
-              <span data-i18n="prof_owner_badge">Propriétaire vérifié</span>
-            </span>
           </div>
         </div>
+        <input type="file" id="prof-photo-input" accept="image/*" hidden />
+        <form class="prof-edit" id="prof-edit" hidden>
+          <div>
+            <label for="prof-edit-name" data-i18n="prof_name_label">Nom du profil</label>
+            <input type="text" id="prof-edit-name" autocomplete="name" />
+          </div>
+          <p class="prof-edit-hint" data-i18n="prof_photo_hint">Touchez l'appareil photo sur votre avatar pour changer votre photo de profil.</p>
+          <div class="prof-edit-actions">
+            <button class="btn btn-gold" type="submit" data-i18n="prof_save">Enregistrer</button>
+            <button class="btn btn-ghost" type="button" id="prof-edit-cancel" data-i18n="prof_cancel">Annuler</button>
+          </div>
+        </form>
         <div class="prof-actions">
+          <button class="btn btn-ghost" type="button" id="prof-edit-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3.5a2.8 2.8 0 1 1 4 4L8.5 20H4v-4.5Z"/><path d="m14.5 6 4 4"/></svg>
+            <span data-i18n="prof_edit_btn">Modifier le profil</span>
+          </button>
           <button class="btn btn-gold premium-open" type="button">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 5 3.2 11h12.6L21.5 5l-5.8 6.5L12 4.8l-3.7 6.7L2.5 5Z"/><path d="M5.5 20h13"/></svg>
             <span data-i18n="prof_premium_btn">Passer à Premium</span>
@@ -1460,10 +1550,10 @@
       </div>
       <div class="page-wrap">
         <h1 data-i18n="noel_h">Noël à SWIFTT FLIX</h1>
-        <p class="lede"><span data-i18n="noel_sub">Vidéos IA et calendrier de l'avent.</span></p>
-        <div class="noel-count-big" id="noel-count">J-21</div>
-        <p class="lede" data-i18n="noel_note">Chaque jour de décembre, ouvrez la case du jour et regardez la vidéo du moment. Les cases des jours passés restent ouvertes.</p>
-        <div class="noel-grid" id="noel-grid"></div>
+        <p class="lede"><span data-i18n="noel_sub">Toutes les vidéos et séries de Noël, au même endroit.</span><strong class="noel-j" id="noel-count">J-21</strong></p>
+        <p class="lede" data-i18n="noel_note">La collection Noël : chaque vidéo ou série ajoutée avec la catégorie « Noël » dans l'Admin apparaît ici.</p>
+        <div class="noel-videos-grid" id="noel-grid"></div>
+        <div id="noel-empty"></div>
       </div>
     </div>
 
@@ -1552,6 +1642,7 @@
                     <label for="f-category" data-i18n="f_category">Catégorie (pour tout le paquet)</label>
                     <input type="text" id="f-category" list="cat-list" required />
                     <datalist id="cat-list"></datalist>
+                    <p class="admin-hint" data-i18n="f_category_hint">Pour la page Noël, écrivez exactement « Noël » comme catégorie : la vidéo apparaîtra dans la collection Noël.</p>
                   </div>
                   <div class="admin-field">
                     <label for="f-title-single" data-i18n="f_title_single">Titre (si un seul fichier)</label>
@@ -1841,10 +1932,10 @@
           browse_list_empty: "Votre liste est vide pour le moment. Touchez le bouton + sur une vidéo pour l'ajouter ici.",
           dl_btn: "Télécharger",
           noel_h: "Noël à SWIFTT FLIX",
-          noel_sub: "Vidéos IA et calendrier de l'avent.",
+          noel_sub: "Toutes les vidéos et séries de Noël, au même endroit.",
           noel_btn: "Ouvrir Noël",
-          noel_note: "Chaque jour de décembre, ouvrez la case du jour et regardez la vidéo du moment. Les cases des jours passés restent ouvertes.",
-          noel_door_open: "Ouvrir",
+          noel_note: "La collection Noël : chaque vidéo ou série ajoutée avec la catégorie « Noël » dans l'Admin apparaît ici.",
+          noel_empty: "Aucune vidéo de Noël pour le moment. Les vidéos ajoutées avec la catégorie « Noël » apparaîtront ici.",
           prem_top: "SWIFTT FLIX Premium",
           prem_h1: "Les vidéos IA, sans limite.",
           prem_lede: "Tout le catalogue, du début à la fin. Payez en gourdes ou par carte, depuis votre téléphone.",
@@ -1872,6 +1963,14 @@
           tag_trial: "3 jours gratuits",
           method_card_sub1: "Visa, Mastercard, American Express",
           method_card_sub2: "Immédiat, via Stripe",
+          method_topup_t: "MonCash, Binance ou USDT",
+          method_topup_sub1: "Les mêmes moyens de paiement que sur SWIFTT TOPUP",
+          method_topup_sub2: "Envoyez le montant aux coordonnées ci-dessous, puis gardez la confirmation comme preuve",
+          copy_btn: "Copier",
+          copied_btn: "Copié !",
+          topup_open: "Ouvrir",
+          pay_btn_topup: function (p) { return "Payer " + p + " HTG — MonCash / Binance / USDT"; },
+          pay_topup_text: "Envoyez le montant exact aux coordonnées SWIFTT TOPUP ci-dessus (MonCash, Binance ou USDT via Binance Pay). Dès la réception, Premium s'active sur votre compte — gardez la confirmation de l'envoi comme preuve de paiement.",
           prem_check1: "Vous choisissez MonCash ou NatCash sur la page sécurisée de l'opérateur",
           prem_check2: "L'accès s'ouvre dès la confirmation : quelques secondes (2–3 minutes selon l'opérateur)",
           prem_check3: "Paiement unique : rien n'est prélevé ensuite",
@@ -1944,6 +2043,14 @@
           prof_plan_free: "Gratuit",
           prof_plan_vip: "Pro VIP",
           prof_owner_badge: "Propriétaire vérifié",
+          prof_edit_btn: "Modifier le profil",
+          prof_photo_btn: "Changer la photo de profil",
+          prof_name_label: "Nom du profil",
+          prof_photo_hint: "Touchez l'appareil photo sur votre avatar pour changer votre photo de profil.",
+          prof_save: "Enregistrer",
+          prof_cancel: "Annuler",
+          auth_google_error: "La connexion Google n'a pas abouti. Dans Supabase : activez Google (Authentication → Providers → Google) et ajoutez https://swiftt-flix.vercel.app/ dans Authentication → URL Configuration → Redirect URLs, puis réessayez — ou continuez avec votre e-mail et votre mot de passe.",
+          f_category_hint: "Pour la page Noël, écrivez exactement « Noël » comme catégorie : la vidéo apparaîtra dans la collection Noël.",
           admin_tab_settings: "Paramètres",
           settings_sub: "Réglages du site et du compte propriétaire.",
           settings_owner_h: "Compte propriétaire",
@@ -2089,10 +2196,10 @@
           browse_list_empty: "Your list is empty for now. Tap the + button on any video to add it here.",
           dl_btn: "Download",
           noel_h: "Christmas on SWIFTT FLIX",
-          noel_sub: "AI videos and advent calendar.",
+          noel_sub: "All the Christmas videos and series, in one place.",
           noel_btn: "Open Christmas",
-          noel_note: "Every day in December, open that day's door and watch the video of the moment. Doors from past days stay open.",
-          noel_door_open: "Open",
+          noel_note: "The Christmas collection: every video or series added with the “Noël” category in the Admin shows up here.",
+          noel_empty: "No Christmas videos yet. Videos added with the “Noël” category will appear here.",
           prem_top: "SWIFTT FLIX Premium",
           prem_h1: "AI videos, with no limits.",
           prem_lede: "The whole catalog, from start to finish. Pay in gourdes or by card, right from your phone.",
@@ -2120,6 +2227,14 @@
           tag_trial: "3 days free",
           method_card_sub1: "Visa, Mastercard, American Express",
           method_card_sub2: "Instant, via Stripe",
+          method_topup_t: "MonCash, Binance or USDT",
+          method_topup_sub1: "The same payment methods as on SWIFTT TOPUP",
+          method_topup_sub2: "Send the amount to the details below, then keep the confirmation as proof",
+          copy_btn: "Copy",
+          copied_btn: "Copied!",
+          topup_open: "Open",
+          pay_btn_topup: function (p) { return "Pay " + p + " HTG — MonCash / Binance / USDT"; },
+          pay_topup_text: "Send the exact amount to the SWIFTT TOPUP details above (MonCash, Binance or USDT via Binance Pay). As soon as it is received, Premium activates on your account — keep the sending confirmation as your proof of payment.",
           prem_check1: "You pick MonCash or NatCash on the operator's secure page",
           prem_check2: "Access opens as soon as payment is confirmed: a few seconds (2–3 minutes depending on the operator)",
           prem_check3: "One-time payment: nothing is charged afterwards",
@@ -2192,6 +2307,14 @@
           prof_plan_free: "Free",
           prof_plan_vip: "Pro VIP",
           prof_owner_badge: "Verified owner",
+          prof_edit_btn: "Edit profile",
+          prof_photo_btn: "Change profile photo",
+          prof_name_label: "Profile name",
+          prof_photo_hint: "Tap the camera on your avatar to change your profile photo.",
+          prof_save: "Save",
+          prof_cancel: "Cancel",
+          auth_google_error: "Google sign-in did not complete. In Supabase: enable Google (Authentication → Providers → Google) and add https://swiftt-flix.vercel.app/ under Authentication → URL Configuration → Redirect URLs, then try again — or continue with your email and password.",
+          f_category_hint: "For the Christmas page, type exactly “Noël” as the category: the video will appear in the Christmas collection.",
           admin_tab_settings: "Settings",
           settings_sub: "Site and owner account settings.",
           settings_owner_h: "Owner account",
@@ -2998,7 +3121,7 @@
         function renderCatList() {
           var dl = document.getElementById("cat-list");
           dl.innerHTML = "";
-          var cats = [];
+          var cats = ["Noël"];
           VIDEOS.forEach(function (v) { var c = catOf(v); if (c && cats.indexOf(c) === -1) cats.push(c); });
           cats.forEach(function (c) {
             var o = document.createElement("option");
@@ -3037,6 +3160,8 @@
           renderRows();
           setupHero();
           renderSearch();
+          var noelOv = document.getElementById("noel");
+          if (noelOv && !noelOv.hidden) buildNoel();
         }
 
         /* Formulaire : envoi par paquets vers Supabase */
@@ -3226,7 +3351,7 @@
         }
         function makeSession(name, email) {
           var owner = isOwnerEmail(email);
-          return { name: name, email: email, owner: owner, plan: owner ? "vip" : "free" };
+          return { name: name, email: email, owner: owner, plan: owner ? "vip" : "free", photo: null };
         }
         var authMode = "login";
         var selPlan = "monthly";
@@ -3257,13 +3382,36 @@
 
         /* ----- Premium : sélection formule / paiement ----- */
         function planName() { return selPlan === "monthly" ? t("plan_monthly") : t("plan_quarter"); }
-        function methodName() { return selMethod === "mobile" ? "MonCash / NatCash" : t("method_card_t"); }
+        function methodName() { return selMethod === "mobile" ? "MonCash / NatCash" : selMethod === "topup" ? t("method_topup_t") : t("method_card_t"); }
         function updatePayBar() {
           var price = PLANS[selPlan].price;
           document.getElementById("pay-info-top").textContent = planName() + " · " + methodName();
           document.getElementById("pay-info-price").textContent = price + " HTG";
-          document.getElementById("pay-btn").textContent = selMethod === "mobile" ? t("pay_btn_mobile")(price) : t("pay_btn_card")(price);
+          document.getElementById("pay-btn").textContent = selMethod === "mobile" ? t("pay_btn_mobile")(price) : selMethod === "topup" ? t("pay_btn_topup")(price) : t("pay_btn_card")(price);
           document.getElementById("pay-step-note").textContent = t("prem_step_note")(planName(), price);
+          document.getElementById("topup-details").classList.toggle("show", selMethod === "topup");
+        }
+        document.querySelectorAll(".copy-btn[data-copy]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var val = b.getAttribute("data-copy");
+            function done() {
+              var old = b.textContent;
+              b.textContent = t("copied_btn");
+              setTimeout(function () { b.textContent = old; }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(val).then(done).catch(function () { fallbackCopy(val); done(); });
+            } else { fallbackCopy(val); done(); }
+          });
+        });
+        function fallbackCopy(val) {
+          var ta = document.createElement("textarea");
+          ta.value = val;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
         }
         document.querySelectorAll(".plan-card").forEach(function (b) {
           b.addEventListener("click", function () {
@@ -3281,7 +3429,15 @@
         });
         document.getElementById("pay-btn").addEventListener("click", function () {
           if (!sessionUser) { openLogin("login", true); return; }
-          var body = "<p><strong>" + esc(planName()) + " — " + PLANS[selPlan].price + " HTG</strong> · " + esc(methodName()) + "</p><p>" + esc(t("pay_final_text")) + "</p>";
+          var body = "<p><strong>" + esc(planName()) + " — " + PLANS[selPlan].price + " HTG</strong> · " + esc(methodName()) + "</p>";
+          if (selMethod === "topup") {
+            body += "<p>" + esc(t("pay_topup_text")) + "</p>" +
+              "<p><strong>MonCash :</strong> +509 3497 9011</p>" +
+              "<p><strong>Binance :</strong> andybazelais · UID 1253095098</p>" +
+              '<p><strong>USDT (Binance Pay) :</strong> <a href="https://app.binance.com/uni-qr/RKPDR3cs" target="_blank" rel="noopener">app.binance.com/uni-qr/RKPDR3cs</a></p>';
+          } else {
+            body += "<p>" + esc(t("pay_final_text")) + "</p>";
+          }
           openInfo(t("pay_final_title"), body);
         });
         document.getElementById("pay-create").addEventListener("click", function () { openLogin("signup", true); });
@@ -3317,7 +3473,44 @@
         }
         document.getElementById("tab-login").addEventListener("click", function () { authMode = "login"; syncAuthTexts(); });
         document.getElementById("tab-signup").addEventListener("click", function () { authMode = "signup"; syncAuthTexts(); });
-        document.getElementById("google-btn").addEventListener("click", function () { showNote("auth-note", t("auth_soon"), false); });
+        document.getElementById("google-btn").addEventListener("click", function () {
+          /* Connexion Google via Supabase Auth (OAuth) : redirection vers Google,
+             puis retour sur le site en ligne avec le jeton de session. */
+          var redirect = "https://swiftt-flix.vercel.app/";
+          window.location.assign(SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(redirect));
+        });
+        /* Retour de Google : le jeton arrive dans le # de l'adresse. */
+        (function handleGoogleReturn() {
+          var hash = window.location.hash || "";
+          function cleanHash() {
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+          }
+          if (hash.indexOf("error") !== -1 && hash.indexOf("access_token=") === -1) {
+            cleanHash();
+            openLogin("login", false);
+            showNote("auth-note", t("auth_google_error"), true);
+            return;
+          }
+          if (hash.indexOf("access_token=") === -1) return;
+          var params = new URLSearchParams(hash.substring(1));
+          var token = params.get("access_token");
+          if (!token) return;
+          fetch(SUPABASE_URL + "/auth/v1/user", { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + token } })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (u) {
+              cleanHash();
+              if (u && u.email) {
+                var meta = u.user_metadata || {};
+                sessionUser = makeSession(meta.full_name || meta.name || u.email.split("@")[0], u.email);
+                if (meta.avatar_url || meta.picture) sessionUser.photo = meta.avatar_url || meta.picture;
+                updateProfileBtn();
+                openProfile();
+              }
+            })
+            .catch(function () { cleanHash(); });
+        })();
         document.getElementById("forgot-btn").addEventListener("click", function () { showNote("auth-note", t("auth_soon"), false); });
         document.getElementById("pass-eye").addEventListener("click", function () {
           var inp = document.getElementById("auth-pass");
@@ -3346,27 +3539,89 @@
         function updateProfileBtn() {
           var btn = document.getElementById("profile-btn");
           btn.classList.toggle("owner", !!(sessionUser && sessionUser.owner));
-          if (sessionUser) {
+          if (sessionUser && sessionUser.photo) {
+            btn.innerHTML = '<img class="avatar-photo" src="' + esc(sessionUser.photo) + '" alt="" />';
+          } else if (sessionUser) {
             var letter = (sessionUser.name || "S").trim().charAt(0).toUpperCase() || "S";
             btn.innerHTML = '<span class="avatar-letter">' + esc(letter) + "</span>";
           } else {
             btn.innerHTML = PERSON_SVG;
           }
         }
-        function openProfile() {
-          if (!sessionUser) { openLogin("login", false); return; }
+        function syncProfAvatar() {
+          var box = document.getElementById("prof-avatar");
+          var letter = document.getElementById("prof-avatar-letter");
+          var img = document.getElementById("prof-avatar-img");
+          if (sessionUser && sessionUser.photo) {
+            if (!img) {
+              img = document.createElement("img");
+              img.id = "prof-avatar-img";
+              img.alt = "";
+              box.insertBefore(img, letter);
+            }
+            img.src = sessionUser.photo;
+            img.hidden = false;
+            letter.style.display = "none";
+          } else {
+            if (img) img.hidden = true;
+            letter.style.display = "";
+            letter.textContent = (sessionUser ? (sessionUser.name || "S") : "S").trim().charAt(0).toUpperCase() || "S";
+          }
+        }
+        function fillProfile() {
           document.getElementById("prof-name").textContent = sessionUser.name;
           document.getElementById("prof-email").textContent = sessionUser.email;
-          document.getElementById("prof-avatar").textContent = (sessionUser.name || "S").trim().charAt(0).toUpperCase() || "S";
+          syncProfAvatar();
           var planEl = document.getElementById("prof-plan");
           planEl.textContent = sessionUser.owner ? t("prof_plan_vip") : t("prof_plan_free");
           planEl.classList.toggle("tag-vip", !!sessionUser.owner);
           document.getElementById("prof-owner-badge").hidden = !sessionUser.owner;
           document.getElementById("prof-admin").hidden = !sessionUser.owner;
+        }
+        function openProfile() {
+          if (!sessionUser) { openLogin("login", false); return; }
+          document.getElementById("prof-edit").hidden = true;
+          fillProfile();
           profileOverlay.hidden = false;
           profileOverlay.classList.add("open");
           document.body.style.overflow = "hidden";
         }
+        /* Photo de profil : choix d'une image, gardée pour la session en cours */
+        document.getElementById("prof-photo-btn").addEventListener("click", function () {
+          document.getElementById("prof-photo-input").click();
+        });
+        document.getElementById("prof-photo-input").addEventListener("change", function () {
+          var f = this.files && this.files[0];
+          this.value = "";
+          if (!f || !sessionUser) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            sessionUser.photo = String(reader.result || "");
+            syncProfAvatar();
+            updateProfileBtn();
+          };
+          reader.readAsDataURL(f);
+        });
+        /* Modifier le profil : nom (+ photo via le bouton appareil photo) */
+        document.getElementById("prof-edit-btn").addEventListener("click", function () {
+          if (!sessionUser) return;
+          document.getElementById("prof-edit-name").value = sessionUser.name || "";
+          var form = document.getElementById("prof-edit");
+          form.hidden = !form.hidden;
+          if (!form.hidden) document.getElementById("prof-edit-name").focus();
+        });
+        document.getElementById("prof-edit-cancel").addEventListener("click", function () {
+          document.getElementById("prof-edit").hidden = true;
+        });
+        document.getElementById("prof-edit").addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!sessionUser) return;
+          var n = document.getElementById("prof-edit-name").value.trim();
+          if (n) sessionUser.name = n;
+          this.hidden = true;
+          fillProfile();
+          updateProfileBtn();
+        });
         function closeProfile() {
           profileOverlay.classList.remove("open");
           profileOverlay.hidden = true;
@@ -3434,7 +3689,7 @@
           else searchInput.focus();
         }
 
-        /* ----- Noël : compte à rebours + calendrier de l'avent ----- */
+        /* ----- Noël : compte à rebours + collection de vidéos ----- */
         function daysToNoel() {
           var now = new Date();
           var y = now.getFullYear();
@@ -3450,31 +3705,22 @@
           var b = document.getElementById("noel-count");
           if (b) b.textContent = txt;
         }
+        function isNoelVideo(v) {
+          var c = (v.category || "").toLowerCase();
+          return c.indexOf("noël") !== -1 || c.indexOf("noel") !== -1 || c.indexOf("christmas") !== -1;
+        }
         function buildNoel() {
           setNoelCountdown();
           var grid = document.getElementById("noel-grid");
+          var empty = document.getElementById("noel-empty");
           grid.innerHTML = "";
-          var now = new Date();
-          var inDec = now.getMonth() === 11;
-          var day = now.getDate();
-          for (var d = 1; d <= 24; d++) {
-            (function (dayNum) {
-              var openable = inDec && day >= dayNum;
-              var door = document.createElement("button");
-              door.type = "button";
-              door.className = "door" + (openable ? " openable" : "") + (inDec && day === dayNum ? " today" : "");
-              door.innerHTML = "<span>" + dayNum + "</span><small>" + (openable ? esc(t("noel_door_open")) : (lang === "fr" ? dayNum + " déc." : "Dec " + dayNum)) + "</small>";
-              if (openable) {
-                door.addEventListener("click", function () {
-                  var v = featuredOrFirst();
-                  if (v) openPlayer(v);
-                });
-              } else {
-                door.disabled = true;
-              }
-              grid.appendChild(door);
-            })(d);
+          empty.innerHTML = "";
+          var list = VIDEOS.filter(isNoelVideo);
+          if (!list.length) {
+            empty.innerHTML = '<div class="no-result">' + esc(t("noel_empty")) + "</div>";
+            return;
           }
+          list.forEach(function (v) { grid.appendChild(makeCard(v, false)); });
         }
         function openNoel() { buildNoel(); openPage(noelOverlay); }
 
