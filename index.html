@@ -327,7 +327,7 @@
         background: var(--gold); color: #171106; font-size: 11px; font-weight: 900;
         letter-spacing: 0.05em; padding: 3px 8px; border-radius: 5px; text-transform: uppercase;
       }
-      .thumb .ep-badge {
+      .thumb .ep-badge, .spot-poster-wrap .ep-badge {
         position: absolute; right: 8px; top: 8px;
         background: rgba(0,0,0,0.82); color: var(--gold-2); font-size: 11.5px; font-weight: 900;
         letter-spacing: 0.05em; padding: 3px 8px; border-radius: 5px;
@@ -754,6 +754,7 @@
         min-height: 236px;
       }
       .spot-poster { width: clamp(104px, 17vw, 164px); aspect-ratio: 3 / 4; border-radius: 10px; object-fit: cover; flex: none; box-shadow: 0 16px 36px rgba(0,0,0,0.55); }
+      .spot-poster-wrap { position: relative; flex: none; line-height: 0; }
       .spot-poster-ph {
         width: clamp(104px, 17vw, 164px); aspect-ratio: 3 / 4; border-radius: 10px; flex: none;
         display: flex; align-items: center; justify-content: center;
@@ -1152,7 +1153,7 @@
       .review-date { color:var(--ink-3); font-size:12.5px; font-weight:600; }
 
       /* --- Section Avis publique (accueil) --- */
-      .reviews-band { max-width:1400px; margin:0 auto; padding:clamp(38px,6vw,62px) clamp(16px,4vw,54px) 6px; }
+      .reviews-band { max-width:1400px; margin:0 auto; padding:6px clamp(16px,4vw,54px) 6px; }
       .reviews-grid { display:grid; gap:22px; grid-template-columns:minmax(0,380px) 1fr; align-items:start; }
       @media (max-width:860px) { .reviews-grid { grid-template-columns:1fr; } }
       .review-form { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px; display:grid; gap:14px; }
@@ -3050,22 +3051,32 @@
           slide.className = "spot-slide" + (i === spotIndex ? " active" : "");
           var card = document.createElement("div");
           card.className = "spot-card";
+          var pwrap = document.createElement("div");
+          pwrap.className = "spot-poster-wrap";
           if (v.poster) {
             var img = document.createElement("img");
             img.className = "spot-poster"; img.src = v.poster; img.alt = "";
-            card.appendChild(img);
+            pwrap.appendChild(img);
           } else if (v.source) {
             var sv = document.createElement("video");
             sv.className = "spot-poster"; sv.src = v.source + "#t=0.5";
             sv.muted = true; sv.setAttribute("playsinline", ""); sv.preload = "metadata";
             sv.setAttribute("aria-hidden", "true");
-            card.appendChild(sv);
+            pwrap.appendChild(sv);
           } else {
             var ph = document.createElement("div");
             ph.className = "spot-poster-ph"; ph.setAttribute("aria-hidden", "true");
             ph.textContent = (v.title || "S").trim().charAt(0).toUpperCase();
-            card.appendChild(ph);
+            pwrap.appendChild(ph);
           }
+          /* Même badge « Ép. N » que sur les cartes, sur l'affiche du bandeau vedette. */
+          var spotEpN = episodeNum(v);
+          if (spotEpN > 0) {
+            var spotEpb = document.createElement("span");
+            spotEpb.className = "ep-badge"; spotEpb.textContent = t("ep_short")(spotEpN);
+            pwrap.appendChild(spotEpb);
+          }
+          card.appendChild(pwrap);
           var info = document.createElement("div");
           info.className = "spot-info";
           var label = document.createElement("p");
