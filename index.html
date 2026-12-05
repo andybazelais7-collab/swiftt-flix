@@ -713,15 +713,17 @@
       @media (max-width: 760px) {
         body { padding-bottom: 60px; }
         .bottom-nav {
-          display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+          display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
           background: rgba(9,9,11,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
           border-top: 1px solid var(--line);
           padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+          touch-action: manipulation;
         }
         .bottom-nav button {
           flex: 1; background: none; border: 0; color: var(--ink-3); cursor: pointer;
           display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
           font-size: 11px; font-weight: 700; padding: 6px 2px; min-height: 50px; border-radius: 8px;
+          touch-action: manipulation; -webkit-tap-highlight-color: transparent;
         }
         .bottom-nav button.active { color: var(--gold-2); }
         header { gap: 5px; }
@@ -952,6 +954,13 @@
       .prof-head h3 { margin: 0 0 3px; font-size: 20px; }
       .prof-head p { margin: 0; color: var(--ink-3); font-size: 14px; word-break: break-all; }
       .prof-plan { display: inline-block; margin-top: 6px; }
+      .prof-plan.tag-vip { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #171106; border-color: transparent; }
+      .owner-badge {
+        display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; margin-left: 6px; vertical-align: middle;
+        background: rgba(217,169,44,0.13); border: 1px solid rgba(217,169,44,0.55); color: var(--gold-2);
+        font-size: 11px; font-weight: 800; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 99px; text-transform: uppercase;
+      }
+      #profile-btn.owner { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(217,169,44,0.55); }
       .prof-actions { display: grid; gap: 10px; }
 
       /* Noël — calendrier de l'avent */
@@ -1033,10 +1042,6 @@
         <button type="button" id="lang-fr" class="active" aria-pressed="true">FR</button>
         <button type="button" id="lang-en" aria-pressed="false">EN</button>
       </div>
-      <button class="btn btn-gold admin-open admin-btn" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
-        <span data-i18n="admin_btn">Admin</span>
-      </button>
     </header>
 
     <!-- ============ SÉLECTION (carrousel, style HandyFlix) ============ -->
@@ -1421,6 +1426,10 @@
             <h3 id="prof-name">—</h3>
             <p id="prof-email">—</p>
             <span class="tag tag-gold prof-plan" id="prof-plan">Gratuit</span>
+            <span class="owner-badge" id="prof-owner-badge" hidden>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.4 7 9.3 4-1.9 7-4.8 7-9.3V5.8z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></svg>
+              <span data-i18n="prof_owner_badge">Propriétaire vérifié</span>
+            </span>
           </div>
         </div>
         <div class="prof-actions">
@@ -1429,6 +1438,10 @@
             <span data-i18n="prof_premium_btn">Passer à Premium</span>
           </button>
           <button class="btn btn-ghost" type="button" id="prof-list" data-i18n="nav_mylist">Ma Liste</button>
+          <button class="btn btn-ghost" type="button" id="prof-admin" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
+            <span data-i18n="admin_btn">Admin</span>
+          </button>
           <button class="btn btn-ghost" type="button" id="prof-logout" data-i18n="prof_logout">Se déconnecter</button>
         </div>
       </div>
@@ -1489,6 +1502,10 @@
             <button type="button" data-atab="export">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
               <span data-i18n="admin_tab_export">Exporter</span>
+            </button>
+            <button type="button" data-atab="settings">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
+              <span data-i18n="admin_tab_settings">Paramètres</span>
             </button>
           </nav>
           <button class="admin-back" id="admin-close" type="button">
@@ -1571,6 +1588,20 @@
                   <button class="btn btn-gold" type="button" id="export-copy" data-i18n="admin_copy">Copier le code</button>
                   <button class="btn btn-ghost" type="button" id="export-download" data-i18n="admin_download">Télécharger le fichier (.js)</button>
                 </div>
+              </section>
+
+              <section data-apane="settings" hidden>
+                <h2 data-i18n="admin_tab_settings">Paramètres</h2>
+                <p class="admin-sub" data-i18n="settings_sub">Réglages du site et du compte propriétaire.</p>
+                <h3 class="admin-h3" data-i18n="settings_owner_h">Compte propriétaire</h3>
+                <div class="admin-note" id="settings-owner" style="margin-bottom:8px;"></div>
+                <h3 class="admin-h3" data-i18n="settings_lang_h">Langue de l'interface</h3>
+                <div class="lang-switch" role="group" aria-label="Langue / Language">
+                  <button type="button" data-setlang="fr">FR</button>
+                  <button type="button" data-setlang="en">EN</button>
+                </div>
+                <h3 class="admin-h3" data-i18n="settings_supa_h">Connexion Supabase</h3>
+                <div class="admin-note" id="settings-supa" style="margin-bottom:8px;"></div>
               </section>
             </div>
           </div>
@@ -1911,6 +1942,14 @@
           login_prem_note: "Connectez-vous ou créez un compte pour finaliser votre abonnement Premium.",
           show_pass: "Afficher le mot de passe",
           prof_plan_free: "Gratuit",
+          prof_plan_vip: "Pro VIP",
+          prof_owner_badge: "Propriétaire vérifié",
+          admin_tab_settings: "Paramètres",
+          settings_sub: "Réglages du site et du compte propriétaire.",
+          settings_owner_h: "Compte propriétaire",
+          settings_owner_no: "Aucun propriétaire connecté. Connectez-vous avec l'un des Gmail du propriétaire : le compte est alors vérifié comme Admin, avec le plan Pro VIP et le badge Propriétaire.",
+          settings_lang_h: "Langue de l'interface",
+          settings_supa_h: "Connexion Supabase",
           prof_premium_btn: "Passer à Premium",
           prof_logout: "Se déconnecter",
           footer_browse: "Parcourir",
@@ -2151,6 +2190,14 @@
           login_prem_note: "Log in or create an account to complete your Premium subscription.",
           show_pass: "Show password",
           prof_plan_free: "Free",
+          prof_plan_vip: "Pro VIP",
+          prof_owner_badge: "Verified owner",
+          admin_tab_settings: "Settings",
+          settings_sub: "Site and owner account settings.",
+          settings_owner_h: "Owner account",
+          settings_owner_no: "No owner signed in. Sign in with one of the owner's Gmail addresses: the account is then verified as Admin, with the Pro VIP plan and the Owner badge.",
+          settings_lang_h: "Interface language",
+          settings_supa_h: "Supabase connection",
           prof_premium_btn: "Go Premium",
           prof_logout: "Log out",
           footer_browse: "Browse",
@@ -2819,6 +2866,7 @@
             p.hidden = p.getAttribute("data-apane") !== name;
           });
           if (name === "export") renderExport();
+          if (name === "settings") renderSettings();
           adminOverlay.scrollTop = 0;
         }
         document.querySelectorAll("#admin-tabs [data-atab]").forEach(function (b) {
@@ -2959,10 +3007,27 @@
           });
         }
 
+        function renderSettings() {
+          syncLangButtons();
+          var o = document.getElementById("settings-owner");
+          if (o) {
+            if (sessionUser && sessionUser.owner) {
+              o.innerHTML = "<strong>" + esc(t("prof_owner_badge")) + "</strong> — " + esc(sessionUser.email) + " · " + esc(t("prof_plan_vip"));
+            } else {
+              o.textContent = t("settings_owner_no");
+            }
+          }
+          var s = document.getElementById("settings-supa");
+          if (s) {
+            s.innerHTML = "<strong>Supabase</strong> — " + esc(SUPABASE_URL) + "<br>Bucket : <strong>videos</strong> · Table : <strong>videos</strong>";
+          }
+        }
+
         function renderAdmin() {
           renderAdminStats();
           renderAdminList();
           renderCatList();
+          renderSettings();
           document.getElementById("admin-form-heading").textContent = editingVideo ? t("admin_edit_heading") : t("admin_add_heading");
           document.getElementById("admin-save").textContent = editingVideo ? t("admin_update") : t("admin_save");
           if (!document.querySelector('[data-apane="export"]').hidden) renderExport();
@@ -3155,6 +3220,14 @@
         var profileOverlay = document.getElementById("profile");
         var browseView = document.getElementById("browse-view");
         var sessionUser = null;
+        var OWNER_EMAILS = ["andybazelais380@gmail.com", "4ndysuperman@gmail.com", "andybazelais7@gmail.com"];
+        function isOwnerEmail(email) {
+          return OWNER_EMAILS.indexOf(String(email || "").trim().toLowerCase()) !== -1;
+        }
+        function makeSession(name, email) {
+          var owner = isOwnerEmail(email);
+          return { name: name, email: email, owner: owner, plan: owner ? "vip" : "free" };
+        }
         var authMode = "login";
         var selPlan = "monthly";
         var selMethod = "mobile";
@@ -3263,7 +3336,7 @@
           var pass = document.getElementById("auth-pass").value;
           var name = document.getElementById("auth-name").value.trim();
           if (email.indexOf("@") === -1 || pass.length < 4) { showNote("auth-note", t("auth_error"), true); return; }
-          sessionUser = { name: name || email.split("@")[0], email: email };
+          sessionUser = makeSession(name || email.split("@")[0], email);
           closePage(loginOverlay);
           updateProfileBtn();
           openProfile();
@@ -3272,6 +3345,7 @@
         /* ----- Profil ----- */
         function updateProfileBtn() {
           var btn = document.getElementById("profile-btn");
+          btn.classList.toggle("owner", !!(sessionUser && sessionUser.owner));
           if (sessionUser) {
             var letter = (sessionUser.name || "S").trim().charAt(0).toUpperCase() || "S";
             btn.innerHTML = '<span class="avatar-letter">' + esc(letter) + "</span>";
@@ -3284,7 +3358,11 @@
           document.getElementById("prof-name").textContent = sessionUser.name;
           document.getElementById("prof-email").textContent = sessionUser.email;
           document.getElementById("prof-avatar").textContent = (sessionUser.name || "S").trim().charAt(0).toUpperCase() || "S";
-          document.getElementById("prof-plan").textContent = t("prof_plan_free");
+          var planEl = document.getElementById("prof-plan");
+          planEl.textContent = sessionUser.owner ? t("prof_plan_vip") : t("prof_plan_free");
+          planEl.classList.toggle("tag-vip", !!sessionUser.owner);
+          document.getElementById("prof-owner-badge").hidden = !sessionUser.owner;
+          document.getElementById("prof-admin").hidden = !sessionUser.owner;
           profileOverlay.hidden = false;
           profileOverlay.classList.add("open");
           document.body.style.overflow = "hidden";
@@ -3304,6 +3382,10 @@
         document.getElementById("prof-list").addEventListener("click", function () {
           closeProfile();
           openBrowse("list");
+        });
+        document.getElementById("prof-admin").addEventListener("click", function () {
+          closeProfile();
+          openAdmin();
         });
 
         /* ----- Découvrir / Ma Liste (grille complète) ----- */
@@ -3404,10 +3486,25 @@
         document.getElementById("footer-app").addEventListener("click", function () { openPremium(); });
 
         /* ----- Navigation du bas (mobile) ----- */
+        function goHome() {
+          if (searchOpen) {
+            searchOpen = false;
+            searchField.hidden = true;
+            searchBox.classList.remove("open");
+            searchToggle.setAttribute("aria-expanded", "false");
+          }
+          if (query) { searchInput.value = ""; query = ""; }
+          renderSearch();
+          closeBrowse();
+          searchResults.hidden = true;
+          catalogueBox.hidden = false;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setActiveNav("home");
+        }
         document.querySelectorAll(".bottom-nav [data-bnav]").forEach(function (b) {
           b.addEventListener("click", function () {
             var name = b.getAttribute("data-bnav");
-            if (name === "home") { closeBrowse(); window.scrollTo({ top: 0, behavior: "smooth" }); setActiveNav("home"); }
+            if (name === "home") goHome();
             else if (name === "discover") openBrowse("all");
             else if (name === "noel") { setActiveNav("noel"); openNoel(); }
             else if (name === "search") { setActiveNav("search"); openSearchUI(); }
