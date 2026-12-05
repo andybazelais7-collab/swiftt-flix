@@ -12,7 +12,7 @@
     <meta property="og:title" content="SWIFTT FLIX" />
     <meta property="og:description" content="Toutes les vidéos IA d'Andy Swiftt, au même endroit — lecture sans limite de durée." />
     <meta property="og:image" content="https://swiftt-flix.vercel.app/assets/og-image.jpg" />
-<meta property="og:url" content="https://swiftt-flix.vercel.app/">
+  <meta property="og:url" content="https://swiftt-flix.vercel.app/">
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -526,6 +526,8 @@
       .player-stage:fullscreen .player-frame { flex: 1; aspect-ratio: auto; border: 0; border-radius: 0; }
       .player-stage:-webkit-full-screen { display: flex; flex-direction: column; }
       .player-stage:-webkit-full-screen .player-frame { flex: 1; aspect-ratio: auto; border: 0; border-radius: 0; }
+      .player-stage:fullscreen.fs-fill .player-frame video,
+      .player-stage:-webkit-full-screen.fs-fill .player-frame video { object-fit: cover; }
       .player-controls { background: #101013; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; padding: 10px 12px 12px; }
       .player-stage:fullscreen .player-controls { border: 0; border-radius: 0; }
       .pc-progress { display: flex; align-items: center; gap: 10px; }
@@ -3427,18 +3429,44 @@
             }
           } catch (e) {}
         }
+        function lockPortrait() {
+          try {
+            if (screen.orientation && screen.orientation.lock && window.matchMedia("(pointer: coarse)").matches) {
+              var pr = screen.orientation.lock("portrait");
+              if (pr && pr.catch) pr.catch(function () {});
+            }
+          } catch (e) {}
+        }
+        function isVerticalVideo() {
+          return !!(playerVideo && playerVideo.videoWidth && playerVideo.videoHeight > playerVideo.videoWidth);
+        }
+        function exitFsCleanup() {
+          stage.classList.remove("fs-fill");
+          try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+        }
+        document.addEventListener("fullscreenchange", function () {
+          if (!document.fullscreenElement) exitFsCleanup();
+        });
+        document.addEventListener("webkitfullscreenchange", function () {
+          if (!document.webkitFullscreenElement) exitFsCleanup();
+        });
         document.getElementById("pc-fs").addEventListener("click", function () {
           var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
           if (fsEl) {
             var exit = document.exitFullscreen || document.webkitExitFullscreen;
             if (exit) exit.call(document);
+            exitFsCleanup();
             return;
           }
+          var vertical = isVerticalVideo();
+          if (vertical) stage.classList.add("fs-fill");
+          else stage.classList.remove("fs-fill");
+          var onFs = vertical ? lockPortrait : lockLandscape;
           var req = stage.requestFullscreen || stage.webkitRequestFullscreen;
           if (req) {
             var p = req.call(stage);
-            if (p && p.then) p.then(lockLandscape).catch(function () {});
-            else setTimeout(lockLandscape, 60);
+            if (p && p.then) p.then(onFs).catch(function () {});
+            else setTimeout(onFs, 60);
           }
         });
         document.getElementById("player-restart").addEventListener("click", function () {
@@ -3579,6 +3607,7 @@
             var exit = document.exitFullscreen || document.webkitExitFullscreen;
             if (exit) { try { exit.call(document); } catch (e) {} }
           }
+          exitFsCleanup();
           playerOverlay.classList.remove("open");
           playerOverlay.hidden = true;
           if (!detailOverlay.classList.contains("open")) document.body.style.overflow = "";
