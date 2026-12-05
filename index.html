@@ -10,9 +10,9 @@
     <meta name="description" content="SWIFTT FLIX : toutes les vidéos IA d'Andy Swiftt, au même endroit. Clips musicaux, scènes IA et créations originales — lecture sans limite de durée." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="SWIFTT FLIX" />
-    <meta property="og:url" content="https://swiftt-flix.vercel.app/" />
     <meta property="og:description" content="Toutes les vidéos IA d'Andy Swiftt, au même endroit — lecture sans limite de durée." />
     <meta property="og:image" content="https://swiftt-flix.vercel.app/assets/og-image.jpg" />
+<meta property="og:url" content="https://swiftt-flix.vercel.app/">
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1123,6 +1123,57 @@
       .upload-bar { height:8px; border-radius:99px; background:#26262c; overflow:hidden; margin-top:14px; }
       .upload-bar i { display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--gold-deep),var(--gold-2)); transition:width .25s ease; }
       .online-tag { color:#7ce79b !important; font-weight:800; }
+
+      /* --- Tableau de bord : trafic, pays, vues par vidéo, avis --- */
+      .dash-status { color:var(--ink-2); font-size:14px; font-weight:600; margin:0 0 16px; }
+      .dash-status:empty { display:none; }
+      .country-row { display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 14px; }
+      .country-row .c-name { flex:1; min-width:0; font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .country-row .c-count { font-family:"Bebas Neue", sans-serif; font-size:24px; color:var(--gold-2); line-height:1; }
+      .country-row .c-pct { color:var(--ink-3); font-size:13px; font-weight:700; min-width:44px; text-align:right; }
+      .dash-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+      .dash-table { width:100%; border-collapse:collapse; font-size:14.5px; min-width:430px; }
+      .dash-table th, .dash-table td { padding:11px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+      .dash-table thead th { color:var(--ink-3); font-size:12px; font-weight:800; letter-spacing:0.07em; text-transform:uppercase; }
+      .dash-table tbody tr:last-child td { border-bottom:0; }
+      .dash-table td.num, .dash-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .dash-table .v-title { font-weight:700; }
+      .review-item { align-items:flex-start; }
+      .review-item .a-info p { white-space:normal; }
+      .review-stars { color:var(--gold-2); display:inline-flex; gap:2px; align-items:center; line-height:1; }
+      .review-date { color:var(--ink-3); font-size:12.5px; font-weight:600; }
+
+      /* --- Section Avis publique (accueil) --- */
+      .reviews-band { max-width:1400px; margin:0 auto; padding:clamp(38px,6vw,62px) clamp(16px,4vw,54px) 6px; }
+      .reviews-grid { display:grid; gap:22px; grid-template-columns:minmax(0,380px) 1fr; align-items:start; }
+      @media (max-width:860px) { .reviews-grid { grid-template-columns:1fr; } }
+      .review-form { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px; display:grid; gap:14px; }
+      .review-form .rf-label { font-size:13.5px; font-weight:700; color:var(--ink-2); display:block; margin-bottom:6px; }
+      .review-form input[type="text"], .review-form textarea {
+        width:100%; background:var(--bg-2); border:1px solid var(--line); border-radius:8px;
+        color:var(--ink); padding:11px 13px; font-size:15px; font-family:inherit;
+      }
+      .review-form textarea { min-height:96px; resize:vertical; }
+      .review-form input:focus, .review-form textarea:focus { border-color:var(--gold); outline:none; }
+      .star-input { display:flex; gap:4px; }
+      .star-input button {
+        appearance:none; background:none; border:0; padding:4px; cursor:pointer; min-height:40px; min-width:40px;
+        color:#3a3a41; display:inline-flex; align-items:center; justify-content:center;
+      }
+      .star-input button.on { color:var(--gold-2); }
+      .star-input button:hover { color:var(--gold-2); }
+      .review-msg { font-size:14px; font-weight:600; margin:0; }
+      .review-msg.ok { color:#7ce79b; }
+      .review-msg.err { color:#ff9d8f; }
+      .review-msg:empty { display:none; }
+      .review-list { display:grid; gap:12px; }
+      .review-card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+      .review-card .rc-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:6px; }
+      .review-card .rc-name { font-weight:800; font-size:15.5px; }
+      .review-card .rc-date { color:var(--ink-3); font-size:12.5px; font-weight:600; margin-left:auto; }
+      .review-card p { margin:0; color:var(--ink-2); font-size:15px; }
+      .reviews-empty { color:var(--ink-2); text-align:center; padding:30px 18px; border:1px dashed var(--line); border-radius:12px; background:var(--bg-2); }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .intro-logo, .intro-img, .intro-originals, .intro-status, .intro-bar, .intro-bar i, .search-field { animation: none; }
@@ -1216,6 +1267,32 @@
           </button>
         </div>
       </div>
+
+      <!-- ============ AVIS DES VISITEURS ============ -->
+      <section class="reviews-band" id="avis">
+        <div class="section-head">
+          <h2 data-i18n="reviews_h">Avis des visiteurs</h2>
+        </div>
+        <div class="reviews-grid">
+          <form class="review-form" id="review-form" novalidate>
+            <div>
+              <label class="rf-label" for="review-name" data-i18n="review_name">Votre nom</label>
+              <input type="text" id="review-name" maxlength="60" autocomplete="name" data-i18n-ph="review_name_ph" placeholder="Ex. : Marie" />
+            </div>
+            <div>
+              <span class="rf-label" id="review-rating-label" data-i18n="review_rating">Votre note</span>
+              <div class="star-input" id="review-stars" role="radiogroup" aria-labelledby="review-rating-label"></div>
+            </div>
+            <div>
+              <label class="rf-label" for="review-message" data-i18n="review_message">Votre avis</label>
+              <textarea id="review-message" maxlength="600" data-i18n-ph="review_msg_ph" placeholder="Ce que vous pensez de SWIFTT FLIX…"></textarea>
+            </div>
+            <p class="review-msg" id="review-form-msg" role="status"></p>
+            <button class="btn btn-gold" type="submit" id="review-submit" data-i18n="review_send">Publier mon avis</button>
+          </form>
+          <div class="review-list" id="review-list"></div>
+        </div>
+      </section>
 
     </main>
 
@@ -1674,6 +1751,24 @@
                   <div class="stat-label" data-i18n="admin_featured" style="margin-top:0;">À la une</div>
                   <div class="stat-value" id="stat-featured">—</div>
                 </div>
+
+                <h3 class="admin-h3" data-i18n="dash_traffic_h">Trafic et audience</h3>
+                <p class="dash-status" id="dash-status" role="status"></p>
+                <div class="stat-grid">
+                  <div class="stat-card"><div class="stat-num" id="dash-visits-today">—</div><div class="stat-label" data-i18n="dash_visits_today">Visites aujourd'hui</div></div>
+                  <div class="stat-card"><div class="stat-num" id="dash-visits-7">—</div><div class="stat-label" data-i18n="dash_visits_7">Visites — 7 jours</div></div>
+                  <div class="stat-card"><div class="stat-num" id="dash-visits-30">—</div><div class="stat-label" data-i18n="dash_visits_30">Visites — 30 jours</div></div>
+                  <div class="stat-card"><div class="stat-num" id="dash-views-total">—</div><div class="stat-label" data-i18n="dash_views_total">Lectures de vidéos</div></div>
+                  <div class="stat-card"><div class="stat-num" id="dash-watch-total">—</div><div class="stat-label" data-i18n="dash_watch_total">Temps total regardé</div></div>
+                </div>
+                <h3 class="admin-h3" data-i18n="dash_countries_h">Pays des visiteurs — top 5</h3>
+                <div class="admin-list" id="dash-countries"></div>
+                <h3 class="admin-h3" data-i18n="dash_byvideo_h">Par vidéo</h3>
+                <div id="dash-byvideo"></div>
+                <h3 class="admin-h3" data-i18n="dash_reviews_h">Avis des visiteurs</h3>
+                <p class="admin-error" id="dash-reviews-status" hidden></p>
+                <div class="admin-list" id="dash-reviews"></div>
+
                 <h3 class="admin-h3" data-i18n="admin_recent">Dernières vidéos</h3>
                 <div class="admin-list" id="admin-recent"></div>
               </section>
@@ -2240,7 +2335,39 @@
           info_terms_t: "Conditions",
           info_terms_b: "<p>SWIFTT FLIX est la plateforme de vidéos IA d'Andy Swiftt, éditée par ANDY SWIFTT LLC. Toutes les vidéos publiées sont des créations IA originales.</p><p><strong>Lecture.</strong> Le catalogue se parcourt gratuitement, sans compte : l'offre gratuite donne accès aux bandes-annonces et aux extraits. Les films et séries complets, sans limite de durée, sont réservés aux abonnés Premium.</p><p><strong>Premium.</strong> Les formules Premium sont proposées à 300 HTG pour un mois et 750 HTG pour trois mois. Le paiement mobile (MonCash / NatCash) est un paiement unique, sans prélèvement automatique ; le renouvellement se fait par un nouveau paiement. Le paiement par carte peut inclure un essai gratuit de 3 jours, annulable en un clic avant la fin de l'essai.</p><p><strong>Contenu.</strong> Les vidéos restent la propriété de leurs créateurs et se regardent uniquement en streaming sur le site.</p>",
           info_credits_t: "Crédits",
-          info_credits_b: "<p><strong>SWIFTT FLIX</strong> — conçu et développé pour ANDY SWIFTT LLC.</p><p>Toutes les vidéos du catalogue sont des créations IA originales d'Andy Swiftt : clips musicaux, scènes IA et créations originales.</p>"
+          info_credits_b: "<p><strong>SWIFTT FLIX</strong> — conçu et développé pour ANDY SWIFTT LLC.</p><p>Toutes les vidéos du catalogue sont des créations IA originales d'Andy Swiftt : clips musicaux, scènes IA et créations originales.</p>",
+          reviews_h: "Avis des visiteurs",
+          review_name: "Votre nom",
+          review_name_ph: "Ex. : Marie",
+          review_rating: "Votre note",
+          review_message: "Votre avis",
+          review_msg_ph: "Ce que vous pensez de SWIFTT FLIX…",
+          review_send: "Publier mon avis",
+          review_sending: "Envoi…",
+          review_thanks: "Merci ! Votre avis est publié ci-contre.",
+          review_error: "Ajoutez votre nom, une note (étoiles) et un message pour publier votre avis.",
+          review_send_error: "L'avis n'a pas pu être envoyé. Réessayez dans un moment.",
+          review_none: "Aucun avis pour le moment — soyez le premier à donner le vôtre.",
+          review_waiting: "Les avis ne sont pas encore disponibles.",
+          review_star: function (n) { return "Note : " + n + " étoile" + (n > 1 ? "s" : "") + " sur 5"; },
+          country_unknown: "Pays inconnu",
+          dash_traffic_h: "Trafic et audience",
+          dash_visits_today: "Visites aujourd'hui",
+          dash_visits_7: "Visites — 7 jours",
+          dash_visits_30: "Visites — 30 jours",
+          dash_views_total: "Lectures de vidéos",
+          dash_watch_total: "Temps total regardé",
+          dash_countries_h: "Pays des visiteurs — top 5",
+          dash_byvideo_h: "Par vidéo",
+          dash_reviews_h: "Avis des visiteurs",
+          dash_col_video: "Vidéo",
+          dash_col_views: "Lectures",
+          dash_col_total: "Temps total",
+          dash_col_avg: "Temps moyen",
+          dash_waiting: "En attente de données : les chiffres apparaîtront ici dès que les tables de suivi (visits, video_views, reviews) seront créées dans Supabase.",
+          dash_no_data: "Aucune donnée pour le moment.",
+          dash_delete_blocked: "Supabase a refusé la suppression : l'avis est toujours visible. Il manque une règle DELETE — dans Supabase : Table Editor → reviews → RLS policies, ajoutez une politique DELETE publique, puis réessayez ici.",
+          dash_deleted_ok: "Avis supprimé."
         },
         en: {
           doc_title: "SWIFTT FLIX — Andy Swiftt's AI Videos",
@@ -2548,7 +2675,39 @@
           info_terms_t: "Terms",
           info_terms_b: "<p>SWIFTT FLIX is Andy Swiftt's AI video platform, published by ANDY SWIFTT LLC. All published videos are original AI creations.</p><p><strong>Watching.</strong> The catalog is free to browse, with no account needed: the free plan covers trailers and previews. Full films and series, with no duration limit, are reserved for Premium subscribers.</p><p><strong>Premium.</strong> Premium plans are 300 HTG for one month and 750 HTG for three months. Mobile payment (MonCash / NatCash) is a one-time payment with no automatic charge; renewal happens with a new payment. Card payment may include a 3-day free trial, cancellable in one click before the trial ends.</p><p><strong>Content.</strong> Videos remain their creators' property and are watched by streaming on the site only.</p>",
           info_credits_t: "Credits",
-          info_credits_b: "<p><strong>SWIFTT FLIX</strong> — designed and built for ANDY SWIFTT LLC.</p><p>Every video in the catalog is an original AI creation by Andy Swiftt: music clips, AI scenes and original creations.</p>"
+          info_credits_b: "<p><strong>SWIFTT FLIX</strong> — designed and built for ANDY SWIFTT LLC.</p><p>Every video in the catalog is an original AI creation by Andy Swiftt: music clips, AI scenes and original creations.</p>",
+          reviews_h: "Visitor reviews",
+          review_name: "Your name",
+          review_name_ph: "E.g.: Marie",
+          review_rating: "Your rating",
+          review_message: "Your review",
+          review_msg_ph: "What you think of SWIFTT FLIX…",
+          review_send: "Post my review",
+          review_sending: "Sending…",
+          review_thanks: "Thank you! Your review is posted on the right.",
+          review_error: "Add your name, a rating (stars) and a message to post your review.",
+          review_send_error: "Your review could not be sent. Please try again in a moment.",
+          review_none: "No reviews yet — be the first to share yours.",
+          review_waiting: "Reviews are not available yet.",
+          review_star: function (n) { return "Rating: " + n + " star" + (n > 1 ? "s" : "") + " out of 5"; },
+          country_unknown: "Unknown country",
+          dash_traffic_h: "Traffic & audience",
+          dash_visits_today: "Visits today",
+          dash_visits_7: "Visits — 7 days",
+          dash_visits_30: "Visits — 30 days",
+          dash_views_total: "Video plays",
+          dash_watch_total: "Total time watched",
+          dash_countries_h: "Visitor countries — top 5",
+          dash_byvideo_h: "Per video",
+          dash_reviews_h: "Visitor reviews",
+          dash_col_video: "Video",
+          dash_col_views: "Plays",
+          dash_col_total: "Total time",
+          dash_col_avg: "Average time",
+          dash_waiting: "Waiting for data: figures will appear here as soon as the tracking tables (visits, video_views, reviews) are created in Supabase.",
+          dash_no_data: "No data yet.",
+          dash_delete_blocked: "Supabase refused the deletion: the review is still visible. A DELETE policy is missing — in Supabase: Table Editor → reviews → RLS policies, add a public DELETE policy, then try again here.",
+          dash_deleted_ok: "Review deleted."
         }
       };
 
@@ -3317,6 +3476,7 @@
         function openPlayer(v) {
           playerLastFocus = document.activeElement;
           playerCurrent = v;
+          startWatchSession(v);
           playerNext = computeNext(v);
           stallCount = 0;
           hideNextCard();
@@ -3371,16 +3531,18 @@
                 pcRange.style.background = "linear-gradient(90deg, var(--gold) " + pct + "%, #2c2c33 " + pct + "%)";
               }
               pcCur.textContent = fmtClock(vid.currentTime);
+              watchTick(vid);
               saveProgress(false);
             });
             vid.addEventListener("play", syncPlayBtn);
-            vid.addEventListener("pause", function () { syncPlayBtn(); saveProgress(true); });
+            vid.addEventListener("pause", function () { syncPlayBtn(); saveProgress(true); flushWatchSession(false); });
             vid.addEventListener("waiting", function () {
               stallCount++;
               if (stallCount >= 2 && pcQuality.value === "auto") pcNote.textContent = t("pl_slow");
             });
             vid.addEventListener("ended", function () {
               saveProgress(true);
+              flushWatchSession(false);
               syncPlayBtn();
               showNextCard();
             });
@@ -3403,6 +3565,7 @@
         }
         function closePlayer() {
           saveProgress(true);
+          flushWatchSession(true);
           hideNextCard();
           resumeBox.hidden = true;
           if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
@@ -3505,6 +3668,8 @@
           refreshHeroTexts();
           renderRows();
           renderSearch();
+          renderReviews();
+          buildStarInput();
           if (detailVideo) syncDetailListBtn();
           if (adminUnlocked) renderAdmin();
           updatePayBar();
@@ -3515,6 +3680,369 @@
         }
         document.getElementById("lang-fr").addEventListener("click", function () { if (lang !== "fr") applyLang("fr"); });
         document.getElementById("lang-en").addEventListener("click", function () { if (lang !== "en") applyLang("en"); });
+
+        /* ---------- Suivi d'audience + avis (Supabase : visits, video_views, reviews) ----------
+           Aucun chiffre inventé : si une table n'existe pas encore côté Supabase,
+           l'écran affiche un état « en attente » au lieu de données. */
+        function supaGet(path) {
+          return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: supaHeaders() })
+            .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+        }
+        function supaInsert(table, row, keepalive) {
+          return fetch(SUPABASE_URL + "/rest/v1/" + table, {
+            method: "POST",
+            headers: supaHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+            body: JSON.stringify(row),
+            keepalive: !!keepalive
+          });
+        }
+
+        /* Pays du visiteur via géolocalisation IP (ipwho.is), résolu une seule fois. */
+        var visitorCountry = null;
+        var visitorCountryPromise = null;
+        function resolveCountry() {
+          if (visitorCountryPromise) return visitorCountryPromise;
+          visitorCountryPromise = fetch("https://ipwho.is/")
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              visitorCountry = (d && d.success && d.country) ? String(d.country) : "";
+              return visitorCountry;
+            })
+            .catch(function () { visitorCountry = ""; return ""; });
+          return visitorCountryPromise;
+        }
+        function countryOrUnknown() { return visitorCountry || t("country_unknown"); }
+
+        /* Une visite par session d'onglet (sessionStorage). */
+        function trackVisit() {
+          var done = false;
+          try { done = !!sessionStorage.getItem("swifttflix_visit_v1"); } catch (e) {}
+          if (done) return;
+          resolveCountry().then(function () {
+            supaInsert("visits", { page: "home", country: countryOrUnknown() })
+              .then(function (r) { if (r.ok) { try { sessionStorage.setItem("swifttflix_visit_v1", "1"); } catch (e) {} } })
+              .catch(function () {});
+          });
+        }
+
+        /* Temps réellement regardé : on accumule les deltas de lecture (hors sauts),
+           puis on envoie une ligne video_views à chaque arrêt (pause / fin / fermeture). */
+        var watchVideoId = null;
+        var watchAccum = 0;
+        var watchLast = null;
+        function startWatchSession(v) {
+          flushWatchSession(true);
+          watchVideoId = (v && typeof v.id === "number") ? v.id : null;
+          watchAccum = 0;
+          watchLast = null;
+        }
+        function watchTick(vid) {
+          if (!vid || vid.paused || vid.ended) { watchLast = null; return; }
+          var ct = vid.currentTime;
+          if (watchLast !== null) {
+            var d = ct - watchLast;
+            if (d > 0 && d <= 2) watchAccum += d;
+          }
+          watchLast = ct;
+        }
+        function flushWatchSession(clearVideo) {
+          var secs = Math.round(watchAccum);
+          var vidId = watchVideoId;
+          watchAccum = 0;
+          watchLast = null;
+          if (clearVideo) watchVideoId = null;
+          if (vidId === null || secs < 2) return;
+          resolveCountry().then(function () {
+            supaInsert("video_views", { video_id: vidId, watched_seconds: secs, country: countryOrUnknown() }, true)
+              .catch(function () {});
+          });
+        }
+        window.addEventListener("pagehide", function () { flushWatchSession(true); });
+
+        /* ----- Avis publics ----- */
+        var STAR_PATH = "M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z";
+        function starsHTML(n) {
+          var s = "";
+          for (var i = 1; i <= 5; i++) {
+            s += '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + (i <= n ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="' + STAR_PATH + '"/></svg>';
+          }
+          return '<span class="review-stars" role="img" aria-label="' + esc(t("review_star")(n)) + '">' + s + "</span>";
+        }
+        function fmtDate(iso) {
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return "";
+          try { return d.toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US", { day: "numeric", month: "short", year: "numeric" }); }
+          catch (e) { return d.toLocaleDateString(); }
+        }
+        var reviewRating = 0;
+        function buildStarInput() {
+          var box = document.getElementById("review-stars");
+          if (!box) return;
+          box.innerHTML = "";
+          for (var i = 1; i <= 5; i++) {
+            (function (n) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.setAttribute("role", "radio");
+              b.setAttribute("aria-checked", reviewRating === n ? "true" : "false");
+              b.setAttribute("aria-label", t("review_star")(n));
+              b.className = n <= reviewRating ? "on" : "";
+              b.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="' + (n <= reviewRating ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="' + STAR_PATH + '"/></svg>';
+              b.addEventListener("click", function () { reviewRating = n; buildStarInput(); });
+              box.appendChild(b);
+            })(i);
+          }
+        }
+        var reviewsCache = null; /* null = table injoignable ou pas encore chargée */
+        var reviewsLoaded = false;
+        function loadReviews() {
+          supaGet("reviews?select=id,name,rating,message,created_at&order=created_at.desc&limit=50")
+            .then(function (rows) { reviewsCache = rows || []; reviewsLoaded = true; renderReviews(); if (adminUnlocked) renderDashReviews(); })
+            .catch(function () { reviewsCache = null; reviewsLoaded = true; renderReviews(); if (adminUnlocked) renderDashReviews(); });
+        }
+        function makeReviewCard(r) {
+          var card = document.createElement("div");
+          card.className = "review-card";
+          var head = document.createElement("div");
+          head.className = "rc-head";
+          var nm = document.createElement("span");
+          nm.className = "rc-name";
+          nm.textContent = r.name || "—";
+          head.appendChild(nm);
+          var st = document.createElement("span");
+          st.innerHTML = starsHTML(Math.max(0, Math.min(5, parseInt(r.rating, 10) || 0)));
+          head.appendChild(st);
+          var dt = document.createElement("span");
+          dt.className = "rc-date";
+          dt.textContent = fmtDate(r.created_at);
+          head.appendChild(dt);
+          card.appendChild(head);
+          var p = document.createElement("p");
+          p.textContent = r.message || "";
+          card.appendChild(p);
+          return card;
+        }
+        function renderReviews() {
+          var box = document.getElementById("review-list");
+          if (!box) return;
+          box.innerHTML = "";
+          if (!reviewsLoaded) return;
+          if (reviewsCache === null) { box.innerHTML = '<div class="reviews-empty">' + esc(t("review_waiting")) + "</div>"; return; }
+          if (!reviewsCache.length) { box.innerHTML = '<div class="reviews-empty">' + esc(t("review_none")) + "</div>"; return; }
+          reviewsCache.slice(0, 10).forEach(function (r) { box.appendChild(makeReviewCard(r)); });
+        }
+        document.getElementById("review-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var nameEl = document.getElementById("review-name");
+          var msgEl = document.getElementById("review-message");
+          var note = document.getElementById("review-form-msg");
+          var name = nameEl.value.trim();
+          var msg = msgEl.value.trim();
+          if (!name || !msg || reviewRating < 1) {
+            note.className = "review-msg err";
+            note.textContent = t("review_error");
+            return;
+          }
+          var btn = document.getElementById("review-submit");
+          btn.disabled = true;
+          btn.textContent = t("review_sending");
+          supaInsert("reviews", { name: name, rating: reviewRating, message: msg })
+            .then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              note.className = "review-msg ok";
+              note.textContent = t("review_thanks");
+              nameEl.value = "";
+              msgEl.value = "";
+              reviewRating = 0;
+              buildStarInput();
+              loadReviews();
+            })
+            .catch(function () {
+              note.className = "review-msg err";
+              note.textContent = t("review_send_error");
+            })
+            .then(function () {
+              btn.disabled = false;
+              btn.textContent = t("review_send");
+            });
+        });
+
+        /* ----- Tableau de bord (Admin) ----- */
+        function fmtWatchTotal(sec) {
+          sec = Math.round(sec || 0);
+          if (sec < 60) return sec + " s";
+          var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+          if (h > 0) return h + " h " + (m < 10 ? "0" : "") + m;
+          return m + " min";
+        }
+        function setDashStatus(msg, isError) {
+          var s = document.getElementById("dash-reviews-status");
+          if (!s) return;
+          if (!msg) { s.hidden = true; s.textContent = ""; return; }
+          s.hidden = false;
+          s.textContent = msg;
+          s.style.color = isError ? "" : "#7ce79b";
+        }
+        var pendingReviewDelete = null;
+        function renderDashReviews() {
+          var box = document.getElementById("dash-reviews");
+          if (!box) return;
+          box.innerHTML = "";
+          if (!reviewsLoaded) return;
+          if (reviewsCache === null || !reviewsCache.length) {
+            box.innerHTML = '<div class="admin-empty">' + esc(t("dash_no_data")) + "</div>";
+            return;
+          }
+          reviewsCache.forEach(function (r) {
+            var item = document.createElement("div");
+            item.className = "admin-item review-item";
+            var info = document.createElement("div");
+            info.className = "a-info";
+            var h = document.createElement("h4");
+            h.textContent = r.name || "—";
+            info.appendChild(h);
+            var st = document.createElement("div");
+            st.innerHTML = starsHTML(Math.max(0, Math.min(5, parseInt(r.rating, 10) || 0)));
+            info.appendChild(st);
+            var p = document.createElement("p");
+            p.textContent = r.message || "";
+            info.appendChild(p);
+            var dt = document.createElement("span");
+            dt.className = "review-date";
+            dt.textContent = fmtDate(r.created_at);
+            info.appendChild(dt);
+            item.appendChild(info);
+            var acts = document.createElement("div");
+            acts.className = "a-actions";
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn btn-danger btn-small" + (pendingReviewDelete === r ? " confirm" : "");
+            del.textContent = pendingReviewDelete === r ? t("admin_confirm_delete") : t("admin_delete");
+            del.addEventListener("click", function () {
+              if (pendingReviewDelete === r) { deleteReview(r, del); }
+              else { pendingReviewDelete = r; renderDashReviews(); }
+            });
+            acts.appendChild(del);
+            item.appendChild(acts);
+            box.appendChild(item);
+          });
+        }
+        function deleteReview(r, btn) {
+          btn.disabled = true;
+          btn.textContent = t("admin_deleting");
+          setDashStatus("", true);
+          fetch(SUPABASE_URL + "/rest/v1/reviews?id=eq." + encodeURIComponent(r.id), {
+            method: "DELETE",
+            headers: supaHeaders({ "Prefer": "return=representation" })
+          }).then(function (resp) {
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            return resp.json().catch(function () { return null; });
+          }).then(function (rows) {
+            /* Réponse vide = aucune ligne effacée : la règle DELETE manque côté Supabase. */
+            if (rows && rows.length === 0) throw new Error("blocked");
+            if (reviewsCache) {
+              var i = reviewsCache.indexOf(r);
+              if (i !== -1) reviewsCache.splice(i, 1);
+            }
+            pendingReviewDelete = null;
+            setDashStatus(t("dash_deleted_ok"), false);
+            renderReviews();
+            renderDashReviews();
+          }).catch(function () {
+            pendingReviewDelete = null;
+            renderDashReviews();
+            setDashStatus(t("dash_delete_blocked"), true);
+          });
+        }
+        function renderDashboard() {
+          var status = document.getElementById("dash-status");
+          var countriesBox = document.getElementById("dash-countries");
+          var byVideoBox = document.getElementById("dash-byvideo");
+          if (!status || !countriesBox || !byVideoBox) return;
+          var numIds = ["dash-visits-today", "dash-visits-7", "dash-visits-30", "dash-views-total", "dash-watch-total"];
+          function fail(p) { return p.then(function (rows) { return { ok: true, rows: rows }; }, function () { return { ok: false, rows: [] }; }); }
+          Promise.all([
+            fail(supaGet("visits?select=country,created_at&order=created_at.desc&limit=5000")),
+            fail(supaGet("video_views?select=video_id,watched_seconds,country,created_at&order=created_at.desc&limit=5000"))
+          ]).then(function (res) {
+            var visitsRes = res[0], viewsRes = res[1];
+            if (!visitsRes.ok && !viewsRes.ok) {
+              status.textContent = t("dash_waiting");
+              numIds.forEach(function (id) { document.getElementById(id).textContent = "—"; });
+              countriesBox.innerHTML = '<div class="admin-empty">' + esc(t("dash_no_data")) + "</div>";
+              byVideoBox.innerHTML = '<div class="admin-empty">' + esc(t("dash_no_data")) + "</div>";
+              return;
+            }
+            status.textContent = "";
+            var now = Date.now();
+            var startToday = new Date(); startToday.setHours(0, 0, 0, 0);
+            if (visitsRes.ok) {
+              var cToday = 0, c7 = 0, c30 = 0;
+              visitsRes.rows.forEach(function (r) {
+                var ts = new Date(r.created_at).getTime();
+                if (isNaN(ts)) return;
+                if (ts >= startToday.getTime()) cToday++;
+                if (ts >= now - 7 * 864e5) c7++;
+                if (ts >= now - 30 * 864e5) c30++;
+              });
+              document.getElementById("dash-visits-today").textContent = cToday;
+              document.getElementById("dash-visits-7").textContent = c7;
+              document.getElementById("dash-visits-30").textContent = c30;
+            }
+            /* Pays : depuis les visites, sinon depuis les vues vidéo. */
+            var countrySrc = visitsRes.ok ? visitsRes.rows : viewsRes.rows;
+            var cmap = {};
+            countrySrc.forEach(function (r) {
+              var c = (r.country || "").trim() || t("country_unknown");
+              cmap[c] = (cmap[c] || 0) + 1;
+            });
+            var clist = Object.keys(cmap).map(function (k) { return { name: k, n: cmap[k] }; })
+              .sort(function (a, b) { return b.n - a.n; });
+            var ctotal = clist.reduce(function (s, c) { return s + c.n; }, 0);
+            countriesBox.innerHTML = "";
+            if (!clist.length) {
+              countriesBox.innerHTML = '<div class="admin-empty">' + esc(t("dash_no_data")) + "</div>";
+            } else {
+              clist.slice(0, 5).forEach(function (c) {
+                var row = document.createElement("div");
+                row.className = "country-row";
+                row.innerHTML = '<span class="c-name">' + esc(c.name) + '</span><span class="c-count">' + c.n + '</span><span class="c-pct">' + (ctotal ? Math.round((c.n / ctotal) * 100) : 0) + " %</span>";
+                countriesBox.appendChild(row);
+              });
+            }
+            if (viewsRes.ok) {
+              var totalSecs = 0;
+              var perVideo = {};
+              viewsRes.rows.forEach(function (r) {
+                var secs = parseInt(r.watched_seconds, 10) || 0;
+                totalSecs += secs;
+                var key = String(r.video_id);
+                if (!perVideo[key]) perVideo[key] = { views: 0, secs: 0 };
+                perVideo[key].views++;
+                perVideo[key].secs += secs;
+              });
+              document.getElementById("dash-views-total").textContent = viewsRes.rows.length;
+              document.getElementById("dash-watch-total").textContent = fmtWatchTotal(totalSecs);
+              var vlist = Object.keys(perVideo).map(function (k) {
+                var title = "";
+                VIDEOS.forEach(function (v) { if (String(v.id) === k) title = v.title || ""; });
+                return { id: k, title: title || ("#" + k), views: perVideo[k].views, secs: perVideo[k].secs };
+              }).sort(function (a, b) { return b.views - a.views; });
+              if (!vlist.length) {
+                byVideoBox.innerHTML = '<div class="admin-empty">' + esc(t("dash_no_data")) + "</div>";
+              } else {
+                var html = '<div class="dash-table-wrap"><table class="dash-table"><thead><tr><th>' + esc(t("dash_col_video")) + '</th><th class="num">' + esc(t("dash_col_views")) + '</th><th class="num">' + esc(t("dash_col_total")) + '</th><th class="num">' + esc(t("dash_col_avg")) + "</th></tr></thead><tbody>";
+                vlist.forEach(function (v) {
+                  html += '<tr><td class="v-title">' + esc(v.title) + '</td><td class="num">' + v.views + '</td><td class="num">' + fmtClock(v.secs) + '</td><td class="num">' + fmtClock(Math.round(v.secs / v.views)) + "</td></tr>";
+                });
+                html += "</tbody></table></div>";
+                byVideoBox.innerHTML = html;
+              }
+            }
+          });
+          renderDashReviews();
+          if (!reviewsLoaded) loadReviews();
+        }
 
         /* ---------- Admin ---------- */
         var adminOverlay = document.getElementById("admin");
@@ -3764,6 +4292,7 @@
         function renderAdmin() {
           renderAdminStats();
           renderAdminList();
+          renderDashboard();
           renderSettings();
           syncEditChrome();
           if (!document.querySelector('[data-apane="export"]').hidden) renderExport();
@@ -4661,6 +5190,9 @@
         renderRows();
         setupHero();
         loadCatalog();
+        buildStarInput();
+        loadReviews();
+        trackVisit();
       })();
     </script>
   </body>
