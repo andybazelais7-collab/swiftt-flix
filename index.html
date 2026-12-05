@@ -1277,31 +1277,13 @@
         </div>
 
         <div class="step-label"><span class="step-num">2</span><span data-i18n="prem_step2">Choisissez votre moyen de paiement</span></div>
-        <p class="step-note" id="pay-step-note">Vous payez sur la page sécurisée de l'opérateur · Mensuel – 300 HTG au total</p>
+        <p class="step-note" id="pay-step-note">Envoyez le montant aux coordonnées ci-dessous · Mensuel – 300 HTG au total</p>
         <div>
-          <button class="choice-card method-card selected" type="button" data-method="mobile">
-            <span class="choice-main">
-              <span class="pay-chips"><span class="chip chip-moncash">MonCash</span><span class="chip chip-natcash">NatCash</span></span>
-              <span class="choice-name"><span data-i18n="method_mobile_t">Payer via MonCash / NatCash</span><span class="tag tag-gold" data-i18n="tag_recommended">Recommandé</span></span>
-              <span class="choice-sub" data-i18n="method_mobile_sub1">Paiement mobile</span>
-              <span class="choice-sub" data-i18n="method_mobile_sub2">Instantané ou 2–3 min selon l'opérateur</span>
-            </span>
-            <span class="radio" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
-          </button>
-          <button class="choice-card method-card" type="button" data-method="card">
-            <span class="choice-main">
-              <span class="pay-chips"><span class="chip chip-visa">VISA</span><span class="chip chip-mc">Mastercard</span><span class="chip chip-amex">AMEX</span></span>
-              <span class="choice-name"><span data-i18n="method_card_t">Carte bancaire</span><span class="tag tag-green" data-i18n="tag_trial">3 jours gratuits</span></span>
-              <span class="choice-sub" data-i18n="method_card_sub1">Visa, Mastercard, American Express</span>
-              <span class="choice-sub" data-i18n="method_card_sub2">Immédiat, via Stripe</span>
-            </span>
-            <span class="radio" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
-          </button>
-          <button class="choice-card method-card" type="button" data-method="topup">
+          <button class="choice-card method-card selected" type="button" data-method="topup">
             <span class="choice-main">
               <span class="pay-chips"><span class="chip chip-moncash">MonCash</span><span class="chip chip-binance">Binance</span><span class="chip chip-usdt">USDT</span></span>
-              <span class="choice-name"><span data-i18n="method_topup_t">MonCash, Binance ou USDT</span><span class="tag tag-gold">SWIFTT TOPUP</span></span>
-              <span class="choice-sub" data-i18n="method_topup_sub1">Les mêmes moyens de paiement que sur SWIFTT TOPUP</span>
+              <span class="choice-name"><span data-i18n="method_topup_t">MonCash, Binance ou USDT</span><span class="tag tag-gold">Recommande</span></span>
+              <span class="choice-sub" data-i18n="method_topup_sub1">Paiement mobile, instantané 3–4 min selon l'opérateur</span>
               <span class="choice-sub" data-i18n="method_topup_sub2">Envoyez le montant aux coordonnées ci-dessous, puis gardez la confirmation comme preuve</span>
             </span>
             <span class="radio" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
@@ -1407,10 +1389,10 @@
       <div class="pay-bar">
         <div class="pay-bar-inner">
           <div class="pay-info">
-            <div class="pi-top" id="pay-info-top">Mensuel · MonCash / NatCash</div>
+            <div class="pi-top" id="pay-info-top">Mensuel · MonCash, Binance ou USDT</div>
             <div class="pi-price" id="pay-info-price">300 HTG</div>
           </div>
-          <button class="btn btn-gold" id="pay-btn" type="button">Payer 300 HTG avec MonCash / NatCash</button>
+          <button class="btn btn-gold" id="pay-btn" type="button">Payer 300 HTG — MonCash / Binance / USDT</button>
         </div>
         <p class="pay-alt"><span data-i18n="pay_newhere">Nouveau ici ?</span> <button type="button" id="pay-create" data-i18n="pay_create">Créer un compte</button></p>
       </div>
@@ -1946,7 +1928,7 @@
           prem_b4: "Sans publicité",
           prem_step1: "Choisissez votre formule",
           prem_step2: "Choisissez votre moyen de paiement",
-          prem_step_note: function (plan, price) { return "Vous payez sur la page sécurisée de l'opérateur · " + plan + " – " + price + " HTG au total"; },
+          prem_step_note: function (plan, price) { return "Envoyez le montant aux coordonnées ci-dessous · " + plan + " – " + price + " HTG au total"; },
           plan_monthly: "Mensuel",
           per_month: "par mois",
           plan_monthly_sub: "Un mois, sans engagement",
@@ -1965,7 +1947,7 @@
           method_card_sub1: "Visa, Mastercard, American Express",
           method_card_sub2: "Immédiat, via Stripe",
           method_topup_t: "MonCash, Binance ou USDT",
-          method_topup_sub1: "Les mêmes moyens de paiement que sur SWIFTT TOPUP",
+          method_topup_sub1: "Paiement mobile, instantané 3–4 min selon l'opérateur",
           method_topup_sub2: "Envoyez le montant aux coordonnées ci-dessous, puis gardez la confirmation comme preuve",
           copy_btn: "Copier",
           copied_btn: "Copié !",
@@ -2210,7 +2192,7 @@
           prem_b4: "No ads",
           prem_step1: "Choose your plan",
           prem_step2: "Choose your payment method",
-          prem_step_note: function (plan, price) { return "You pay on the operator's secure page · " + plan + " – " + price + " HTG total"; },
+          prem_step_note: function (plan, price) { return "Send the amount to the details below · " + plan + " – " + price + " HTG total"; },
           plan_monthly: "Monthly",
           per_month: "per month",
           plan_monthly_sub: "One month, no commitment",
@@ -2229,7 +2211,7 @@
           method_card_sub1: "Visa, Mastercard, American Express",
           method_card_sub2: "Instant, via Stripe",
           method_topup_t: "MonCash, Binance or USDT",
-          method_topup_sub1: "The same payment methods as on SWIFTT TOPUP",
+          method_topup_sub1: "Mobile payment, instant — 3–4 min depending on the operator",
           method_topup_sub2: "Send the amount to the details below, then keep the confirmation as proof",
           copy_btn: "Copy",
           copied_btn: "Copied!",
@@ -3356,7 +3338,7 @@
         }
         var authMode = "login";
         var selPlan = "monthly";
-        var selMethod = "mobile";
+        var selMethod = "topup";
         var browseMode = "all";
         var PLANS = { monthly: { price: 300 }, quarter: { price: 750 } };
         var PERSON_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-3.9 3.9-6 7.5-6s6.7 2.1 7.5 6"/></svg>';
