@@ -663,31 +663,6 @@
       .spot-dot { width: 26px; height: 4px; min-height: 4px; border-radius: 99px; background: #3a3a41; border: 0; cursor: pointer; padding: 0; }
       .spot-dot.active { background: #e5484d; }
 
-      /* ================= BANNIÈRE APP / PRO ================= */
-      .pro-banner { max-width: 1400px; margin: 18px auto 0; padding: 0 clamp(16px, 4vw, 54px); }
-      .pro-inner {
-        display: flex; align-items: center; gap: 14px;
-        background: linear-gradient(100deg, #0b1322, #111c33 55%, #0b1322);
-        border: 1px solid #24365a; border-radius: 14px; padding: 14px 16px;
-      }
-      .pro-mark {
-        width: 46px; height: 46px; border-radius: 10px; flex: none;
-        background: #05070c; border: 1px solid var(--line);
-        display: flex; align-items: center; justify-content: center;
-        font-family: "Bebas Neue", sans-serif; font-size: 20px; color: var(--gold); padding-top: 3px;
-      }
-      .pro-texts { flex: 1; min-width: 0; }
-      .pro-texts strong { display: block; font-size: 16.5px; line-height: 1.25; }
-      .pro-texts span { color: #9db1d8; font-size: 13.5px; }
-      .btn-apk { background: #d9232e; color: #fff; padding: 11px 22px; }
-      .btn-apk:hover { background: #ef3540; }
-      .pro-close {
-        background: transparent; border: 0; color: #8fa3c8; cursor: pointer;
-        width: 38px; height: 38px; min-height: 38px; border-radius: 50%;
-        display: inline-flex; align-items: center; justify-content: center; flex: none;
-      }
-      .pro-close:hover { color: #fff; }
-
       /* ================= TOUT VOIR + BANDE NOËL ================= */
       .row-head .see-all {
         margin-left: auto; background: none; border: 0; cursor: pointer;
@@ -1087,24 +1062,6 @@
     <div class="spotlight" id="top">
       <div id="spot-slides"></div>
       <div class="spot-dots" id="spot-dots"></div>
-    </div>
-
-    <!-- ============ BANNIÈRE APP / PRO ============ -->
-    <div class="pro-banner" id="pro-banner">
-      <div class="pro-inner">
-        <div class="pro-mark" aria-hidden="true">SF</div>
-        <div class="pro-texts">
-          <strong data-i18n="pro_title">Passez à SWIFTT FLIX Pro</strong>
-          <span data-i18n="pro_sub">Gratuit · Streaming HD · Moins de pubs</span>
-        </div>
-        <button class="btn btn-apk" id="pro-apk" type="button">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-          <span>APK</span>
-        </button>
-        <button class="pro-close" id="pro-close" type="button" data-i18n-aria="close_aria" aria-label="Fermer">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-        </button>
-      </div>
     </div>
 
     <main>
@@ -3769,11 +3726,6 @@
         }
         function openNoel() { buildNoel(); openPage(noelOverlay); }
 
-        /* ----- Bannière Pro ----- */
-        document.getElementById("pro-close").addEventListener("click", function () {
-          document.getElementById("pro-banner").style.display = "none";
-        });
-        document.getElementById("pro-apk").addEventListener("click", function () { openPremium(); });
         document.getElementById("footer-app").addEventListener("click", function () { openPremium(); });
 
         /* ----- Navigation du bas (mobile) ----- */
