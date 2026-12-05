@@ -961,6 +961,9 @@
         font-size: 11px; font-weight: 800; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 99px; text-transform: uppercase;
       }
       #profile-btn.owner { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(217,169,44,0.55); }
+      /* Liens Admin : visibles seulement pour un compte propriétaire connecté
+         (le JS ajoute « is-owner » au body ; caché par défaut dès le premier affichage). */
+      body:not(.is-owner) .admin-only { display: none !important; }
       .prof-actions { display: grid; gap: 10px; }
 
       /* Noël — collection de vidéos et séries de Noël */
@@ -1064,7 +1067,7 @@
         <a href="#" class="discover-open" data-i18n="nav_discover">Découvrir</a>
         <a href="#" class="premium-open" data-i18n="nav_premium">Premium</a>
         <a href="#maliste" id="nav-mylist" data-i18n="nav_mylist">Ma Liste</a>
-        <a href="#" class="admin-open" data-i18n="admin_btn">Admin</a>
+        <a href="#" class="admin-open admin-only" data-i18n="admin_btn">Admin</a>
       </nav>
       <div class="header-spacer"></div>
       <div class="search-box" id="search-box">
@@ -1188,7 +1191,7 @@
               <li><a href="#" class="premium-open" data-i18n="nav_premium">Premium</a></li>
               <li><a href="#" class="profile-open" data-i18n="footer_profile">Mon profil</a></li>
               <li><a href="#" class="login-open" data-i18n="footer_login">Connexion</a></li>
-              <li><a href="#" class="admin-open" data-i18n="admin_btn">Admin</a></li>
+              <li class="admin-only"><a href="#" class="admin-open" data-i18n="admin_btn">Admin</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -1887,6 +1890,12 @@
           admin_deleting: "Suppression…",
           admin_deleted_ok: "Vidéo supprimée définitivement du site.",
           admin_delete_blocked: "Supabase a refusé la suppression : la vidéo est toujours en ligne. Il manque une règle DELETE — dans Supabase : Table Editor → videos → RLS policies, ajoutez une politique DELETE (et la même pour le bucket « videos » dans Storage), puis réessayez ici.",
+          admin_edit_sub: "Modifiez le titre, la catégorie ou la description, puis enregistrez : la vidéo en ligne est mise à jour, sans en créer une nouvelle. Choisissez un nouveau fichier seulement si vous voulez remplacer la vidéo elle-même — sinon, le fichier actuel est conservé.",
+          admin_edit_error: "Donnez un titre et choisissez une catégorie pour enregistrer la modification.",
+          admin_updating: "Enregistrement…",
+          admin_updated_ok: "Vidéo modifiée : le nouveau titre et la nouvelle catégorie sont en ligne.",
+          admin_update_blocked: "Supabase a refusé la modification : la vidéo est inchangée. Il manque une règle UPDATE — dans Supabase : Table Editor → videos → RLS policies, ajoutez une politique UPDATE, puis réessayez ici.",
+          admin_reserved: "L'espace Admin est réservé au propriétaire de SWIFTT FLIX. Connectez-vous avec l'un de ses comptes Gmail pour y accéder.",
           admin_export_title: "Exporter le catalogue",
           admin_export_sub: "Le catalogue est en ligne sur Supabase : les vidéos ajoutées depuis l'onglet « Ajouter des vidéos » sont publiées immédiatement pour tous les visiteurs. Cet écran garde une copie du catalogue actuel, au cas où.",
           admin_export_note: "<strong>En ligne :</strong> plus besoin d'envoyer de fichier — l'ajout par paquet publie directement les vidéos sur le site.",
@@ -2151,6 +2160,12 @@
           admin_deleting: "Deleting…",
           admin_deleted_ok: "Video permanently removed from the site.",
           admin_delete_blocked: "Supabase refused the deletion: the video is still online. A DELETE policy is missing — in Supabase: Table Editor → videos → RLS policies, add a DELETE policy (and the same for the “videos” bucket in Storage), then try again here.",
+          admin_edit_sub: "Edit the title, category or description, then save: the online video is updated in place, no new video is created. Pick a new file only if you want to replace the video itself — otherwise the current file is kept.",
+          admin_edit_error: "Enter a title and pick a category to save the changes.",
+          admin_updating: "Saving…",
+          admin_updated_ok: "Video updated: the new title and category are live.",
+          admin_update_blocked: "Supabase refused the update: the video is unchanged. An UPDATE policy is missing — in Supabase: Table Editor → videos → RLS policies, add an UPDATE policy, then try again here.",
+          admin_reserved: "The Admin area is reserved for the SWIFTT FLIX owner. Sign in with one of the owner's Gmail accounts to access it.",
           admin_export_title: "Export the catalog",
           admin_export_sub: "The catalog lives on Supabase: videos added from the “Add videos” tab are published right away for every visitor. This screen keeps a backup copy of the current catalog.",
           admin_export_note: "<strong>Online:</strong> no file to send anymore — bulk upload publishes videos straight to the site.",
@@ -2484,7 +2499,7 @@
                 '<h3>' + esc(t("empty_title")) + '</h3>' +
                 '<p>' + esc(t("empty_text")) + '</p>' +
                 '<div class="hero-actions">' +
-                  '<button class="btn btn-ghost admin-open" type="button">' + esc(t("admin_btn")) + '</button>' +
+                  '<button class="btn btn-ghost admin-open admin-only" type="button">' + esc(t("admin_btn")) + '</button>' +
                 '</div>' +
               '</div>';
             return;
@@ -2955,12 +2970,32 @@
 
         /* ---------- Admin ---------- */
         var adminOverlay = document.getElementById("admin");
-        var adminUnlocked = true;
+        var adminUnlocked = false;
         var editingVideo = null;
         var pendingDelete = null;
         var adminQuery = "";
 
+        /* Accès Admin réservé aux comptes propriétaires : sessionUser.owner est
+           vrai seulement pour les 3 Gmail du propriétaire (voir OWNER_EMAILS).
+           Les liens Admin portent la classe « admin-only » : le CSS les cache
+           tant que le body n'a pas la classe « is-owner ». */
+        function isAdminUser() { return !!(sessionUser && sessionUser.owner); }
+        function syncAdminAccess() {
+          adminUnlocked = isAdminUser();
+          if (document.body) document.body.classList.toggle("is-owner", adminUnlocked);
+          if (!adminUnlocked && adminOverlay.classList.contains("open")) closeAdmin();
+        }
+
         function openAdmin() {
+          if (!isAdminUser()) {
+            if (sessionUser) {
+              openInfo(t("admin_btn"), "<p>" + esc(t("admin_reserved")) + "</p>");
+            } else {
+              openLogin("login", false);
+              showNote("auth-note", t("admin_reserved"), true);
+            }
+            return;
+          }
           adminOverlay.hidden = false;
           adminOverlay.classList.add("open");
           adminOverlay.scrollTop = 0;
@@ -3045,14 +3080,12 @@
           if (withActions) {
             var acts = document.createElement("div");
             acts.className = "a-actions";
-            if (!v.online) {
-              var editBtn = document.createElement("button");
-              editBtn.type = "button";
-              editBtn.className = "btn btn-ghost btn-small";
-              editBtn.textContent = t("admin_edit");
-              editBtn.addEventListener("click", function () { startEdit(v); });
-              acts.appendChild(editBtn);
-            }
+            var editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "btn btn-ghost btn-small";
+            editBtn.textContent = t("admin_edit");
+            editBtn.addEventListener("click", function () { startEdit(v); });
+            acts.appendChild(editBtn);
             var delBtn = document.createElement("button");
             delBtn.type = "button";
             delBtn.className = "btn btn-danger btn-small";
@@ -3184,8 +3217,7 @@
           renderAdminStats();
           renderAdminList();
           renderSettings();
-          document.getElementById("admin-form-heading").textContent = editingVideo ? t("admin_edit_heading") : t("admin_add_heading");
-          document.getElementById("admin-save").textContent = editingVideo ? t("admin_update") : t("admin_save");
+          syncEditChrome();
           if (!document.querySelector('[data-apane="export"]').hidden) renderExport();
         }
 
@@ -3197,14 +3229,148 @@
           if (noelOv && !noelOv.hidden) buildNoel();
         }
 
-        /* Formulaire : envoi par paquets vers Supabase */
-        function fillForm(v) { /* l'ancien mode édition n'est plus utilisé */ }
-        function startEdit(v) { showAdminTab("add"); }
+        /* Formulaire : envoi par paquets vers Supabase + modification d'une vidéo existante */
+        function syncEditChrome() {
+          document.getElementById("admin-form-heading").textContent = editingVideo ? t("admin_edit_heading") : t("admin_add_heading");
+          document.getElementById("admin-save").textContent = editingVideo ? t("admin_update") : t("admin_save");
+          document.getElementById("admin-cancel-edit").hidden = !editingVideo;
+          var sub = document.querySelector('[data-apane="add"] .admin-sub');
+          if (sub) sub.textContent = editingVideo ? t("admin_edit_sub") : t("admin_form_sub");
+          var titleLabel = document.querySelector('label[for="f-title-single"]');
+          if (titleLabel) titleLabel.textContent = editingVideo ? t("f_title") : t("f_title_single");
+        }
+        function startEdit(v) {
+          editingVideo = v;
+          var titleInput = document.getElementById("f-title-single");
+          titleInput.value = v.title || "";
+          var sel = document.getElementById("f-category");
+          var cat = catOf(v) || "Création IA";
+          var found = false;
+          Array.prototype.forEach.call(sel.options, function (o) { if (o.value === cat) found = true; });
+          if (!found) {
+            var opt = document.createElement("option");
+            opt.value = cat;
+            opt.textContent = cat;
+            sel.appendChild(opt);
+          }
+          sel.value = cat;
+          document.getElementById("f-desc").value = v.description || "";
+          var ff = document.getElementById("f-files");
+          if (ff) ff.value = "";
+          document.getElementById("admin-form-error").hidden = true;
+          var st = document.getElementById("upload-status");
+          if (st) st.hidden = true;
+          var ul = document.getElementById("upload-list");
+          if (ul) ul.innerHTML = "";
+          syncEditChrome();
+          showAdminTab("add");
+          titleInput.focus();
+        }
         function cancelEdit() {
           editingVideo = null;
           var ff = document.getElementById("f-files");
           if (ff) ff.value = "";
+          document.getElementById("f-title-single").value = "";
+          document.getElementById("f-desc").value = "";
           document.getElementById("admin-form-error").hidden = true;
+          syncEditChrome();
+        }
+
+        /* Enregistre la modification : PATCH de la ligne existante dans Supabase.
+           Aucun fichier choisi = le fichier actuel est conservé. */
+        function saveEdit() {
+          var v = editingVideo;
+          if (!v || uploading) return;
+          var err = document.getElementById("admin-form-error");
+          var status = document.getElementById("upload-status");
+          var title = document.getElementById("f-title-single").value.trim();
+          var category = document.getElementById("f-category").value.trim();
+          var desc = document.getElementById("f-desc").value.trim();
+          if (!title || !category) {
+            err.textContent = t("admin_edit_error");
+            err.hidden = false;
+            return;
+          }
+          err.hidden = true;
+          status.hidden = true;
+          uploading = true;
+          var saveBtn = document.getElementById("admin-save");
+          saveBtn.disabled = true;
+          saveBtn.textContent = t("admin_updating");
+
+          function finishOk(newPath, newDur) {
+            uploading = false;
+            saveBtn.disabled = false;
+            v.title = title;
+            v.category = category;
+            v.description = desc;
+            if (newPath) {
+              v.file_path = newPath;
+              v.source = publicVideoUrl(newPath);
+              if (newDur != null) { v.duration_seconds = newDur; v.duration = formatDuration(newDur); }
+            }
+            cancelEdit();
+            status.hidden = false;
+            status.style.color = "#7ce79b";
+            status.textContent = t("admin_updated_ok");
+            refreshSite();
+            renderAdmin();
+          }
+          function finishBlocked() {
+            uploading = false;
+            saveBtn.disabled = false;
+            saveBtn.textContent = t("admin_update");
+            status.hidden = false;
+            status.style.color = "";
+            status.textContent = t("admin_update_blocked");
+          }
+
+          if (!v.online || v.id == null) {
+            /* Vidéo locale de secours (pas de ligne Supabase) : mise à jour en mémoire. */
+            finishOk(null, null);
+            return;
+          }
+          var input = document.getElementById("f-files");
+          var file = input && input.files && input.files.length ? input.files[0] : null;
+          var patch = { title: title, category: category, description: desc || null };
+          var oldPath = v.file_path;
+          var uploadChain = Promise.resolve(null);
+          if (file) {
+            var newPath = Date.now() + "-edit-" + safeFileName(file.name);
+            uploadChain = getFileDuration(file).then(function (dur) {
+              return fetch(SUPABASE_URL + "/storage/v1/object/videos/" + encodeURIComponent(newPath), {
+                method: "POST",
+                headers: supaHeaders({ "Content-Type": file.type || "video/mp4", "x-upsert": "false" }),
+                body: file
+              }).then(function (r) {
+                if (!r.ok) throw new Error("upload failed");
+                patch.file_path = newPath;
+                if (dur != null) patch.duration_seconds = dur;
+                return { path: newPath, dur: dur };
+              });
+            });
+          }
+          uploadChain.then(function (up) {
+            return fetch(SUPABASE_URL + "/rest/v1/videos?id=eq." + encodeURIComponent(v.id), {
+              method: "PATCH",
+              headers: supaHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }),
+              body: JSON.stringify(patch)
+            }).then(function (r) {
+              if (!r.ok) throw new Error("blocked");
+              return r.json().catch(function () { return null; });
+            }).then(function (rows) {
+              /* Réponse vide = aucune ligne modifiée : la règle UPDATE manque côté Supabase. */
+              if (rows && rows.length === 0) throw new Error("blocked");
+              if (up && oldPath && oldPath !== up.path) {
+                fetch(SUPABASE_URL + "/storage/v1/object/videos", {
+                  method: "DELETE",
+                  headers: supaHeaders({ "Content-Type": "application/json" }),
+                  body: JSON.stringify({ prefixes: [oldPath] })
+                }).catch(function () {});
+              }
+              finishOk(up ? up.path : null, up ? up.dur : null);
+            });
+          }).catch(finishBlocked);
         }
         document.getElementById("admin-cancel-edit").addEventListener("click", cancelEdit);
 
@@ -3232,6 +3398,7 @@
         adminForm.addEventListener("submit", function (e) {
           e.preventDefault();
           if (uploading) return;
+          if (editingVideo) { saveEdit(); return; }
           var err = document.getElementById("admin-form-error");
           var status = document.getElementById("upload-status");
           var listBox = document.getElementById("upload-list");
@@ -3302,6 +3469,7 @@
             uploading = false;
             saveBtn.disabled = false;
             status.hidden = false;
+            status.style.color = "";
             status.textContent = lang === "fr"
               ? okCount + " vidéo(s) publiée(s)" + (failCount ? ", " + failCount + " échec(s). Les échecs viennent le plus souvent du bucket Supabase « videos » (public) ou de ses règles d'envoi." : ". Le catalogue se recharge.")
               : okCount + " video(s) published" + (failCount ? ", " + failCount + " failed. Failures usually come from the public Supabase “videos” bucket or its upload policies." : ". Reloading the catalog.");
@@ -3611,6 +3779,7 @@
         function updateProfileBtn() {
           var btn = document.getElementById("profile-btn");
           btn.classList.toggle("owner", !!(sessionUser && sessionUser.owner));
+          syncAdminAccess();
           if (sessionUser && sessionUser.photo) {
             btn.innerHTML = '<img class="avatar-photo" src="' + esc(sessionUser.photo) + '" alt="" />';
           } else {
