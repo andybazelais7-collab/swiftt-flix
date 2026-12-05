@@ -2761,7 +2761,7 @@
         function isAnimationVideo(v) { return catOf(v).toLowerCase().indexOf("animation") !== -1; }
         function isFilmVideo(v) { return !isSeriesVideo(v) && !isAnimationVideo(v); }
         function recoList() {
-          if (VIDEOS.length < 3) return [];
+          if (!VIDEOS.length) return [];
           var pool = VIDEOS.slice(1).concat(VIDEOS.slice(0, 1));
           var start = Math.floor(Date.now() / 86400000) % pool.length;
           var out = [];
