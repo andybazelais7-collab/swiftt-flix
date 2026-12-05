@@ -3336,6 +3336,34 @@
           var owner = isOwnerEmail(email);
           return { name: name, email: email, owner: owner, plan: owner ? "vip" : "free", photo: null };
         }
+        /* ----- Session durable : sauvegardée dans le navigateur (localStorage)
+           pour survivre à la fermeture de l'onglet et du navigateur. ----- */
+        var SESSION_KEY = "swifttflix_session_v1";
+        function saveSession() {
+          try {
+            if (!sessionUser) { localStorage.removeItem(SESSION_KEY); return; }
+            var data = { name: sessionUser.name, email: sessionUser.email, photo: sessionUser.photo || null };
+            try {
+              localStorage.setItem(SESSION_KEY, JSON.stringify(data));
+            } catch (e) {
+              /* Photo trop lourde pour le stockage local : on garde la session sans la photo. */
+              data.photo = null;
+              try { localStorage.setItem(SESSION_KEY, JSON.stringify(data)); } catch (e2) {}
+            }
+          } catch (e) {}
+        }
+        function restoreSession() {
+          try {
+            var raw = localStorage.getItem(SESSION_KEY);
+            if (!raw) return;
+            var data = JSON.parse(raw);
+            if (!data || !data.email) return;
+            /* owner / plan sont recalculés depuis l'e-mail : le badge PRO VIP
+               et le bouton Admin reviennent avec la session restaurée. */
+            sessionUser = makeSession(data.name || String(data.email).split("@")[0], data.email);
+            if (data.photo) sessionUser.photo = data.photo;
+          } catch (e) { sessionUser = null; }
+        }
         var authMode = "login";
         var selPlan = "monthly";
         var selMethod = "topup";
@@ -3425,7 +3453,7 @@
         });
         document.getElementById("pay-create").addEventListener("click", function () { openLogin("signup", true); });
 
-        /* ----- Connexion / Créer un compte (profil de session, en mémoire) ----- */
+        /* ----- Connexion / Créer un compte (session sauvegardée dans le navigateur) ----- */
         function showNote(id, msg, isError) {
           var n = document.getElementById(id);
           n.textContent = msg;
@@ -3488,6 +3516,7 @@
                 var meta = u.user_metadata || {};
                 sessionUser = makeSession(meta.full_name || meta.name || u.email.split("@")[0], u.email);
                 if (meta.avatar_url || meta.picture) sessionUser.photo = meta.avatar_url || meta.picture;
+                saveSession();
                 updateProfileBtn();
                 openProfile();
               }
@@ -3513,6 +3542,7 @@
           var name = document.getElementById("auth-name").value.trim();
           if (email.indexOf("@") === -1 || pass.length < 4) { showNote("auth-note", t("auth_error"), true); return; }
           sessionUser = makeSession(name || email.split("@")[0], email);
+          saveSession();
           closePage(loginOverlay);
           updateProfileBtn();
           openProfile();
@@ -3578,7 +3608,8 @@
           profileOverlay.classList.add("open");
           document.body.style.overflow = "hidden";
         }
-        /* Photo de profil : choix d'une image, gardée pour la session en cours */
+        /* Photo de profil : choix d'une image, réduite (max 512 px) puis
+           sauvegardée avec la session pour être retrouvée au retour. */
         document.getElementById("prof-photo-btn").addEventListener("click", function () {
           document.getElementById("prof-photo-input").click();
         });
@@ -3588,9 +3619,29 @@
           if (!f || !sessionUser) return;
           var reader = new FileReader();
           reader.onload = function () {
-            sessionUser.photo = String(reader.result || "");
-            syncProfAvatar();
-            updateProfileBtn();
+            var raw = String(reader.result || "");
+            function applyPhoto(src) {
+              sessionUser.photo = src;
+              saveSession();
+              syncProfAvatar();
+              updateProfileBtn();
+            }
+            var img = new Image();
+            img.onload = function () {
+              try {
+                var max = 512;
+                var w = img.naturalWidth || img.width;
+                var h = img.naturalHeight || img.height;
+                var scale = Math.min(1, max / Math.max(w, h));
+                var canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(w * scale));
+                canvas.height = Math.max(1, Math.round(h * scale));
+                canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+                applyPhoto(canvas.toDataURL("image/jpeg", 0.85));
+              } catch (e) { applyPhoto(raw); }
+            };
+            img.onerror = function () { applyPhoto(raw); };
+            img.src = raw;
           };
           reader.readAsDataURL(f);
         });
@@ -3610,6 +3661,7 @@
           if (!sessionUser) return;
           var n = document.getElementById("prof-edit-name").value.trim();
           if (n) sessionUser.name = n;
+          saveSession();
           this.hidden = true;
           fillProfile();
           updateProfileBtn();
@@ -3623,6 +3675,7 @@
         profileOverlay.addEventListener("click", function (e) { if (e.target === profileOverlay) closeProfile(); });
         document.getElementById("prof-logout").addEventListener("click", function () {
           sessionUser = null;
+          saveSession(); /* sessionUser vide : efface la session sauvegardée */
           updateProfileBtn();
           closeProfile();
         });
@@ -3788,6 +3841,11 @@
           }
           if (e.target.closest('a[href="#top"], a[href="#catalogue"]')) closeBrowse();
         });
+
+        /* Retour sur le site : on retrouve la session sauvegardée (connecté
+           automatiquement, même nom, même photo) sans rien refaire. */
+        restoreSession();
+        updateProfileBtn();
 
         updatePayBar();
         setNoelCountdown();
