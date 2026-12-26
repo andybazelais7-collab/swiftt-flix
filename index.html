@@ -1812,6 +1812,8 @@
                       <option value="Horreur">Horreur</option>
                       <option value="Thriller">Thriller</option>
                       <option value="Romance">Romance</option>
+                      <option value="Mystère">Mystère</option>
+                      <option value="Famille">Famille</option>
                       <option value="Science-fiction">Science-fiction</option>
                       <option value="Animation">Animation</option>
                       <option value="Musique">Musique</option>
@@ -2005,6 +2007,21 @@
         function pad(x) { return (x < 10 ? "0" : "") + x; }
         return h > 0 ? h + ":" + pad(m) + ":" + pad(ss) : m + ":" + pad(ss);
       }
+      /* Affiche absente (vidéo ajoutée sans couverture) : repli sur la
+         première image de la vidéo, jamais une image cassée. */
+      document.addEventListener("error", function (e) {
+        var img = e.target;
+        if (!img || img.tagName !== "IMG" || !img.src || img.src.indexOf("/storage/v1/object/public/videos/") === -1) return;
+        if (!/\.jpg(\?|$)/i.test(img.src)) return;
+        var vid = document.createElement("video");
+        vid.className = img.className || "";
+        if (img.parentNode && img.parentNode.id === "detail-hero") vid.className = "detail-video";
+        vid.src = img.src.replace(/\.jpg(\?.*)?$/i, ".mp4") + "#t=0.5";
+        vid.muted = true; vid.setAttribute("playsinline", ""); vid.preload = "metadata";
+        vid.setAttribute("aria-hidden", "true");
+        if (img.getAttribute("style")) vid.setAttribute("style", img.getAttribute("style"));
+        if (img.parentNode) img.parentNode.replaceChild(vid, img);
+      }, true);
       function mapSupaRow(r, idx, total) {
         return {
           id: r.id,
@@ -2013,7 +2030,7 @@
           duration: formatDuration(r.duration_seconds),
           duration_seconds: r.duration_seconds,
           description: r.description || "",
-          poster: "",
+          poster: r.file_path ? publicVideoUrl(r.file_path.replace(/\.(mp4|mov|webm|m4v)$/i, ".jpg")) : "",
           type: "file",
           source: publicVideoUrl(r.file_path),
           file_path: r.file_path,
@@ -2920,12 +2937,10 @@
              garde sa page dédiée dans la navigation (openBrowse("list")). */
           var originalsList = notSpot(VIDEOS.filter(isOriginalVideo));
           if (originalsList.length) rowsBox.appendChild(makeOriginalsBand(originalsList));
-          var seriesList = notSpot(VIDEOS.filter(isSeriesVideo));
-          if (seriesList.length) rowsBox.appendChild(makeSeriesBand(seriesList));
           var seen = [];
           VIDEOS.forEach(function (v) {
             var c = catOf(v);
-            if (c && seen.indexOf(c) === -1 && !isSeriesCategory(c) && !isOriginalCategory(c)) seen.push(c);
+            if (c && seen.indexOf(c) === -1 && !isOriginalCategory(c)) seen.push(c);
           });
           seen.forEach(function (c) {
             var list = notSpot(VIDEOS.filter(function (v) { return catOf(v) === c; }));
@@ -2938,7 +2953,9 @@
           var s = (c || "").toLowerCase();
           return s.indexOf("série") !== -1 || s.indexOf("serie") !== -1 || s.indexOf("series") !== -1;
         }
-        function isSeriesVideo(v) { return isSeriesCategory(catOf(v)); }
+        function isSeriesVideo(v) {
+          return isSeriesCategory(catOf(v)) || /partie|finale|épisode|episode/i.test(v.title || "");
+        }
         function isOriginalCategory(c) {
           var s = (c || "").toLowerCase();
           return s.indexOf("création") !== -1 || s.indexOf("creation") !== -1 || s.indexOf("original") !== -1;
@@ -3542,7 +3559,7 @@
           pcRange.value = 0;
           pcRange.style.background = "";
           pcCur.textContent = "0:00";
-          pcDur.textContent = "0:00";
+          pcDur.textContent = v.duration || "0:00";
           pcSubs.classList.remove("on");
           pcSubs.setAttribute("aria-pressed", "false");
           pcNextBtn.hidden = !playerNext;
@@ -3613,6 +3630,9 @@
               }
             });
             frame.appendChild(vid);
+            vid.load();
+            var playPromise = vid.play();
+            if (playPromise && playPromise.catch) playPromise.catch(function () { syncPlayBtn(); });
             syncPlayBtn();
           }
           playerOverlay.hidden = false;
