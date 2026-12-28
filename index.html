@@ -40,14 +40,15 @@
          l'expérience TikTok du lecteur.
          ================================================================ */
       window.SWIFTT_ADS = {
-        enabled: false,            // <-- passe à true quand les codes sont collés
-        network: "",               // "monetag" ou "adsterra" (info seulement)
+        enabled: true,             // Adsterra actif (Native Banner, slot rows)
+        network: "adsterra",       // réseau actif
         prerollSkipSeconds: 5,     // bouton Passer après X secondes
         prerollEveryMinutes: 10,   // pré-roll au maximum toutes les X minutes / visiteur
         overlayDelaySeconds: 8,    // bannière lecteur après X secondes de lecture
         slots: {
           hero: ``,          // bannière sous le hero (accueil)
-          rows: ``,          // bannière entre les rangées (accueil)
+          rows: `<script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/e4a982671fecd42005814cf4416a7fdd"><\/script>
+<div id="container-e4a982671fecd42005814cf4416a7fdd"></div>`, // Adsterra Native Banner (un seul container id : ne pas dupliquer)
           footer: ``,        // bannière bas de page
           playerOverlay: ``, // bannière pendant la lecture vidéo
           preroll: ``        // plein écran avant la vidéo (skippable 5 s)
