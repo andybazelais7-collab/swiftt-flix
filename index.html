@@ -1307,6 +1307,57 @@
         .bottom-nav button{color:#c9c6ee;border-radius:999px;min-height:52px;}
         .bottom-nav button.active{color:#fff;background:linear-gradient(90deg,rgba(255,45,150,.85),rgba(123,63,242,.85));}
       }
+
+      /* ===== Lecteur plein écran style TikTok (Boss 2026-12-27) ===== */
+      .player-overlay{padding:0;background:#000;backdrop-filter:none;-webkit-backdrop-filter:none;}
+      .player-box{position:relative;width:100%;height:100dvh;overflow:hidden;background:#000;}
+      .player-stage{position:absolute;inset:0;border:0;border-radius:0;overflow:hidden;background:#000;box-shadow:none;touch-action:pan-y;}
+      .player-backdrop{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(38px) brightness(.55) saturate(1.3);transform:scale(1.15);pointer-events:none;}
+      .player-frame{position:absolute;inset:0;aspect-ratio:auto;border:0;border-radius:0;background:transparent;overflow:hidden;}
+      .player-frame.square{width:100%;margin:0;}
+      .player-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;}
+      .player-frame .frame-error{position:absolute;inset:auto 18px 120px;text-align:center;background:rgba(20,16,52,.85);border:1px solid rgba(255,255,255,.25);border-radius:18px;}
+      .player-head{position:absolute;top:0;left:0;right:0;z-index:20;margin:0;padding:calc(12px + env(safe-area-inset-top)) 14px 34px;
+        background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);pointer-events:none;transition:opacity .3s;}
+      .player-head h3{display:none;}
+      .player-head .player-brand{flex:1;font-weight:900;letter-spacing:.04em;font-size:15px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8);}
+      .player-head .player-brand b{background:linear-gradient(90deg,#ff2d96,#8b3dff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+      .player-close{pointer-events:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+      .player-info{position:absolute;left:16px;right:86px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:15;color:#fff;pointer-events:none;transition:opacity .3s;}
+      .player-info h3{margin:0 0 4px;font-size:clamp(18px,5vw,26px);line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.85);}
+      .player-meta{margin:0;color:rgba(255,255,255,.88);font-size:14px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.8);}
+      .player-meta .cat{color:#ffb3d6;}
+      .player-controls{position:absolute;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent);border:0;border-radius:0;
+        padding:26px 12px calc(10px + env(safe-area-inset-bottom));transition:opacity .3s;}
+      .pc-progress{gap:8px;}
+      .pc-time{color:rgba(255,255,255,.92);font-size:11.5px;text-shadow:0 1px 6px #000;}
+      .pc-range{height:4px;background:rgba(255,255,255,.32);}
+      .pc-range::-webkit-slider-thumb{width:13px;height:13px;background:#ff2d96;border:2px solid #fff;box-shadow:0 0 0 1px #ff2d96;}
+      .pc-bar{margin-top:6px;gap:8px;flex-wrap:nowrap;}
+      .pc-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+      .pc-btn.wide{background:rgba(255,255,255,.16);}
+      .pc-settings{position:absolute;right:12px;bottom:calc(122px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;gap:10px;
+        background:rgba(22,18,54,.88);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+      .pc-settings[hidden]{display:none;}
+      .pc-settings .pc-field{justify-content:space-between;gap:12px;}
+      .pc-settings .pc-field label{display:inline;color:#ffd6ec;}
+      .pc-note{margin:0;max-width:240px;color:#ffd6ec;font-size:12.5px;}
+      .player-next-card,.player-resume{bottom:calc(150px + env(safe-area-inset-bottom));z-index:25;}
+      .player-flash{position:absolute;top:50%;left:50%;z-index:18;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
+        background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);color:#fff;display:flex;align-items:center;justify-content:center;
+        opacity:0;transform:scale(.8);pointer-events:none;transition:opacity .18s,transform .18s;}
+      .player-flash.show{opacity:1;transform:scale(1);}
+      .player-seek-flash{position:absolute;top:50%;z-index:18;transform:translateY(-50%);color:#fff;font-weight:900;font-size:15px;
+        background:rgba(0,0,0,.4);border-radius:999px;padding:10px 14px;opacity:0;pointer-events:none;transition:opacity .18s;}
+      .player-seek-flash.show{opacity:1;}
+      .player-seek-flash.left{left:8%;}.player-seek-flash.right{right:8%;}
+      .player-box.controls-hidden .player-head,.player-box.controls-hidden .player-controls,.player-box.controls-hidden .player-info{opacity:0;pointer-events:none;}
+      .player-box.controls-hidden .player-close{pointer-events:none;}
+      @media (max-width:560px){#pc-back,#pc-fwd{display:none;}.pc-btn.wide{padding:0 10px;font-size:12.5px;}}
+      @media (min-width:761px){
+        .player-frame{left:50%;right:auto;width:min(100vw,calc(100dvh * 9 / 16));transform:translateX(-50%);box-shadow:0 0 90px rgba(0,0,0,.8);}
+        .player-info{left:calc(50% - min(50vw,calc(100dvh * 9 / 32)) + 18px);right:auto;max-width:min(420px,80vw);}
+      }
     </style>
   
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
@@ -2030,13 +2081,21 @@
     <div class="player-overlay" id="player" role="dialog" aria-modal="true" aria-labelledby="player-title" hidden>
       <div class="player-box">
         <div class="player-head">
-          <h3 id="player-title"></h3>
+          <span class="player-brand">SWIFTT <b>FLIX</b></span>
           <button class="player-close" id="player-close" type="button" data-i18n-aria="player_close" aria-label="Fermer le lecteur">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
           </button>
         </div>
         <div class="player-stage" id="player-stage">
+          <div class="player-backdrop" id="player-backdrop" aria-hidden="true"></div>
           <div class="player-frame" id="player-frame"></div>
+          <div class="player-flash" id="player-flash" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path id="player-flash-icon" d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z"/></svg></div>
+          <div class="player-seek-flash left" id="player-seek-back" aria-hidden="true">-10s</div>
+          <div class="player-seek-flash right" id="player-seek-fwd" aria-hidden="true">+10s</div>
+          <div class="player-info">
+            <h3 id="player-title"></h3>
+            <p class="player-meta" id="player-meta"></p>
+          </div>
           <div class="player-resume" id="player-resume" hidden>
             <p id="player-resume-text"></p>
             <button type="button" id="player-restart" data-i18n="pl_restart">Recommencer</button>
@@ -2048,6 +2107,25 @@
               <button class="btn btn-gold" type="button" id="player-next-now" data-i18n="pl_next_now">Regarder maintenant</button>
               <button class="btn btn-ghost" type="button" id="player-next-cancel" data-i18n="prof_cancel">Annuler</button>
             </div>
+          </div>
+          <div class="pc-settings" id="pc-settings" hidden>
+              <span class="pc-field">
+                <label for="pc-quality" data-i18n="pl_quality">Qualité</label>
+                <select class="pc-select" id="pc-quality">
+                  <option value="auto" data-i18n="pl_quality_auto">Automatique</option>
+                  <option value="source" data-i18n="pl_quality_source">Source (max)</option>
+                </select>
+              </span>
+              <span class="pc-field">
+                <label for="pc-audio" data-i18n="pl_audio">Audio</label>
+                <select class="pc-select" id="pc-audio">
+                  <option value="-1" data-i18n="pl_audio_default">Piste d'origine</option>
+                </select>
+              </span>
+              <button class="pc-btn" type="button" id="pc-subs" data-i18n-aria="pl_subs" aria-label="Sous-titres" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10.5 10.2a2.6 2.6 0 1 0 0 3.6M17.5 10.2a2.6 2.6 0 1 0 0 3.6"/></svg>
+              </button>
+            <p class="pc-note" id="pc-note" role="status"></p>
           </div>
           <div class="player-controls" id="player-controls">
             <div class="pc-progress">
@@ -2070,30 +2148,15 @@
                 <span data-i18n="pl_next">Épisode suivant</span>
               </button>
               <span class="pc-spacer"></span>
-              <span class="pc-field">
-                <label for="pc-quality" data-i18n="pl_quality">Qualité</label>
-                <select class="pc-select" id="pc-quality">
-                  <option value="auto" data-i18n="pl_quality_auto">Automatique</option>
-                  <option value="source" data-i18n="pl_quality_source">Source (max)</option>
-                </select>
-              </span>
-              <span class="pc-field">
-                <label for="pc-audio" data-i18n="pl_audio">Audio</label>
-                <select class="pc-select" id="pc-audio">
-                  <option value="-1" data-i18n="pl_audio_default">Piste d'origine</option>
-                </select>
-              </span>
-              <button class="pc-btn" type="button" id="pc-subs" data-i18n-aria="pl_subs" aria-label="Sous-titres" aria-pressed="false">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10.5 10.2a2.6 2.6 0 1 0 0 3.6M17.5 10.2a2.6 2.6 0 1 0 0 3.6"/></svg>
+              <button class="pc-btn" type="button" id="pc-gear" aria-label="Réglages" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
               </button>
               <button class="pc-btn" type="button" id="pc-fs" data-i18n-aria="pl_full" aria-label="Plein écran">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
               </button>
             </div>
-            <p class="pc-note" id="pc-note" role="status"></p>
           </div>
         </div>
-        <p class="player-meta" id="player-meta"></p>
       </div>
     </div>
 
@@ -2987,7 +3050,7 @@
           info.appendChild(meta);
           card.appendChild(info);
 
-          card.addEventListener("click", function () { openDetail(v); });
+          card.addEventListener("click", function () { openPlayer(v); });
           return card;
         }
 
@@ -3449,6 +3512,50 @@
         var pcNextBtn = document.getElementById("pc-next");
         var resumeBox = document.getElementById("player-resume");
         var nextCard = document.getElementById("player-next");
+        var pcSettings = document.getElementById("pc-settings");
+        var pcGear = document.getElementById("pc-gear");
+        var playerBox = playerOverlay.querySelector(".player-box");
+        var controlsTimer = null;
+        function showControls() {
+          playerBox.classList.remove("controls-hidden");
+          if (controlsTimer) clearTimeout(controlsTimer);
+          controlsTimer = setTimeout(function () {
+            if (playerVideo && !playerVideo.paused && pcSettings.hidden) playerBox.classList.add("controls-hidden");
+          }, 3200);
+        }
+        pcGear.addEventListener("click", function (e) {
+          e.stopPropagation();
+          pcSettings.hidden = !pcSettings.hidden;
+          pcGear.setAttribute("aria-expanded", pcSettings.hidden ? "false" : "true");
+          showControls();
+        });
+        function flashIcon(paused) {
+          var f = document.getElementById("player-flash");
+          document.getElementById("player-flash-icon").setAttribute("d", paused ? "M8 5.5v13l11-6.5z" : "M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z");
+          f.classList.add("show");
+          setTimeout(function () { f.classList.remove("show"); }, 450);
+        }
+        function flashSeek(dir) {
+          var el = document.getElementById(dir < 0 ? "player-seek-back" : "player-seek-fwd");
+          el.classList.add("show");
+          setTimeout(function () { el.classList.remove("show"); }, 450);
+        }
+        /* Swipe vertical : haut = épisode suivant, bas = fermer */
+        var touchStartY = null, touchStartX = null;
+        stage.addEventListener("touchstart", function (e) {
+          if (e.target.closest("button, input, select, .pc-settings, .player-next-card, .player-resume")) { touchStartY = null; return; }
+          touchStartY = e.touches[0].clientY; touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        stage.addEventListener("touchend", function (e) {
+          if (touchStartY === null) return;
+          var dy = e.changedTouches[0].clientY - touchStartY;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartY = null;
+          if (Math.abs(dy) < 80 || Math.abs(dy) < Math.abs(dx) * 1.4) return;
+          if (dy < 0 && playerNext) playNext();
+          else if (dy > 0) closePlayer();
+        }, { passive: true });
+        stage.addEventListener("mousemove", showControls);
 
         var ICON_PLAY = '<path d="M7 4.3v15.4c0 .8.9 1.3 1.6.9l11.6-7.7a1.1 1.1 0 0 0 0-1.8L8.6 3.4C7.9 3 7 3.5 7 4.3Z"/>';
         var ICON_PAUSE = '<path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z"/>';
@@ -3548,8 +3655,9 @@
         }
         function togglePlay() {
           if (!playerVideo) return;
-          if (playerVideo.paused || playerVideo.ended) { var p = playerVideo.play(); if (p && p.catch) p.catch(function () {}); }
-          else playerVideo.pause();
+          if (playerVideo.paused || playerVideo.ended) { var p = playerVideo.play(); if (p && p.catch) p.catch(function () {}); flashIcon(false); }
+          else { playerVideo.pause(); flashIcon(true); }
+          showControls();
         }
         pcPlay.addEventListener("click", togglePlay);
         document.getElementById("pc-back").addEventListener("click", function () {
@@ -3670,6 +3778,9 @@
           hideNextCard();
           resumeBox.hidden = true;
           pcNote.textContent = "";
+          pcSettings.hidden = true;
+          pcGear.setAttribute("aria-expanded", "false");
+          document.getElementById("player-backdrop").style.backgroundImage = v.poster ? 'url("' + v.poster + '")' : "";
           pcRange.value = 0;
           pcRange.style.background = "";
           pcCur.textContent = "0:00";
@@ -3710,13 +3821,12 @@
                 if (resumeTimer) clearTimeout(resumeTimer);
                 resumeTimer = setTimeout(function () { resumeBox.hidden = true; }, 7000);
               }
-              if (pcQuality.value === "auto") showAutoNote();
             });
             vid.addEventListener("timeupdate", function () {
               if (isFinite(vid.duration) && vid.duration > 0) {
                 var pct = (vid.currentTime / vid.duration) * 100;
                 pcRange.value = Math.round((vid.currentTime / vid.duration) * 1000);
-                pcRange.style.background = "linear-gradient(90deg, var(--gold) " + pct + "%, #2c2c33 " + pct + "%)";
+                pcRange.style.background = "linear-gradient(90deg, #ff2d96 " + pct + "%, rgba(255,255,255,.32) " + pct + "%)";
               }
               pcCur.textContent = fmtClock(vid.currentTime);
               watchTick(vid);
@@ -3734,7 +3844,23 @@
               syncPlayBtn();
               showNextCard();
             });
-            vid.addEventListener("click", togglePlay);
+            var lastTap = 0, tapTimer = null;
+            vid.addEventListener("click", function (e) {
+              var now = Date.now();
+              var rect = vid.getBoundingClientRect();
+              var x = (e.clientX - rect.left) / rect.width;
+              if (now - lastTap < 320 && (x < 0.35 || x > 0.65)) {
+                if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
+                lastTap = 0;
+                if (x < 0.35) { vid.currentTime = Math.max(0, vid.currentTime - 10); flashSeek(-1); }
+                else { vid.currentTime = Math.min(vid.duration || 0, vid.currentTime + 10); flashSeek(1); }
+                showControls();
+                return;
+              }
+              lastTap = now;
+              if (tapTimer) clearTimeout(tapTimer);
+              tapTimer = setTimeout(function () { tapTimer = null; togglePlay(); }, 260);
+            });
             var retried = false;
             vid.addEventListener("error", function () {
               if (!retried) { retried = true; try { vid.load(); var rp = vid.play(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {} return; }
@@ -3753,10 +3879,14 @@
           }
           playerOverlay.hidden = false;
           playerOverlay.classList.add("open");
+          showControls();
           document.body.style.overflow = "hidden";
           document.getElementById("player-close").focus();
         }
         function closePlayer() {
+          if (controlsTimer) { clearTimeout(controlsTimer); controlsTimer = null; }
+          pcSettings.hidden = true;
+          playerBox.classList.remove("controls-hidden");
           saveProgress(true);
           flushWatchSession(true);
           hideNextCard();
