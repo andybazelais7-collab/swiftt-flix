@@ -1308,6 +1308,22 @@
         .bottom-nav button.active{color:#fff;background:linear-gradient(90deg,rgba(255,45,150,.85),rgba(123,63,242,.85));}
       }
 
+
+      /* ===== Corrections Boss 2026-12-27 : affiches uniformes, Top 10, animations ===== */
+      .card{width:clamp(150px,42vw,210px);}
+      .card .thumb{aspect-ratio:2/3;}
+      .thumb img,.thumb video.thumb-video{width:100%;height:100%;object-fit:cover;display:block;}
+      .card{transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s ease,border-color .35s ease;animation:cardIn .5s ease both;}
+      @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+      @media (hover:hover){.card:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(255,95,162,.55);box-shadow:0 22px 44px rgba(0,0,0,.5)} .card:hover .thumb img{transform:scale(1.07)}}
+      .thumb img{transition:transform .45s ease}
+      .card .info-btn{position:absolute;left:8px;bottom:8px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(10,8,34,.72);color:#fff;font-weight:900;font-style:italic;display:flex;align-items:center;justify-content:center;cursor:pointer}
+      .top10-card{display:flex;align-items:flex-end;gap:2px}
+      .top10-num{font-family:"Bebas Neue",sans-serif;font-size:clamp(84px,22vw,150px);line-height:.78;color:transparent;-webkit-text-stroke:3px rgba(255,95,162,.9);text-shadow:0 10px 30px rgba(255,45,150,.25);margin-right:-14px;z-index:0}
+      .top10-card .card{z-index:1}
+      .spot-card{animation:cardIn .6s ease both}
+      @media (prefers-reduced-motion:reduce){.card,.spot-card{animation:none;transition:none}}
+      @media (max-width:760px){.card{width:min(42vw,190px)}}
       /* ===== Lecteur plein écran style TikTok (Boss 2026-12-27) ===== */
       .player-overlay{padding:0;background:#000;backdrop-filter:none;-webkit-backdrop-filter:none;}
       .player-box{position:relative;width:100%;height:100dvh;overflow:hidden;background:#000;}
@@ -1442,7 +1458,7 @@
       <div class="noel-band" id="noel-band" hidden>
         <div class="noel-card">
           <h2 data-i18n="noel_h">Noël à SWIFTT FLIX</h2>
-          <p><span data-i18n="noel_sub">Toutes les vidéos et séries de Noël, au même endroit.</span><strong class="noel-j" id="noel-j">J-21</strong></p>
+          <p><span data-i18n="noel_sub">Toutes les vidéos et séries de Noël, au même endroit.</span><strong class="noel-j" id="noel-j"></strong></p>
           <button class="btn btn-gold noel-open" type="button">
             <span data-i18n="noel_btn">Ouvrir Noël</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
@@ -1571,7 +1587,7 @@
       </div>
       <div class="page-wrap">
         <h1 data-i18n="prem_h1">Les vidéos IA, sans limite.</h1>
-        <p class="lede" data-i18n="prem_lede">Tout le catalogue, du début à la fin. Payez en gourdes ou par carte, depuis votre téléphone.</p>
+        <p class="lede" data-i18n="prem_lede">Tout le catalogue, du début à la fin. Prix en gourdes (HTG) : 300 HTG par mois ou 750 HTG pour 3 mois. Paiement MonCash ou Binance, depuis votre téléphone.</p>
         <div class="prem-benefits">
           <div class="prem-benefit">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>
@@ -1590,7 +1606,7 @@
               <span class="choice-name" data-i18n="plan_monthly">Mensuel</span>
               <span class="choice-price">300 HTG <small data-i18n="per_month">par mois</small></span>
               <span class="choice-sub" data-i18n="plan_monthly_sub">Un mois, sans engagement</span>
-              <span class="choice-usd" data-i18n="plan_monthly_usd">3,19 USD par carte</span>
+              <span class="choice-usd" data-i18n="plan_monthly_usd">Prix en HTG — équivalent Binance/USDT confirmé sur WhatsApp avant l'envoi</span>
             </span>
             <span class="radio" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
           </button>
@@ -1600,7 +1616,7 @@
               <span class="choice-price">750 HTG <small data-i18n="for_3months">pour 3 mois</small></span>
               <span class="choice-sub" data-i18n="plan_quarter_sub">Soit 250 HTG par mois</span>
               <span class="choice-sub" data-i18n="plan_save">Vous économisez 150 HTG</span>
-              <span class="choice-usd" data-i18n="plan_quarter_usd">7,49 USD par carte</span>
+              <span class="choice-usd" data-i18n="plan_quarter_usd">Prix en HTG — équivalent Binance/USDT confirmé sur WhatsApp avant l'envoi</span>
             </span>
             <span class="radio" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
           </button>
@@ -1613,8 +1629,8 @@
             <span class="choice-main">
               <span class="pay-chips"><span class="chip chip-moncash">MonCash</span><span class="chip chip-binance">Binance</span><span class="chip chip-usdt">USDT</span></span>
               <span class="choice-name"><span data-i18n="method_topup_t">MonCash, Binance ou USDT</span><span class="tag tag-gold">Recommande</span></span>
-              <span class="choice-sub" data-i18n="method_topup_sub1">Paiement mobile, instantané 3–4 min selon l'opérateur</span>
-              <span class="choice-sub" data-i18n="method_topup_sub2">Envoyez le montant aux coordonnées ci-dessous, puis gardez la confirmation comme preuve</span>
+              <span class="choice-sub" data-i18n="method_topup_sub1">Paiement manuel : envoyez le montant, puis la preuve sur WhatsApp</span>
+              <span class="choice-sub" data-i18n="method_topup_sub2">Activation par l'équipe SWIFTT FLIX après vérification de la preuve — pas d'activation automatique</span>
             </span>
             <span class="radio" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
           </button>
@@ -1644,7 +1660,7 @@
           </div>
         </div>
         <ul class="check-list">
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="prem_check1">Vous choisissez MonCash ou NatCash sur la page sécurisée de l'opérateur</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="prem_check1">Vous envoyez le montant par MonCash ou Binance aux coordonnées affichées</span></li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="prem_check2">L'accès s'ouvre dès la confirmation : quelques secondes (2–3 minutes selon l'opérateur)</span></li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="prem_check3">Paiement unique : rien n'est prélevé ensuite</span></li>
         </ul>
@@ -1653,7 +1669,7 @@
         <div class="trust-list">
           <div class="trust-item">
             <span class="t-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.4 7 9.3 4-1.9 7-4.8 7-9.3V5.8z"/></svg></span>
-            <div><strong data-i18n="trust1_t">Paiement sécurisé</strong><p data-i18n="trust1_d">Sur les pages officielles de l'opérateur ou de Stripe.</p></div>
+            <div><strong data-i18n="trust1_t">Paiement sécurisé</strong><p data-i18n="trust1_d">Paiement manuel MonCash ou Binance, preuve vérifiée sur WhatsApp.</p></div>
           </div>
           <div class="trust-item">
             <span class="t-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
@@ -1661,11 +1677,11 @@
           </div>
           <div class="trust-item">
             <span class="t-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span>
-            <div><strong data-i18n="trust3_t">Pas de prélèvement mobile</strong><p data-i18n="trust3_d">MonCash ou NatCash : paiement unique, sans renouvellement automatique.</p></div>
+            <div><strong data-i18n="trust3_t">Pas de prélèvement mobile</strong><p data-i18n="trust3_d">Paiement unique, sans renouvellement automatique.</p></div>
           </div>
           <div class="trust-item">
             <span class="t-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/></svg></span>
-            <div><strong data-i18n="trust4_t">Carte : annulation en 1 clic</strong><p data-i18n="trust4_d">Depuis le portail client, sans appel ni formulaire.</p></div>
+            <div><strong data-i18n="trust4_t">Annulation simple</strong><p data-i18n="trust4_d">Aucun renouvellement automatique : ne repayez pas, ou écrivez sur WhatsApp.</p></div>
           </div>
         </div>
 
@@ -1682,31 +1698,31 @@
         </table>
 
         <h3 class="sec-h" data-i18n="prem_faq_h">Questions fréquentes</h3>
-        <p class="sec-sub" data-i18n="prem_faq_sub">Les réponses pour MonCash / NatCash d'abord</p>
+        <p class="sec-sub" data-i18n="prem_faq_sub">Prix en HTG, paiement manuel, activation après preuve WhatsApp</p>
         <div class="faq">
           <details>
-            <summary><span data-i18n="faq1_q">Comment payer par MonCash ou NatCash ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
-            <p data-i18n="faq1_a">Choisissez votre formule (300 HTG par mois ou 750 HTG pour 3 mois), touchez le bouton de paiement, puis validez sur la page sécurisée de MonCash ou de NatCash. Votre accès Premium s'ouvre automatiquement après la confirmation.</p>
+            <summary><span data-i18n="faq1_q">Comment payer Premium ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+            <p data-i18n="faq1_a">Choisissez votre formule (300 HTG par mois ou 750 HTG pour 3 mois), envoyez le montant par MonCash ou Binance aux coordonnées affichées, puis envoyez la preuve de paiement sur WhatsApp. L'équipe active Premium manuellement après vérification. Il n'y a pas d'activation automatique pour le moment.</p>
           </details>
           <details>
-            <summary><span data-i18n="faq2_q">Serai-je débité automatiquement avec MonCash ou NatCash ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
-            <p data-i18n="faq2_a">Non. Le paiement mobile est un paiement unique : aucun prélèvement automatique. Pour continuer après la période payée, vous refaites simplement un paiement.</p>
+            <summary><span data-i18n="faq2_q">Serai-je débité automatiquement ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+            <p data-i18n="faq2_a">Non. Le paiement est unique et manuel : aucun prélèvement automatique, aucun renouvellement automatique. Pour continuer après la période payée, vous refaites simplement un paiement.</p>
           </details>
           <details>
             <summary><span data-i18n="faq3_q">J'ai payé mais Premium n'est pas actif, que faire ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
-            <p data-i18n="faq3_a">Attendez quelques minutes (la confirmation NatCash peut prendre 2 à 3 minutes), puis rouvrez la page. Si le paiement a été débité et que Premium n'apparaît toujours pas, gardez le SMS de confirmation de l'opérateur : c'est votre preuve de paiement.</p>
+            <p data-i18n="faq3_a">Envoyez la preuve de paiement (capture ou SMS de confirmation) sur WhatsApp avec l'e-mail de votre compte. L'activation est manuelle, après vérification par l'équipe.</p>
           </details>
           <details>
-            <summary><span data-i18n="faq4_q">Combien de temps prend la confirmation NatCash ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
-            <p data-i18n="faq4_a">En général 2 à 3 minutes. Aux heures de pointe, cela peut aller jusqu'à 15 minutes.</p>
+            <summary><span data-i18n="faq4_q">Combien de temps prend l'activation ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+            <p data-i18n="faq4_a">Après réception de la preuve sur WhatsApp, l'équipe active Premium manuellement. Gardez votre preuve jusqu'à l'activation.</p>
           </details>
           <details>
             <summary><span data-i18n="faq5_q">Comment fonctionne l'essai gratuit de 3 jours ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
-            <p data-i18n="faq5_a">Avec le paiement par carte, vous bénéficiez de 3 jours gratuits. Aucun montant n'est débité pendant l'essai ; annulez en un clic avant la fin pour ne rien payer.</p>
+            <p data-i18n="faq5_a">Demandez l'essai gratuit de 3 jours sur WhatsApp avec l'e-mail de votre compte. Aucune carte demandée, aucun montant débité, aucun renouvellement automatique : à la fin des 3 jours, le compte repasse en Gratuit sauf si vous payez une formule.</p>
           </details>
           <details>
-            <summary><span data-i18n="faq6_q">Comment annuler mon abonnement carte ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
-            <p data-i18n="faq6_a">Depuis votre profil, en un clic. L'accès Premium reste actif jusqu'à la fin de la période déjà payée, puis le compte repasse en Gratuit.</p>
+            <summary><span data-i18n="faq6_q">Comment annuler / ne pas renouveler ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+            <p data-i18n="faq6_a">Il n'y a aucun renouvellement automatique : ne refaites simplement pas de paiement, ou écrivez sur WhatsApp. L'accès Premium reste actif jusqu'à la fin de la période déjà payée, puis le compte repasse en Gratuit.</p>
           </details>
           <details>
             <summary><span data-i18n="faq7_q">Que contient Premium ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
@@ -1862,7 +1878,7 @@
       </div>
       <div class="page-wrap">
         <h1 data-i18n="noel_h">Noël à SWIFTT FLIX</h1>
-        <p class="lede"><span data-i18n="noel_sub">Toutes les vidéos et séries de Noël, au même endroit.</span><strong class="noel-j" id="noel-count">J-21</strong></p>
+        <p class="lede"><span data-i18n="noel_sub">Toutes les vidéos et séries de Noël, au même endroit.</span><strong class="noel-j" id="noel-count"></strong></p>
         <p class="lede" data-i18n="noel_note">La collection Noël : chaque vidéo ou série ajoutée avec la catégorie « Noël » dans l'Admin apparaît ici.</p>
         <div class="noel-videos-grid" id="noel-grid"></div>
         <div id="noel-empty"></div>
@@ -2173,6 +2189,13 @@
       /* ============ Supabase (catalogue en ligne) ============ */
       var SUPABASE_URL = "https://fgobqfoohdyxsnkywsqz.supabase.co";
       var SUPABASE_KEY = "sb_publishable_gCib_J5QBTdUmF6g88h48w_8J3IrUif";
+      var AUTH_TOKEN = "";
+      try { AUTH_TOKEN = sessionStorage.getItem("flix-auth-token") || ""; } catch (e) {}
+      function supaAdminHeaders(extra) {
+        var h = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + (AUTH_TOKEN || SUPABASE_KEY) };
+        if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
+        return h;
+      }
       function supaHeaders(extra) {
         var h = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY };
         if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
@@ -2203,6 +2226,7 @@
         if (img.getAttribute("style")) vid.setAttribute("style", img.getAttribute("style"));
         if (img.parentNode) img.parentNode.replaceChild(vid, img);
       }, true);
+      var SOURCE_VIEWS = {"1798314285200-deadserious-DhAgrzqoMYD.mp4":3032856,"1798311692409-deadserious-DhBTLtdt92R.mp4":1522891,"1798311758429-deadserious-DhDGsEBN8fg.mp4":1039635,"1798311824533-deadserious-DhD6WBCIDkC.mp4":1144144,"1798311890207-deadserious-DhFru8ZhfuZ.mp4":542355,"1798311947380-deadserious-DhGbrJBRpPb.mp4":1523497,"1798312006629-deadserious-DhIKan-B3x0.mp4":582492,"1798312061116-deadserious-DhJB16qP8wM.mp4":231143,"1798312125789-deadserious-DhKxqFGhi5o.mp4":89360,"1798312233057-deadserious-DhQC5xmI0Tw.mp4":523792,"1798312287128-deadserious-DhQzBNqvK_j.mp4":601500,"1798312344594-deadserious-DhShrwIhSz6.mp4":239972,"1798312416205-deadserious-DhTV9QQhDaO.mp4":486755,"1798312467727-deadserious-DhVNb8SxpgL.mp4":105415,"1798312546078-deadserious-Dfw3lwWIS9_.mp4":596020,"1798312631484-deadserious-DfxfY6VopE-.mp4":100334,"1798312732145-deadserious-Dfzs9AzITcR.mp4":67958,"1798312812980-deadserious-DgUqjL3IB3n.mp4":333185,"1798312896381-deadserious-DgX7s2XowNh.mp4":100348,"1798312950513-deadserious-Dg8EPC9tCGP.mp4":273476,"1798313057960-deadserious-Dg-C5SAoNlL.mp4":101637,"1798313119034-deadserious-Dg-ueyVuT2q.mp4":99177,"1798313201844-deadserious-DgavViPoOpP.mp4":91571,"1798313315515-deadserious-DgdaJadowMf.mp4":184821,"1798313374031-deadserious-DgfFAiSIETe.mp4":81919,"1798313431402-deadserious-DgxHDllMRja.mp4":181595,"1798313663078-deadserious-DgIr-seoAaD.mp4":156121,"1798313722182-deadserious-Dg0NCFiupO-.mp4":144584,"1798313800640-deadserious-DgCqxlnIv5i.mp4":103705,"1798415252765-deadserious-Dhcyh2usdsh.mp4":83165,"1798415308340-deadserious-Dhdqu76pck4.mp4":9722,"1798415360675-deadserious-DgzqFDkPo5m.mp4":67409,"1798415515045-deadserious-DgkuX5VoGTJ.mp4":51654,"1798415650642-deadserious-Dha0i6IBSut.mp4":283887,"1798415777338-deadserious-DgkGZpfoPzM.mp4":44013,"1798415852455-deadserious-DezPcK8oHSt.mp4":131721,"1798415916888-deadserious-Dezk2hso6rb.mp4":69882,"1798415993479-deadserious-De1Z1Ogoonx.mp4":40356,"1798416070132-deadserious-De4AnWRo-mc.mp4":26196,"1798416351735-deadserious-DgK9N3hoxrZ.mp4":124282,"1798416410788-deadserious-DgNgb4cI-p1.mp4":66360,"1798416481076-deadserious-DgSDhcSooob.mp4":28394,"1798416572591-deadserious-DgN2em8Iyki.mp4":39017,"1798416618613-deadserious-DgfqiPEuAYK.mp4":105535,"1798416752363-deadserious-DePOFKQo4Ud.mp4":102630,"1798416832418-deadserious-DgQE-JJI7Wi.mp4":101680,"1798416882666-deadserious-Dg2F_oOBzdk.mp4":88730,"1798416983790-deadserious-Dg2t38HhcBC.mp4":65812,"1798417237894-deadserious-DfSwKhqIQf1.mp4":82951,"1798417334155-deadserious-Dg5aMgEM3mO.mp4":82825,"1798417415293-deadserious-Dg7Yz4TIdvE.mp4":41675,"1798417463562-deadserious-DhOUF-3Rf-I.mp4":31627,"1798417497299-deadserious-Dgif5JfIWs1.mp4":137151,"1798417504435-deadserious-De4elm_osSM.mp4":27070,"1798417571064-deadserious-Dg42fNaooTA.mp4":46948,"1798417710727-deadserious-DhLfSE4RwRx.mp4":81720,"1798417817670-deadserious-DgDNo-8Iyil.mp4":77953,"1798418064709-deadserious-DhNYzWnBgJE.mp4":57983,"1798425861891-deadserious-DgaZjabIghj.mp4":25948,"1798425988175-deadserious-DgdAQmgIEwT.mp4":45933,"1798426052760-deadserious-Dgf7h_AIots.mp4":22326,"1798426090197-deadserious-DgsdrxXMrhN.mp4":79785,"1798426130148-deadserious-DgvkRiVByaA.mp4":34201,"1798426187960-deadserious-DfjtDomoCrQ.mp4":64231,"1798426262615-deadserious-Dfm17MgocJh.mp4":14746,"1798426334712-deadserious-DekU5IooTgI.mp4":6729,"1798426433702-deadserious-DfsgYigM8Ii.mp4":19737,"1798426516743-deadserious-DeZpFFOo5NL.mp4":63349,"1798426725021-deadserious-DfXnxdgoq0H.mp4":38235};
       function mapSupaRow(r, idx, total) {
         return {
           id: r.id,
@@ -2216,6 +2240,8 @@
           source: publicVideoUrl(r.file_path),
           file_path: r.file_path,
           online: true,
+          created_at: r.created_at || "",
+          views_source: SOURCE_VIEWS[r.file_path] || 0,
           featured: idx === 0
         };
       }
@@ -2257,7 +2283,7 @@
           search_empty_q: "Tapez un titre ou une catégorie pour lancer la recherche.",
           row_trending: "Tendances du jour",
           row_mylist: "Ma Liste",
-          row_continue: "Continuer à regarder",
+          row_continue: "Continuer à regarder", row_top10: "Top 10 aujourd'hui", row_new: "Nouveautés", info_aria: "Détails",
           row_series: "Séries IA",
           series_note: "Toutes les séries IA, réunies dans leur propre espace — à part des autres vidéos, comme sur Netflix.",
           count_videos: function (n) { return n + (n > 1 ? " vidéos" : " vidéo"); },
@@ -2403,7 +2429,7 @@
           noel_empty: "Aucune vidéo de Noël pour le moment. Les vidéos ajoutées avec la catégorie « Noël » apparaîtront ici.",
           prem_top: "SWIFTT FLIX Premium",
           prem_h1: "Les vidéos IA, sans limite.",
-          prem_lede: "Tout le catalogue, du début à la fin. Payez en gourdes ou par carte, depuis votre téléphone.",
+          prem_lede: "Tout le catalogue, du début à la fin. Prix en gourdes (HTG) : 300 HTG par mois ou 750 HTG pour 3 mois. Paiement MonCash ou Binance, depuis votre téléphone.",
           prem_b1: "Lecture illimitée",
           prem_b4: "Sans publicité",
           prem_step1: "Choisissez votre formule",
@@ -2412,13 +2438,13 @@
           plan_monthly: "Mensuel",
           per_month: "par mois",
           plan_monthly_sub: "Un mois, sans engagement",
-          plan_monthly_usd: "3,19 USD par carte",
+          plan_monthly_usd: "Prix en HTG — équivalent Binance/USDT confirmé sur WhatsApp avant l'envoi",
           plan_quarter: "3 mois",
           for_3months: "pour 3 mois",
           plan_quarter_sub: "Soit 250 HTG par mois",
           plan_save: "Vous économisez 150 HTG",
-          plan_quarter_usd: "7,49 USD par carte",
-          method_mobile_t: "Payer via MonCash / NatCash",
+          plan_quarter_usd: "Prix en HTG — équivalent Binance/USDT confirmé sur WhatsApp avant l'envoi",
+          method_mobile_t: "Payer via MonCash / Binance",
           tag_recommended: "Recommandé",
           method_mobile_sub1: "Paiement mobile",
           method_mobile_sub2: "Instantané ou 2–3 min selon l'opérateur",
@@ -2427,25 +2453,25 @@
           method_card_sub1: "Visa, Mastercard, American Express",
           method_card_sub2: "Immédiat, via Stripe",
           method_topup_t: "MonCash, Binance ou USDT",
-          method_topup_sub1: "Paiement mobile, instantané 3–4 min selon l'opérateur",
-          method_topup_sub2: "Envoyez le montant aux coordonnées ci-dessous, puis gardez la confirmation comme preuve",
+          method_topup_sub1: "Paiement manuel : envoyez le montant, puis la preuve sur WhatsApp",
+          method_topup_sub2: "Activation par l'équipe SWIFTT FLIX après vérification de la preuve — pas d'activation automatique",
           copy_btn: "Copier",
           copied_btn: "Copié !",
           topup_open: "Ouvrir",
           pay_btn_topup: function (p) { return "Payer " + p + " HTG — MonCash / Binance / USDT"; },
-          pay_topup_text: "Envoyez le montant exact aux coordonnées SWIFTT TOPUP ci-dessus (MonCash, Binance ou USDT via Binance Pay). Dès la réception, Premium s'active sur votre compte — gardez la confirmation de l'envoi comme preuve de paiement.",
-          prem_check1: "Vous choisissez MonCash ou NatCash sur la page sécurisée de l'opérateur",
+          pay_topup_text: "Envoyez le montant exact (300 HTG ou 750 HTG) aux coordonnées ci-dessous, puis envoyez la preuve de paiement sur WhatsApp. Premium est activé manuellement après vérification. Aucun prélèvement automatique, aucun renouvellement automatique.",
+          prem_check1: "Vous envoyez le montant par MonCash ou Binance aux coordonnées affichées",
           prem_check2: "L'accès s'ouvre dès la confirmation : quelques secondes (2–3 minutes selon l'opérateur)",
           prem_check3: "Paiement unique : rien n'est prélevé ensuite",
           prem_trust_h: "Payez l'esprit tranquille",
           trust1_t: "Paiement sécurisé",
-          trust1_d: "Sur les pages officielles de l'opérateur ou de Stripe.",
+          trust1_d: "Paiement manuel MonCash ou Binance, preuve vérifiée sur WhatsApp.",
           trust2_t: "Aucune donnée bancaire stockée",
           trust2_d: "SWIFTT FLIX ne voit ni votre carte, ni votre code PIN.",
           trust3_t: "Pas de prélèvement mobile",
-          trust3_d: "MonCash ou NatCash : paiement unique, sans renouvellement automatique.",
-          trust4_t: "Carte : annulation en 1 clic",
-          trust4_d: "Depuis le portail client, sans appel ni formulaire.",
+          trust3_d: "Paiement unique, sans renouvellement automatique.",
+          trust4_t: "Annulation simple",
+          trust4_d: "Aucun renouvellement automatique : ne repayez pas, ou écrivez sur WhatsApp.",
           prem_compare_h: "Ce que Premium change",
           col_advantage: "Avantage",
           col_free: "Gratuit",
@@ -2458,27 +2484,27 @@
           row_ads: "Sans publicité",
           val_included: "Inclus",
           prem_faq_h: "Questions fréquentes",
-          prem_faq_sub: "Les réponses pour MonCash / NatCash d'abord",
-          faq1_q: "Comment payer par MonCash ou NatCash ?",
-          faq1_a: "Choisissez votre formule (300 HTG par mois ou 750 HTG pour 3 mois), touchez le bouton de paiement, puis validez sur la page sécurisée de MonCash ou de NatCash. Votre accès Premium s'ouvre automatiquement après la confirmation.",
-          faq2_q: "Serai-je débité automatiquement avec MonCash ou NatCash ?",
-          faq2_a: "Non. Le paiement mobile est un paiement unique : aucun prélèvement automatique. Pour continuer après la période payée, vous refaites simplement un paiement.",
+          prem_faq_sub: "Prix en HTG, paiement manuel, activation après preuve WhatsApp",
+          faq1_q: "Comment payer Premium ?",
+          faq1_a: "Choisissez votre formule (300 HTG par mois ou 750 HTG pour 3 mois), envoyez le montant par MonCash ou Binance aux coordonnées affichées, puis envoyez la preuve de paiement sur WhatsApp. L'équipe active Premium manuellement après vérification. Il n'y a pas d'activation automatique pour le moment.",
+          faq2_q: "Serai-je débité automatiquement ?",
+          faq2_a: "Non. Le paiement est unique et manuel : aucun prélèvement automatique, aucun renouvellement automatique. Pour continuer après la période payée, vous refaites simplement un paiement.",
           faq3_q: "J'ai payé mais Premium n'est pas actif, que faire ?",
-          faq3_a: "Attendez quelques minutes (la confirmation NatCash peut prendre 2 à 3 minutes), puis rouvrez la page. Si le paiement a été débité et que Premium n'apparaît toujours pas, gardez le SMS de confirmation de l'opérateur : c'est votre preuve de paiement.",
-          faq4_q: "Combien de temps prend la confirmation NatCash ?",
-          faq4_a: "En général 2 à 3 minutes. Aux heures de pointe, cela peut aller jusqu'à 15 minutes.",
+          faq3_a: "Envoyez la preuve de paiement (capture ou SMS de confirmation) sur WhatsApp avec l'e-mail de votre compte. L'activation est manuelle, après vérification par l'équipe.",
+          faq4_q: "Combien de temps prend l'activation ?",
+          faq4_a: "Après réception de la preuve sur WhatsApp, l'équipe active Premium manuellement. Gardez votre preuve jusqu'à l'activation.",
           faq5_q: "Comment fonctionne l'essai gratuit de 3 jours ?",
-          faq5_a: "Avec le paiement par carte, vous bénéficiez de 3 jours gratuits. Aucun montant n'est débité pendant l'essai ; annulez en un clic avant la fin pour ne rien payer.",
-          faq6_q: "Comment annuler mon abonnement carte ?",
-          faq6_a: "Depuis votre profil, en un clic. L'accès Premium reste actif jusqu'à la fin de la période déjà payée, puis le compte repasse en Gratuit.",
+          faq5_a: "Demandez l'essai gratuit de 3 jours sur WhatsApp avec l'e-mail de votre compte. Aucune carte demandée, aucun montant débité, aucun renouvellement automatique : à la fin des 3 jours, le compte repasse en Gratuit sauf si vous payez une formule.",
+          faq6_q: "Comment annuler / ne pas renouveler ?",
+          faq6_a: "Il n'y a aucun renouvellement automatique : ne refaites simplement pas de paiement, ou écrivez sur WhatsApp. L'accès Premium reste actif jusqu'à la fin de la période déjà payée, puis le compte repasse en Gratuit.",
           faq7_q: "Que contient Premium ?",
           faq7_a: "Les films et séries complets, sans limite de durée, 3 profils et aucune publicité. En gratuit, vous regardez les bandes-annonces et les extraits.",
-          pay_btn_mobile: function (p) { return "Payer " + p + " HTG avec MonCash / NatCash"; },
+          pay_btn_mobile: function (p) { return "Payer " + p + " HTG avec MonCash / Binance"; },
           pay_btn_card: function (p) { return "Payer " + p + " HTG par carte"; },
           pay_newhere: "Nouveau ici ?",
           pay_create: "Créer un compte",
           pay_final_title: "Finaliser le paiement",
-          pay_final_text: "Le paiement se fait sur la page sécurisée de l'opérateur. Dès la confirmation, Premium s'active sur votre compte.",
+          pay_final_text: "Envoyez le montant par MonCash ou Binance, puis la preuve sur WhatsApp. Premium est activé manuellement après vérification.",
           auth_tab_login: "Connexion",
           auth_tab_signup: "Créer un compte",
           auth_login_h: "Bon retour parmi nous",
@@ -2533,9 +2559,9 @@
           footer_app: "Télécharger l'app",
           footer_made: "Créé par Andy Swiftt LLC",
           info_help_t: "Centre d'aide",
-          info_help_b: "<p><strong>Comment regarder une vidéo ?</strong></p><p>Touchez une carte du catalogue : la fiche s'ouvre, puis touchez « Regarder ». En gratuit, vous regardez les bandes-annonces et les extraits ; Premium débloque les films et séries complets, sans limite de durée.</p><p><strong>Le lecteur</strong></p><p>Avance et retour de 10 secondes, qualité automatique adaptée à votre connexion, sous-titres quand ils sont disponibles, plein écran — et la lecture reprend automatiquement là où vous l'aviez laissée.</p><p><strong>Ma Liste</strong></p><p>Touchez le bouton + sur une vidéo pour l'ajouter à votre liste, et retrouvez-la dans la rangée « Ma Liste » ou via l'onglet Ma Liste en bas de l'écran.</p><p><strong>Premium</strong></p><p>La page Premium détaille les formules (300 HTG par mois ou 750 HTG pour 3 mois), le paiement par MonCash / NatCash ou par carte, et les avantages.</p><p><strong>Ajouter des vidéos au catalogue</strong></p><p>Ouvrez l'espace Admin, choisissez plusieurs fichiers vidéo d'un coup : ils sont publiés immédiatement pour tous les visiteurs.</p>",
+          info_help_b: "<p><strong>Comment regarder une vidéo ?</strong></p><p>Touchez une carte du catalogue : la fiche s'ouvre, puis touchez « Regarder ». En gratuit, vous regardez les bandes-annonces et les extraits ; Premium débloque les films et séries complets, sans limite de durée.</p><p><strong>Le lecteur</strong></p><p>Avance et retour de 10 secondes, qualité automatique adaptée à votre connexion, sous-titres quand ils sont disponibles, plein écran — et la lecture reprend automatiquement là où vous l'aviez laissée.</p><p><strong>Ma Liste</strong></p><p>Touchez le bouton + sur une vidéo pour l'ajouter à votre liste, et retrouvez-la dans la rangée « Ma Liste » ou via l'onglet Ma Liste en bas de l'écran.</p><p><strong>Premium</strong></p><p>La page Premium détaille les formules (300 HTG par mois ou 750 HTG pour 3 mois), le paiement par MonCash / Binance ou par carte, et les avantages.</p><p><strong>Ajouter des vidéos au catalogue</strong></p><p>Ouvrez l'espace Admin, choisissez plusieurs fichiers vidéo d'un coup : ils sont publiés immédiatement pour tous les visiteurs.</p>",
           info_terms_t: "Conditions",
-          info_terms_b: "<p>SWIFTT FLIX est la plateforme de vidéos IA, éditée par ANDY SWIFTT LLC. Toutes les vidéos publiées sont des créations IA originales.</p><p><strong>Lecture.</strong> Le catalogue se parcourt gratuitement, sans compte : l'offre gratuite donne accès aux bandes-annonces et aux extraits. Les films et séries complets, sans limite de durée, sont réservés aux abonnés Premium.</p><p><strong>Premium.</strong> Les formules Premium sont proposées à 300 HTG pour un mois et 750 HTG pour trois mois. Le paiement mobile (MonCash / NatCash) est un paiement unique, sans prélèvement automatique ; le renouvellement se fait par un nouveau paiement. Le paiement par carte peut inclure un essai gratuit de 3 jours, annulable en un clic avant la fin de l'essai.</p><p><strong>Contenu.</strong> Les vidéos restent la propriété de leurs créateurs et se regardent uniquement en streaming sur le site.</p>",
+          info_terms_b: "<p>SWIFTT FLIX est la plateforme de vidéos IA, éditée par ANDY SWIFTT LLC. Toutes les vidéos publiées sont des créations IA originales.</p><p><strong>Lecture.</strong> Le catalogue se parcourt gratuitement, sans compte : l'offre gratuite donne accès aux bandes-annonces et aux extraits. Les films et séries complets, sans limite de durée, sont réservés aux abonnés Premium.</p><p><strong>Premium.</strong> Les formules Premium sont proposées à 300 HTG pour un mois et 750 HTG pour trois mois. Le paiement mobile (MonCash / Binance) est un paiement unique, sans prélèvement automatique ; le renouvellement se fait par un nouveau paiement. L'essai gratuit de 3 jours se demande sur WhatsApp, sans carte et sans renouvellement automatique ; l'activation Premium est manuelle après preuve de paiement.</p><p><strong>Contenu.</strong> Les vidéos restent la propriété de leurs créateurs et se regardent uniquement en streaming sur le site.</p>",
           info_credits_t: "Crédits",
           info_credits_b: "<p><strong>SWIFTT FLIX</strong> — conçu et développé pour ANDY SWIFTT LLC.</p><p>Toutes les vidéos du catalogue sont des créations IA originales : clips musicaux, scènes IA et créations originales.</p>",
           reviews_h: "Avis des visiteurs",
@@ -2599,7 +2625,7 @@
           search_empty_q: "Type a title or a category to start searching.",
           row_trending: "Trending today",
           row_mylist: "My List",
-          row_continue: "Continue Watching",
+          row_continue: "Continue Watching", row_top10: "Top 10 today", row_new: "New releases", info_aria: "Details",
           row_series: "AI Series",
           series_note: "Every AI series, gathered in its own space — kept apart from the other videos, just like on Netflix.",
           count_videos: function (n) { return n + (n > 1 ? " videos" : " video"); },
@@ -2745,7 +2771,7 @@
           noel_empty: "No Christmas videos yet. Videos added with the “Noël” category will appear here.",
           prem_top: "SWIFTT FLIX Premium",
           prem_h1: "AI videos, with no limits.",
-          prem_lede: "The whole catalog, from start to finish. Pay in gourdes or by card, right from your phone.",
+          prem_lede: "The full catalogue, start to finish. Prices in gourdes (HTG): 300 HTG per month or 750 HTG for 3 months. Pay with MonCash or Binance from your phone.",
           prem_b1: "Unlimited watching",
           prem_b4: "No ads",
           prem_step1: "Choose your plan",
@@ -2754,13 +2780,13 @@
           plan_monthly: "Monthly",
           per_month: "per month",
           plan_monthly_sub: "One month, no commitment",
-          plan_monthly_usd: "3.19 USD by card",
+          plan_monthly_usd: "Price in HTG — Binance/USDT equivalent confirmed on WhatsApp before sending",
           plan_quarter: "3 months",
           for_3months: "for 3 months",
           plan_quarter_sub: "That's 250 HTG per month",
           plan_save: "You save 150 HTG",
-          plan_quarter_usd: "7.49 USD by card",
-          method_mobile_t: "Pay with MonCash / NatCash",
+          plan_quarter_usd: "Price in HTG — Binance/USDT equivalent confirmed on WhatsApp before sending",
+          method_mobile_t: "Pay with MonCash / Binance",
           tag_recommended: "Recommended",
           method_mobile_sub1: "Mobile payment",
           method_mobile_sub2: "Instant, or 2–3 min depending on the operator",
@@ -2769,25 +2795,25 @@
           method_card_sub1: "Visa, Mastercard, American Express",
           method_card_sub2: "Instant, via Stripe",
           method_topup_t: "MonCash, Binance or USDT",
-          method_topup_sub1: "Mobile payment, instant — 3–4 min depending on the operator",
-          method_topup_sub2: "Send the amount to the details below, then keep the confirmation as proof",
+          method_topup_sub1: "Manual payment: send the amount, then the proof on WhatsApp",
+          method_topup_sub2: "Activated by the SWIFTT FLIX team after proof check — no automatic activation",
           copy_btn: "Copy",
           copied_btn: "Copied!",
           topup_open: "Open",
           pay_btn_topup: function (p) { return "Pay " + p + " HTG — MonCash / Binance / USDT"; },
-          pay_topup_text: "Send the exact amount to the SWIFTT TOPUP details above (MonCash, Binance or USDT via Binance Pay). As soon as it is received, Premium activates on your account — keep the sending confirmation as your proof of payment.",
-          prem_check1: "You pick MonCash or NatCash on the operator's secure page",
+          pay_topup_text: "Send the exact amount (300 HTG or 750 HTG) to the details below, then send the payment proof on WhatsApp. Premium is activated manually after verification. No automatic debit, no automatic renewal.",
+          prem_check1: "You send the amount via MonCash or Binance to the details shown",
           prem_check2: "Access opens as soon as payment is confirmed: a few seconds (2–3 minutes depending on the operator)",
           prem_check3: "One-time payment: nothing is charged afterwards",
           prem_trust_h: "Pay with peace of mind",
           trust1_t: "Secure payment",
-          trust1_d: "On the operator's or Stripe's official pages.",
+          trust1_d: "Manual MonCash or Binance payment, proof verified on WhatsApp.",
           trust2_t: "No banking data stored",
           trust2_d: "SWIFTT FLIX never sees your card or your PIN code.",
           trust3_t: "No mobile auto-charge",
-          trust3_d: "MonCash or NatCash: one-time payment, no automatic renewal.",
-          trust4_t: "Card: cancel in 1 click",
-          trust4_d: "From the client portal, no call or form needed.",
+          trust3_d: "One-time payment, no automatic renewal.",
+          trust4_t: "Easy cancellation",
+          trust4_d: "No automatic renewal: do not pay again, or message us on WhatsApp.",
           prem_compare_h: "What Premium changes",
           col_advantage: "Benefit",
           col_free: "Free",
@@ -2800,27 +2826,27 @@
           row_ads: "No ads",
           val_included: "Included",
           prem_faq_h: "Frequently asked questions",
-          prem_faq_sub: "Answers for MonCash / NatCash first",
-          faq1_q: "How do I pay with MonCash or NatCash?",
-          faq1_a: "Choose your plan (300 HTG per month or 750 HTG for 3 months), tap the payment button, then confirm on MonCash's or NatCash's secure page. Your Premium access opens automatically after confirmation.",
-          faq2_q: "Will I be charged automatically with MonCash or NatCash?",
-          faq2_a: "No. Mobile payment is a one-time payment: no automatic charges. To keep going after the paid period, you simply pay again.",
+          prem_faq_sub: "Prices in HTG, manual payment, activation after WhatsApp proof",
+          faq1_q: "How do I pay for Premium?",
+          faq1_a: "Choose your plan (300 HTG per month or 750 HTG for 3 months), send the amount via MonCash or Binance to the details shown, then send the payment proof on WhatsApp. The team activates Premium manually after verification. There is no automatic activation for now.",
+          faq2_q: "Will I be charged automatically?",
+          faq2_a: "No. Payment is one-time and manual: no automatic debit, no automatic renewal. To continue after the paid period, simply pay again.",
           faq3_q: "I paid but Premium is not active, what should I do?",
-          faq3_a: "Wait a few minutes (NatCash confirmation can take 2 to 3 minutes), then reopen the page. If the payment was charged and Premium still does not show, keep the operator's confirmation SMS: it is your proof of payment.",
-          faq4_q: "How long does NatCash confirmation take?",
-          faq4_a: "Usually 2 to 3 minutes. At busy times, it can take up to 15 minutes.",
+          faq3_a: "Send the payment proof (screenshot or confirmation SMS) on WhatsApp with your account e-mail. Activation is manual, after verification by the team.",
+          faq4_q: "How long does activation take?",
+          faq4_a: "After receiving the proof on WhatsApp, the team activates Premium manually. Keep your proof until activation.",
           faq5_q: "How does the 3-day free trial work?",
-          faq5_a: "With card payment, you get 3 free days. Nothing is charged during the trial; cancel in one click before it ends to pay nothing.",
-          faq6_q: "How do I cancel my card subscription?",
-          faq6_a: "From your profile, in one click. Premium stays active until the end of the period already paid, then the account goes back to Free.",
+          faq5_a: "Ask for the 3-day free trial on WhatsApp with your account e-mail. No card required, nothing charged, no automatic renewal: after 3 days the account returns to Free unless you pay for a plan.",
+          faq6_q: "How do I cancel / not renew?",
+          faq6_a: "There is no automatic renewal: simply do not pay again, or message us on WhatsApp. Premium stays active until the end of the paid period, then the account returns to Free.",
           faq7_q: "What does Premium include?",
           faq7_a: "Full films and series with no duration limit, 3 profiles and no ads. On the free plan, you watch trailers and previews.",
-          pay_btn_mobile: function (p) { return "Pay " + p + " HTG with MonCash / NatCash"; },
+          pay_btn_mobile: function (p) { return "Pay " + p + " HTG with MonCash / Binance"; },
           pay_btn_card: function (p) { return "Pay " + p + " HTG by card"; },
           pay_newhere: "New here?",
           pay_create: "Create an account",
           pay_final_title: "Complete your payment",
-          pay_final_text: "Payment happens on the operator's secure page. As soon as it is confirmed, Premium activates on your account.",
+          pay_final_text: "Send the amount via MonCash or Binance, then the proof on WhatsApp. Premium is activated manually after verification.",
           auth_tab_login: "Log in",
           auth_tab_signup: "Create an account",
           auth_login_h: "Welcome back",
@@ -2875,9 +2901,9 @@
           footer_app: "Download the app",
           footer_made: "Created by Andy Swiftt LLC",
           info_help_t: "Help center",
-          info_help_b: "<p><strong>How do I watch a video?</strong></p><p>Tap a catalog card: the details open, then tap “Watch”. On the free plan you watch trailers and previews; Premium unlocks the full films and series, with no duration limit.</p><p><strong>The player</strong></p><p>Skip forward or back 10 seconds, automatic quality adapted to your connection, subtitles when available, full screen — and playback automatically resumes where you left off.</p><p><strong>My List</strong></p><p>Tap the + button on any video to add it to your list, and find it in the “My List” row or via the My List tab at the bottom of the screen.</p><p><strong>Premium</strong></p><p>The Premium page details the plans (300 HTG per month or 750 HTG for 3 months), payment by MonCash / NatCash or card, and the benefits.</p><p><strong>Adding videos to the catalog</strong></p><p>Open the Admin area and pick several video files at once: they are published right away for every visitor.</p>",
+          info_help_b: "<p><strong>How do I watch a video?</strong></p><p>Tap a catalog card: the details open, then tap “Watch”. On the free plan you watch trailers and previews; Premium unlocks the full films and series, with no duration limit.</p><p><strong>The player</strong></p><p>Skip forward or back 10 seconds, automatic quality adapted to your connection, subtitles when available, full screen — and playback automatically resumes where you left off.</p><p><strong>My List</strong></p><p>Tap the + button on any video to add it to your list, and find it in the “My List” row or via the My List tab at the bottom of the screen.</p><p><strong>Premium</strong></p><p>The Premium page details the plans (300 HTG per month or 750 HTG for 3 months), payment by MonCash / Binance or card, and the benefits.</p><p><strong>Adding videos to the catalog</strong></p><p>Open the Admin area and pick several video files at once: they are published right away for every visitor.</p>",
           info_terms_t: "Terms",
-          info_terms_b: "<p>SWIFTT FLIX is an AI video platform, published by ANDY SWIFTT LLC. All published videos are original AI creations.</p><p><strong>Watching.</strong> The catalog is free to browse, with no account needed: the free plan covers trailers and previews. Full films and series, with no duration limit, are reserved for Premium subscribers.</p><p><strong>Premium.</strong> Premium plans are 300 HTG for one month and 750 HTG for three months. Mobile payment (MonCash / NatCash) is a one-time payment with no automatic charge; renewal happens with a new payment. Card payment may include a 3-day free trial, cancellable in one click before the trial ends.</p><p><strong>Content.</strong> Videos remain their creators' property and are watched by streaming on the site only.</p>",
+          info_terms_b: "<p>SWIFTT FLIX is an AI video platform, published by ANDY SWIFTT LLC. All published videos are original AI creations.</p><p><strong>Watching.</strong> The catalog is free to browse, with no account needed: the free plan covers trailers and previews. Full films and series, with no duration limit, are reserved for Premium subscribers.</p><p><strong>Premium.</strong> Premium plans are 300 HTG for one month and 750 HTG for three months. Mobile payment (MonCash / Binance) is a one-time payment with no automatic charge; renewal happens with a new payment. The 3-day free trial is requested on WhatsApp, with no card and no automatic renewal; Premium activation is manual after payment proof.</p><p><strong>Content.</strong> Videos remain their creators' property and are watched by streaming on the site only.</p>",
           info_credits_t: "Credits",
           info_credits_b: "<p><strong>SWIFTT FLIX</strong> — designed and built for ANDY SWIFTT LLC.</p><p>Every video in the catalog is an original AI creation: music clips, AI scenes and original creations.</p>",
           reviews_h: "Visitor reviews",
@@ -3034,6 +3060,13 @@
             dur.className = "duration"; dur.textContent = v.duration;
             thumb.appendChild(dur);
           }
+          var infoBtn = document.createElement("span");
+          infoBtn.className = "info-btn"; infoBtn.textContent = "i";
+          infoBtn.setAttribute("role", "button"); infoBtn.setAttribute("tabindex", "0");
+          infoBtn.setAttribute("aria-label", t("info_aria") + " : " + (v.title || ""));
+          infoBtn.addEventListener("click", function (e) { e.stopPropagation(); openDetail(v); });
+          infoBtn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); openDetail(v); } });
+          thumb.appendChild(infoBtn);
           card.appendChild(thumb);
 
           var info = document.createElement("div");
@@ -3120,6 +3153,22 @@
             var contList = VIDEOS.filter(function (v) { return prog[v.source || v.title] > 5; });
             if (contList.length) rowsBox.appendChild(makeRow(t("row_continue"), contList, null, false));
           } catch (e) {}
+          /* Nouveautés : derniers ajouts réels (created_at décroissant). */
+          var newest = VIDEOS.slice().sort(function (a, b) { return String(b.created_at || "").localeCompare(String(a.created_at || "")); }).slice(0, 12);
+          if (newest.length) rowsBox.appendChild(makeRow(t("row_new"), newest, null, true));
+          /* Top 10 : vues source réelles connues, numéroté. */
+          var top10 = VIDEOS.filter(function (v) { return v.views_source > 0; })
+            .sort(function (a, b) { return b.views_source - a.views_source; }).slice(0, 10);
+          if (top10.length) {
+            var trow = makeRow(t("row_top10"), [], null, false);
+            var ttrack = trow.querySelector(".row-track");
+            top10.forEach(function (v, i) {
+              var wrap = document.createElement("div"); wrap.className = "top10-card";
+              var num = document.createElement("span"); num.className = "top10-num"; num.textContent = i + 1;
+              wrap.appendChild(num); wrap.appendChild(makeCard(v, false)); ttrack.appendChild(wrap);
+            });
+            rowsBox.appendChild(trow);
+          }
           var originalsList = notSpot(VIDEOS.filter(isOriginalVideo));
           if (originalsList.length) rowsBox.appendChild(makeOriginalsBand(originalsList));
           var seen = [];
@@ -3788,6 +3837,16 @@
           pcSubs.classList.remove("on");
           pcSubs.setAttribute("aria-pressed", "false");
           pcNextBtn.hidden = !playerNext;
+          /* Préchargement épisode suivant : lecture sans interruption. */
+          try {
+            if (window.__flixPreload) { window.__flixPreload.removeAttribute("src"); window.__flixPreload.load(); }
+            if (playerNext && playerNext.source) {
+              var pv = document.createElement("video");
+              pv.preload = "auto"; pv.muted = true; pv.setAttribute("playsinline", "");
+              pv.style.display = "none"; pv.src = playerNext.source;
+              document.body.appendChild(pv); window.__flixPreload = pv;
+            }
+          } catch (e) {}
           document.getElementById("player-title").textContent = v.title || t("untitled");
           var metaParts = [];
           if (v.category) metaParts.push('<span class="cat">' + esc(v.category) + "</span>");
@@ -4258,7 +4317,7 @@
           setDashStatus("", true);
           fetch(SUPABASE_URL + "/rest/v1/reviews?id=eq." + encodeURIComponent(r.id), {
             method: "DELETE",
-            headers: supaHeaders({ "Prefer": "return=representation" })
+            headers: supaAdminHeaders({ "Prefer": "return=representation" })
           }).then(function (resp) {
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             return resp.json().catch(function () { return null; });
@@ -4529,7 +4588,7 @@
           setAdminListStatus("", true);
           fetch(SUPABASE_URL + "/rest/v1/videos?id=eq." + encodeURIComponent(v.id), {
             method: "DELETE",
-            headers: supaHeaders({ "Prefer": "return=representation" })
+            headers: supaAdminHeaders({ "Prefer": "return=representation" })
           }).then(function (r) {
             if (!r.ok) throw new Error("HTTP " + r.status);
             return r.json().catch(function () { return null; });
@@ -4539,7 +4598,7 @@
             if (v.file_path) {
               fetch(SUPABASE_URL + "/storage/v1/object/videos", {
                 method: "DELETE",
-                headers: supaHeaders({ "Content-Type": "application/json" }),
+                headers: supaAdminHeaders({ "Content-Type": "application/json" }),
                 body: JSON.stringify({ prefixes: [v.file_path] })
               }).catch(function () {});
             }
@@ -4742,7 +4801,7 @@
             uploadChain = getFileDuration(file).then(function (dur) {
               return fetch(SUPABASE_URL + "/storage/v1/object/videos/" + encodeURIComponent(newPath), {
                 method: "POST",
-                headers: supaHeaders({ "Content-Type": file.type || "video/mp4", "x-upsert": "false" }),
+                headers: supaAdminHeaders({ "Content-Type": file.type || "video/mp4", "x-upsert": "false" }),
                 body: file
               }).then(function (r) {
                 if (!r.ok) throw new Error("upload failed");
@@ -4755,7 +4814,7 @@
           uploadChain.then(function (up) {
             return fetch(SUPABASE_URL + "/rest/v1/videos?id=eq." + encodeURIComponent(v.id), {
               method: "PATCH",
-              headers: supaHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }),
+              headers: supaAdminHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }),
               body: JSON.stringify(patch)
             }).then(function (r) {
               if (!r.ok) throw new Error("blocked");
@@ -4766,7 +4825,7 @@
               if (up && oldPath && oldPath !== up.path) {
                 fetch(SUPABASE_URL + "/storage/v1/object/videos", {
                   method: "DELETE",
-                  headers: supaHeaders({ "Content-Type": "application/json" }),
+                  headers: supaAdminHeaders({ "Content-Type": "application/json" }),
                   body: JSON.stringify({ prefixes: [oldPath] })
                 }).catch(function () {});
               }
@@ -4842,13 +4901,13 @@
               return getFileDuration(file).then(function (dur) {
                 return fetch(SUPABASE_URL + "/storage/v1/object/videos/" + encodeURIComponent(path), {
                   method: "POST",
-                  headers: supaHeaders({ "Content-Type": file.type || "video/mp4", "x-upsert": "false" }),
+                  headers: supaAdminHeaders({ "Content-Type": file.type || "video/mp4", "x-upsert": "false" }),
                   body: file
                 }).then(function (r) {
                   if (!r.ok) return r.text().then(function (txt) { throw new Error(txt || ("HTTP " + r.status)); });
                   return fetch(SUPABASE_URL + "/rest/v1/videos", {
                     method: "POST",
-                    headers: supaHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+                    headers: supaAdminHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
                     body: JSON.stringify({ title: title, category: category, file_path: path, duration_seconds: dur, description: desc || null })
                   });
                 }).then(function (r2) {
@@ -5014,7 +5073,7 @@
 
         /* ----- Premium : sélection formule / paiement ----- */
         function planName() { return selPlan === "monthly" ? t("plan_monthly") : t("plan_quarter"); }
-        function methodName() { return selMethod === "mobile" ? "MonCash / NatCash" : selMethod === "topup" ? t("method_topup_t") : t("method_card_t"); }
+        function methodName() { return selMethod === "mobile" ? "MonCash / Binance" : selMethod === "topup" ? t("method_topup_t") : t("method_card_t"); }
         function updatePayBar() {
           var price = PLANS[selPlan].price;
           document.getElementById("pay-info-top").textContent = planName() + " · " + methodName();
@@ -5129,6 +5188,8 @@
           var params = new URLSearchParams(hash.substring(1));
           var token = params.get("access_token");
           if (!token) return;
+          AUTH_TOKEN = token;
+          try { sessionStorage.setItem("flix-auth-token", token); } catch (e) {}
           fetch(SUPABASE_URL + "/auth/v1/user", { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + token } })
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (u) {
@@ -5421,7 +5482,11 @@
           return Math.max(0, Math.ceil((target - today) / 86400000));
         }
         function setNoelCountdown() {
-          var txt = (lang === "fr" ? "J-" : "D-") + daysToNoel();
+          var now = new Date(), m = now.getMonth(), d = now.getDate(), txt;
+          if (m === 11 && d === 25) txt = lang === "fr" ? "· Joyeux Noël" : "· Merry Christmas";
+          else if (m === 11 && d > 25) txt = lang === "fr" ? "· Bonnes fêtes" : "· Happy holidays";
+          else if (m === 0 && d <= 6) txt = lang === "fr" ? "· Bonne année" : "· Happy New Year";
+          else txt = (lang === "fr" ? "J-" : "D-") + daysToNoel();
           var a = document.getElementById("noel-j");
           if (a) a.textContent = txt;
           var b = document.getElementById("noel-count");
