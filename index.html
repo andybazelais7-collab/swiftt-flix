@@ -14,6 +14,46 @@
     <meta name="color-scheme" content="dark" />
     <title>SWIFTT FLIX — Vidéos IA</title>
     <meta name="description" content="SWIFTT FLIX : toutes les vidéos IA, au même endroit. Clips musicaux, scènes IA et créations originales — lecture sans limite de durée." />
+
+    <script>
+      /* ================================================================
+         PUBLICITÉ SWIFTT FLIX — CONFIGURATION CENTRALE (UN SEUL ENDROIT)
+         ================================================================
+         Boss : quand ton compte PropellerAds (Monetag) ou Adsterra est
+         créé, colle le code de chaque format entre les guillemets ``
+         ci-dessous, puis mets enabled: true. Tant que enabled est false
+         ou qu'un emplacement est vide, RIEN ne s'affiche pour les
+         visiteurs (aucun cadre vide, aucune pub).
+
+         Formats conseillés (doux, sans popunder) :
+         - hero / rows / footer : bannière ou Native Banner (Adsterra)
+           ou In-Page Push / Vignette douce (Monetag).
+         - playerOverlay : petite bannière / native qui apparaît en bas
+           pendant la lecture (fermable par le visiteur).
+         - preroll : format plein écran (interstitiel / vignette) montré
+           AVANT la vidéo, bouton « Passer » après 5 secondes.
+           NOTE honnête : PropellerAds/Monetag et Adsterra n'offrent pas
+           de vrai pré-roll vidéo VAST garanti ; cet emplacement accueille
+           leur format plein écran/bannière. Si un réseau te donne un
+           jour un vrai code vidéo, colle-le ici aussi.
+         NE JAMAIS coller de code Popunder / OnClick ici : ça casse
+         l'expérience TikTok du lecteur.
+         ================================================================ */
+      window.SWIFTT_ADS = {
+        enabled: false,            // <-- passe à true quand les codes sont collés
+        network: "",               // "monetag" ou "adsterra" (info seulement)
+        prerollSkipSeconds: 5,     // bouton Passer après X secondes
+        prerollEveryMinutes: 10,   // pré-roll au maximum toutes les X minutes / visiteur
+        overlayDelaySeconds: 8,    // bannière lecteur après X secondes de lecture
+        slots: {
+          hero: ``,          // bannière sous le hero (accueil)
+          rows: ``,          // bannière entre les rangées (accueil)
+          footer: ``,        // bannière bas de page
+          playerOverlay: ``, // bannière pendant la lecture vidéo
+          preroll: ``        // plein écran avant la vidéo (skippable 5 s)
+        }
+      };
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1374,7 +1414,26 @@
         .player-frame{left:50%;right:auto;width:min(100vw,calc(100dvh * 9 / 16));transform:translateX(-50%);box-shadow:0 0 90px rgba(0,0,0,.8);}
         .player-info{left:calc(50% - min(50vw,calc(100dvh * 9 / 32)) + 18px);right:auto;max-width:min(420px,80vw);}
       }
-    .brand{display:inline-flex;align-items:center;gap:9px}.brand-logo{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 14px rgba(255,35,55,.55);flex:none}.f-brand{display:inline-flex;align-items:center;gap:10px}.intro-logo{width:170px;height:170px;border-radius:50%;object-fit:cover;box-shadow:0 0 44px rgba(255,35,55,.5)}@media(max-width:760px){.brand-logo{width:32px;height:32px}}</style>
+    .brand{display:inline-flex;align-items:center;gap:9px}.brand-logo{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 14px rgba(255,35,55,.55);flex:none}.f-brand{display:inline-flex;align-items:center;gap:10px}.intro-logo{width:170px;height:170px;border-radius:50%;object-fit:cover;box-shadow:0 0 44px rgba(255,35,55,.5)}@media(max-width:760px){.brand-logo{width:32px;height:32px}}
+      /* ===== Publicité (glassmorphism, masquée sans code) ===== */
+      .ad-slot{max-width:1180px;margin:18px auto;padding:14px 16px 10px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:center;overflow:hidden}
+      .ad-slot .ad-label{display:block;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px}
+      .ad-slot .ad-body{display:flex;justify-content:center;align-items:center;min-height:50px;max-width:100%}
+      .ad-slot .ad-body>*{max-width:100%}
+      .ad-slot[hidden]{display:none!important}
+      @media(max-width:760px){.ad-slot{margin:14px 12px;border-radius:20px}}
+      .player-ad-overlay{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(132px + env(safe-area-inset-bottom));z-index:22;width:min(468px,calc(100vw - 24px));padding:8px 30px 8px 10px;border-radius:16px;background:rgba(10,8,32,.72);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-align:center}
+      .player-ad-overlay .ad-label{display:block;font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:4px}
+      .player-ad-overlay .ad-body{display:flex;justify-content:center;max-width:100%;overflow:hidden}
+      .player-ad-overlay .ad-body>*{max-width:100%}
+      .player-ad-close{position:absolute;top:4px;right:4px;width:24px;height:24px;min-height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:13px;line-height:1;cursor:pointer}
+      .player-ad-preroll{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(4,3,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:center}
+      .player-ad-preroll .ad-label{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+      .player-ad-preroll .ad-body{display:flex;justify-content:center;align-items:center;max-width:100%;max-height:70dvh;overflow:hidden}
+      .player-ad-preroll .ad-body>*{max-width:100%}
+      .ad-skip{min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:linear-gradient(90deg,#ff2d96,#8b3dff);color:#fff;font-weight:800;cursor:pointer}
+      .ad-skip[disabled]{background:rgba(255,255,255,.16);color:rgba(255,255,255,.75);cursor:default}
+    </style>
   
 <link rel="icon" type="image/png" sizes="512x512" href="https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/logo-swiftt-flix.png">
 <link rel="apple-touch-icon" href="https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/logo-swiftt-flix.png">
@@ -1431,6 +1490,7 @@
     </div>
 
     <main>
+      <div class="ad-slot" data-ad-slot="hero" hidden><span class="ad-label">Publicité</span><div class="ad-body"></div></div>
       <!-- ============ RÉSULTATS DE RECHERCHE ============ -->
       <section class="search-results" id="search-results" hidden>
         <h2 data-i18n="search_title">Résultats de recherche</h2>
@@ -1451,6 +1511,7 @@
       <div id="catalogue">
         <div class="sync-note" id="sync-note" hidden></div>
         <div class="rows" id="rows"></div>
+      <div class="ad-slot" data-ad-slot="rows" hidden><span class="ad-label">Publicité</span><div class="ad-body"></div></div>
         <div class="catalogue" id="catalogue-state"></div>
       </div>
 
@@ -1518,6 +1579,7 @@
       </button>
     </nav>
 
+      <div class="ad-slot" data-ad-slot="footer" hidden><span class="ad-label">Publicité</span><div class="ad-body"></div></div>
     <footer>
       <div class="footer-inner">
         <div class="footer-grid">
@@ -1564,6 +1626,7 @@
               <li><a href="#" class="info-open" data-info="help" data-i18n="footer_help_center">Centre d'aide</a></li>
               <li><a href="#" class="info-open" data-info="terms" data-i18n="footer_terms">Conditions</a></li>
               <li><a href="#" class="info-open" data-info="credits" data-i18n="footer_credits">Crédits</a></li>
+              <li><a href="#" class="info-open" data-info="ads" data-i18n="footer_ads">Publicité</a></li>
             </ul>
           </div>
         </div>
@@ -1595,7 +1658,7 @@
           </div>
           <div class="prem-benefit">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.4 7 9.3 4-1.9 7-4.8 7-9.3V5.8z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></svg>
-            <span data-i18n="prem_b4">Sans publicité</span>
+            <span data-i18n="prem_b4">Sans publicité — zéro pub, accueil et lecteur</span>
           </div>
         </div>
 
@@ -2143,6 +2206,16 @@
               </button>
             <p class="pc-note" id="pc-note" role="status"></p>
           </div>
+          <div class="player-ad-overlay" id="player-ad-overlay" hidden>
+            <span class="ad-label">Publicité</span>
+            <button class="player-ad-close" id="player-ad-close" type="button" aria-label="Fermer la publicité">×</button>
+            <div class="ad-body"></div>
+          </div>
+          <div class="player-ad-preroll" id="player-ad-preroll" hidden>
+            <span class="ad-label">Publicité</span>
+            <div class="ad-body"></div>
+            <button class="ad-skip" id="ad-skip" type="button" disabled>Passer dans 5s</button>
+          </div>
           <div class="player-controls" id="player-controls">
             <div class="pc-progress">
               <span class="pc-time" id="pc-cur">0:00</span>
@@ -2431,7 +2504,7 @@
           prem_h1: "Les vidéos IA, sans limite.",
           prem_lede: "Tout le catalogue, du début à la fin. Prix en gourdes (HTG) : 300 HTG par mois ou 750 HTG pour 3 mois. Paiement MonCash ou Binance, depuis votre téléphone.",
           prem_b1: "Lecture illimitée",
-          prem_b4: "Sans publicité",
+          prem_b4: "Sans publicité — zéro pub, accueil et lecteur",
           prem_step1: "Choisissez votre formule",
           prem_step2: "Choisissez votre moyen de paiement",
           prem_step_note: function (plan, price) { return "Envoyez le montant aux coordonnées ci-dessous · " + plan + " – " + price + " HTG au total"; },
@@ -2556,6 +2629,7 @@
           footer_help_center: "Centre d'aide",
           footer_terms: "Conditions",
           footer_credits: "Crédits",
+          footer_ads: "Publicité",
           footer_app: "Télécharger l'app",
           footer_made: "Créé par Andy Swiftt LLC",
           info_help_t: "Centre d'aide",
@@ -2564,6 +2638,8 @@
           info_terms_b: "<p>SWIFTT FLIX est la plateforme de vidéos IA, éditée par ANDY SWIFTT LLC. Toutes les vidéos publiées sont des créations IA originales.</p><p><strong>Lecture.</strong> Le catalogue se parcourt gratuitement, sans compte : l'offre gratuite donne accès aux bandes-annonces et aux extraits. Les films et séries complets, sans limite de durée, sont réservés aux abonnés Premium.</p><p><strong>Premium.</strong> Les formules Premium sont proposées à 300 HTG pour un mois et 750 HTG pour trois mois. Le paiement mobile (MonCash / Binance) est un paiement unique, sans prélèvement automatique ; le renouvellement se fait par un nouveau paiement. L'essai gratuit de 3 jours se demande sur WhatsApp, sans carte et sans renouvellement automatique ; l'activation Premium est manuelle après preuve de paiement.</p><p><strong>Contenu.</strong> Les vidéos restent la propriété de leurs créateurs et se regardent uniquement en streaming sur le site.</p>",
           info_credits_t: "Crédits",
           info_credits_b: "<p><strong>SWIFTT FLIX</strong> — conçu et développé pour ANDY SWIFTT LLC.</p><p>Toutes les vidéos du catalogue sont des créations IA originales : clips musicaux, scènes IA et créations originales.</p>",
+          info_ads_t: "Publicité",
+          info_ads_b: "<p>SWIFTT FLIX peut afficher des publicités discrètes (bannières sur l'accueil et pendant la lecture) pour financer le catalogue gratuit. Aucune publicité ne bloque le lecteur : les annonces avant une vidéo peuvent être passées après quelques secondes, et la bannière pendant la lecture peut être fermée.</p><p><strong>Premium sans publicité.</strong> Les abonnés Premium regardent sans publicité.</p><p><strong>Annoncer sur SWIFTT FLIX.</strong> Pour promouvoir votre business auprès de notre audience, contactez ANDY SWIFTT LLC sur WhatsApp.</p>",
           reviews_h: "Avis des visiteurs",
           review_name: "Votre nom",
           review_name_ph: "Ex. : Marie",
@@ -2773,7 +2849,7 @@
           prem_h1: "AI videos, with no limits.",
           prem_lede: "The full catalogue, start to finish. Prices in gourdes (HTG): 300 HTG per month or 750 HTG for 3 months. Pay with MonCash or Binance from your phone.",
           prem_b1: "Unlimited watching",
-          prem_b4: "No ads",
+          prem_b4: "No ads — zero advertising, home and player",
           prem_step1: "Choose your plan",
           prem_step2: "Choose your payment method",
           prem_step_note: function (plan, price) { return "Send the amount to the details below · " + plan + " – " + price + " HTG total"; },
@@ -2898,6 +2974,7 @@
           footer_help_center: "Help center",
           footer_terms: "Terms",
           footer_credits: "Credits",
+          footer_ads: "Advertising",
           footer_app: "Download the app",
           footer_made: "Created by Andy Swiftt LLC",
           info_help_t: "Help center",
@@ -2906,6 +2983,8 @@
           info_terms_b: "<p>SWIFTT FLIX is an AI video platform, published by ANDY SWIFTT LLC. All published videos are original AI creations.</p><p><strong>Watching.</strong> The catalog is free to browse, with no account needed: the free plan covers trailers and previews. Full films and series, with no duration limit, are reserved for Premium subscribers.</p><p><strong>Premium.</strong> Premium plans are 300 HTG for one month and 750 HTG for three months. Mobile payment (MonCash / Binance) is a one-time payment with no automatic charge; renewal happens with a new payment. The 3-day free trial is requested on WhatsApp, with no card and no automatic renewal; Premium activation is manual after payment proof.</p><p><strong>Content.</strong> Videos remain their creators' property and are watched by streaming on the site only.</p>",
           info_credits_t: "Credits",
           info_credits_b: "<p><strong>SWIFTT FLIX</strong> — designed and built for ANDY SWIFTT LLC.</p><p>Every video in the catalog is an original AI creation: music clips, AI scenes and original creations.</p>",
+          info_ads_t: "Advertising",
+          info_ads_b: "<p>SWIFTT FLIX may show discreet ads (banners on the home page and during playback) to fund the free catalog. No ad blocks the player: pre-video ads can be skipped after a few seconds, and the in-player banner can be closed.</p><p><strong>Premium is ad-free.</strong> Premium subscribers watch without ads.</p><p><strong>Advertise on SWIFTT FLIX.</strong> To promote your business to our audience, contact ANDY SWIFTT LLC on WhatsApp.</p>",
           reviews_h: "Visitor reviews",
           review_name: "Your name",
           review_name_ph: "E.g.: Marie",
@@ -3932,8 +4011,16 @@
             });
             frame.appendChild(vid);
             vid.load();
-            var playPromise = vid.play();
-            if (playPromise && playPromise.catch) playPromise.catch(function () { syncPlayBtn(); });
+            var startPlayback = function () {
+              var playPromise = vid.play();
+              if (playPromise && playPromise.catch) playPromise.catch(function () { syncPlayBtn(); });
+              if (window.__flixAds) window.__flixAds.onPlay(vid);
+            };
+            if (window.__flixAds && window.__flixAds.prerollDue()) {
+              window.__flixAds.showPreroll(startPlayback);
+            } else {
+              startPlayback();
+            }
             syncPlayBtn();
           }
           playerOverlay.hidden = false;
@@ -3943,6 +4030,7 @@
           document.getElementById("player-close").focus();
         }
         function closePlayer() {
+          if (window.__flixAds) window.__flixAds.onClose();
           if (controlsTimer) { clearTimeout(controlsTimer); controlsTimer = null; }
           pcSettings.hidden = true;
           playerBox.classList.remove("controls-hidden");
@@ -5011,9 +5099,18 @@
         function isOwnerEmail(email) {
           return OWNER_EMAILS.indexOf(String(email || "").trim().toLowerCase()) !== -1;
         }
-        function makeSession(name, email) {
+        function makeSession(name, email, savedPlan, savedUntil) {
           var owner = isOwnerEmail(email);
-          return { name: name, email: email, owner: owner, plan: owner ? "vip" : "free", photo: null };
+          var plan = owner ? "vip" : (savedPlan === "premium" || savedPlan === "vip" ? savedPlan : "free");
+          return { name: name, email: email, owner: owner, plan: plan, premiumUntil: savedUntil || null, photo: null };
+        }
+        /* Premium actif = zéro publicité (promesse Premium). */
+        function isPremiumActive() {
+          if (!sessionUser) return false;
+          if (sessionUser.plan !== "premium" && sessionUser.plan !== "vip") return false;
+          if (!sessionUser.premiumUntil) return true;
+          var until = Date.parse(sessionUser.premiumUntil);
+          return isNaN(until) || until > Date.now();
         }
         /* ----- Session durable : sauvegardée dans le navigateur (localStorage)
            pour survivre à la fermeture de l'onglet et du navigateur. ----- */
@@ -5021,7 +5118,7 @@
         function saveSession() {
           try {
             if (!sessionUser) { localStorage.removeItem(SESSION_KEY); return; }
-            var data = { name: sessionUser.name, email: sessionUser.email, photo: sessionUser.photo || null };
+            var data = { name: sessionUser.name, email: sessionUser.email, photo: sessionUser.photo || null, plan: sessionUser.plan, premium_until: sessionUser.premiumUntil || null };
             try {
               localStorage.setItem(SESSION_KEY, JSON.stringify(data));
             } catch (e) {
@@ -5039,7 +5136,7 @@
             if (!data || !data.email) return;
             /* owner / plan sont recalculés depuis l'e-mail : le badge PRO VIP
                et le bouton Admin reviennent avec la session restaurée. */
-            sessionUser = makeSession(data.name || String(data.email).split("@")[0], data.email);
+            sessionUser = makeSession(data.name || String(data.email).split("@")[0], data.email, data.plan, data.premium_until);
             if (data.photo) sessionUser.photo = data.photo;
           } catch (e) { sessionUser = null; }
         }
@@ -5233,7 +5330,8 @@
         /* ----- Profil ----- */
         /* Un compte déjà Premium / Pro VIP ne voit plus les boutons « Passer à Premium » */
         function syncPremiumCtas() {
-          var pro = !!(sessionUser && sessionUser.plan === "vip");
+          var pro = isPremiumActive();
+          if (window.__flixAds && window.__flixAds.refresh) window.__flixAds.refresh();
           var pb = document.getElementById("prof-premium-btn");
           if (pb) pb.hidden = pro;
           var fb = document.getElementById("footer-premium-btn");
@@ -5594,6 +5692,110 @@
         buildStarInput();
         loadReviews();
         trackVisit();
+      })();
+    </script>
+  
+    <script>
+      /* ===== Publicité : chargeur (config centrale window.SWIFTT_ADS en haut) ===== */
+      (function () {
+        var cfg = window.SWIFTT_ADS || {};
+        var slots = cfg.slots || {};
+        /* Premium actif (session du site) = zéro pub, partout.
+           Propriétaires (vip) et abonnés Premium non expirés inclus. */
+        var OWNER_EMAILS = ["andybazelais380@gmail.com", "4ndysuperman@gmail.com", "andybazelais7@gmail.com"];
+        function premiumActive() {
+          try {
+            var raw = localStorage.getItem("swifttflix_session_v1");
+            if (!raw) return false;
+            var d = JSON.parse(raw);
+            if (!d || !d.email) return false;
+            if (OWNER_EMAILS.indexOf(String(d.email).trim().toLowerCase()) !== -1) return true;
+            if (d.plan !== "premium" && d.plan !== "vip") return false;
+            if (!d.premium_until) return true;
+            var until = Date.parse(d.premium_until);
+            return isNaN(until) || until > Date.now();
+          } catch (e) { return false; }
+        }
+        function has(name) { return !premiumActive() && !!(cfg.enabled && slots[name] && String(slots[name]).trim()); }
+        function refreshHomeSlots() {
+          document.querySelectorAll("[data-ad-slot]").forEach(function (box) {
+            var name = box.getAttribute("data-ad-slot");
+            if (!has(name)) { box.hidden = true; box.querySelector(".ad-body").innerHTML = ""; return; }
+            if (box.hidden) { inject(box.querySelector(".ad-body"), slots[name]); box.hidden = false; }
+          });
+        }
+        function inject(el, html) {
+          el.innerHTML = html;
+          /* Ré-exécuter les <script> collés par le réseau pub. */
+          el.querySelectorAll("script").forEach(function (old) {
+            var sc = document.createElement("script");
+            for (var i = 0; i < old.attributes.length; i++) sc.setAttribute(old.attributes[i].name, old.attributes[i].value);
+            sc.textContent = old.textContent;
+            old.parentNode.replaceChild(sc, old);
+          });
+        }
+        /* Emplacements accueil / bas de page */
+        refreshHomeSlots();
+        /* Lecteur : overlay + pré-roll */
+        var overlay = document.getElementById("player-ad-overlay");
+        var preroll = document.getElementById("player-ad-preroll");
+        var skipBtn = document.getElementById("ad-skip");
+        var overlayTimer = null, skipTimer = null, resumeFn = null;
+        function hideOverlay() { if (overlay) overlay.hidden = true; if (overlayTimer) { clearTimeout(overlayTimer); overlayTimer = null; } }
+        function endPreroll() {
+          if (skipTimer) { clearInterval(skipTimer); skipTimer = null; }
+          if (preroll) preroll.hidden = true;
+          var fn = resumeFn; resumeFn = null;
+          if (fn) fn();
+        }
+        if (skipBtn) skipBtn.addEventListener("click", function () { if (!skipBtn.disabled) endPreroll(); });
+        var closeBtn = document.getElementById("player-ad-close");
+        if (closeBtn) closeBtn.addEventListener("click", hideOverlay);
+        window.__flixAds = {
+          prerollDue: function () {
+            if (!has("preroll")) return false;
+            try {
+              var last = parseInt(localStorage.getItem("flix-ad-preroll") || "0", 10);
+              var every = (cfg.prerollEveryMinutes || 10) * 60000;
+              return Date.now() - last >= every;
+            } catch (e) { return true; }
+          },
+          showPreroll: function (resume) {
+            resumeFn = resume;
+            try { localStorage.setItem("flix-ad-preroll", String(Date.now())); } catch (e) {}
+            inject(preroll.querySelector(".ad-body"), slots.preroll);
+            preroll.hidden = false;
+            var left = cfg.prerollSkipSeconds || 5;
+            skipBtn.disabled = true;
+            skipBtn.textContent = "Passer dans " + left + "s";
+            skipTimer = setInterval(function () {
+              left--;
+              if (left <= 0) { clearInterval(skipTimer); skipTimer = null; skipBtn.disabled = false; skipBtn.textContent = "Passer la publicité ›"; }
+              else skipBtn.textContent = "Passer dans " + left + "s";
+            }, 1000);
+            /* Sécurité : si le code pub plante, la vidéo démarre quand même. */
+            setTimeout(function () { if (!preroll.hidden) endPreroll(); }, 30000);
+          },
+          onPlay: function () {
+            hideOverlay();
+            if (!has("playerOverlay")) return;
+            overlayTimer = setTimeout(function () {
+              if (!has("playerOverlay")) return;
+              inject(overlay.querySelector(".ad-body"), slots.playerOverlay);
+              overlay.hidden = false;
+            }, (cfg.overlayDelaySeconds || 8) * 1000);
+          },
+          refresh: function () {
+            refreshHomeSlots();
+            if (premiumActive()) { hideOverlay(); if (preroll && !preroll.hidden) endPreroll(); }
+          },
+          onClose: function () {
+            hideOverlay();
+            if (skipTimer) { clearInterval(skipTimer); skipTimer = null; }
+            if (preroll) preroll.hidden = true;
+            resumeFn = null;
+          }
+        };
       })();
     </script>
   </body>
