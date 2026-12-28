@@ -2880,10 +2880,6 @@
           var h2 = document.createElement("h2");
           h2.textContent = title;
           head.appendChild(h2);
-          var cnt = document.createElement("span");
-          cnt.className = "row-count";
-          cnt.textContent = t("count_videos")(list.length);
-          head.appendChild(cnt);
           if (onSeeAll) {
             var seeAll = document.createElement("button");
             seeAll.type = "button";
@@ -2975,10 +2971,6 @@
           titleSpan.textContent = t("row_originals");
           h2.appendChild(titleSpan);
           head.appendChild(h2);
-          var cnt = document.createElement("span");
-          cnt.className = "row-count";
-          cnt.textContent = t("count_videos")(list.length);
-          head.appendChild(cnt);
           var seeAll = document.createElement("button");
           seeAll.type = "button";
           seeAll.className = "see-all";
@@ -3008,10 +3000,6 @@
           titleSpan.textContent = t("row_series");
           h2.appendChild(titleSpan);
           head.appendChild(h2);
-          var cnt = document.createElement("span");
-          cnt.className = "row-count";
-          cnt.textContent = t("count_videos")(list.length);
-          head.appendChild(cnt);
           band.appendChild(head);
           var note = document.createElement("p");
           note.className = "series-note";
@@ -5112,7 +5100,7 @@
               var chip = document.createElement("button");
               chip.type = "button";
               chip.className = "cat-chip";
-              chip.innerHTML = esc(c) + ' <span class="cc-count">' + n + "</span>";
+              chip.innerHTML = esc(c);
               chip.addEventListener("click", function () { openBrowse("cat:" + c); });
               chips.appendChild(chip);
             });
@@ -5120,7 +5108,7 @@
             return;
           }
           var list = browseListFor(browseMode);
-          document.getElementById("browse-sub").textContent = t("count_videos")(list.length);
+          document.getElementById("browse-sub").textContent = "";
           if (!list.length) {
             state.innerHTML = '<div class="no-result">' + esc(browseMode === "list" ? t("browse_list_empty") : (browseMode === "all" ? t("empty_text") : t("space_empty"))) + "</div>";
             return;
