@@ -1196,6 +1196,117 @@
       .card .thumb { transition: transform .25s ease, box-shadow .25s ease; }
       @media (hover:hover) { .card:hover .thumb { transform: scale(1.04); box-shadow: 0 14px 34px rgba(0,0,0,.55); } }
       .row-head h2 { letter-spacing: .01em; }
+
+      /* ================= GLASSMORPHISM 2026-12-27 — design transparent demandé par Boss ================= */
+      :root{
+        --bg:#070714; --bg-2:rgba(255,255,255,.05); --panel:rgba(255,255,255,.07); --panel-2:rgba(255,255,255,.1);
+        --line:rgba(255,255,255,.16); --ink:#ffffff; --ink-2:#d9d7f2; --ink-3:#a7a5c9;
+        --gold:#ff5fa2; --gold-2:#c9a7ff; --gold-deep:#7b3ff2; --radius:18px;
+      }
+      body{background:
+        radial-gradient(900px 520px at 85% -10%, rgba(123,63,242,.5), transparent 60%),
+        radial-gradient(800px 500px at -10% 22%, rgba(38,90,255,.42), transparent 60%),
+        radial-gradient(700px 480px at 55% 88%, rgba(255,45,150,.24), transparent 62%),
+        linear-gradient(180deg,#0b0b2a 0%,#070714 46%,#120826 100%);
+        background-attachment:fixed; min-height:100vh;}
+      body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.75;
+        background-image:
+          radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent 60%),
+          radial-gradient(1.2px 1.2px at 72% 9%,#cfe0ff,transparent 60%),
+          radial-gradient(1.8px 1.8px at 88% 34%,#fff,transparent 60%),
+          radial-gradient(1.1px 1.1px at 33% 46%,#ffd6ec,transparent 60%),
+          radial-gradient(1.5px 1.5px at 57% 63%,#fff,transparent 60%),
+          radial-gradient(1.2px 1.2px at 8% 78%,#cfe0ff,transparent 60%),
+          radial-gradient(1.7px 1.7px at 93% 82%,#fff,transparent 60%),
+          radial-gradient(1.1px 1.1px at 44% 92%,#e3d6ff,transparent 60%);}
+      main,.spotlight,footer{position:relative;z-index:1;}
+      /* Header : pilule verre flottante */
+      header{top:10px;left:10px;right:10px;border-radius:999px;padding:8px 16px;
+        background:rgba(20,18,52,.46);border:1px solid rgba(255,255,255,.18);
+        backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+        box-shadow:0 14px 40px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.22);}
+      header.solid{background:rgba(16,14,44,.72);border-bottom-color:rgba(255,255,255,.18);}
+      nav.main-nav{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px;}
+      nav.main-nav a{border-radius:999px;color:#e9e7ff;}
+      nav.main-nav a:hover{background:linear-gradient(90deg,#ff2d96,#7b3ff2);color:#fff;}
+      .brand .b-gold,.footer-brand .b-gold{background:linear-gradient(90deg,#ff5fa2,#a06bff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+      .btn{border-radius:999px;}
+      .btn-gold,.btn-play{background:linear-gradient(90deg,#ff2d96,#8b3dff);color:#fff;border:0;box-shadow:0 10px 28px rgba(255,45,150,.35);}
+      .btn-gold:hover,.btn-play:hover{background:linear-gradient(90deg,#ff4dab,#9d5cff);color:#fff;}
+      .btn-ghost,.btn-info{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;
+        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+      .btn-round{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.45);}
+      .icon-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:50%;color:#fff;}
+      .icon-btn.gold{background:linear-gradient(135deg,#ff2d96,#7b3ff2);color:#fff;}
+      .lang-switch{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2);}
+      .lang-switch button.active{background:linear-gradient(90deg,#ff2d96,#7b3ff2);color:#fff;}
+      .search-field input{background:rgba(14,12,40,.72);border-color:rgba(255,255,255,.3);border-radius:999px;}
+      /* Hero cinéma verre */
+      .spotlight{padding-top:calc(var(--header-h) + 34px);}
+      .spot-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:30px;
+        backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+        box-shadow:0 28px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.28);overflow:hidden;}
+      .spot-poster{border-radius:22px;border:1px solid rgba(255,255,255,.28);box-shadow:0 20px 46px rgba(0,0,0,.5);}
+      .spot-label{color:#ffb3d6;}
+      .spot-meta .star{color:#ffd166;}
+      .spot-dot{background:rgba(255,255,255,.28);}
+      .spot-dot.active{background:linear-gradient(90deg,#ff2d96,#8b3dff);}
+      /* Rangées en panneaux verre */
+      .row,.series-band,.originals-band{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
+        border-radius:26px;margin-left:clamp(10px,3vw,40px);margin-right:clamp(10px,3vw,40px);
+        padding-top:18px;padding-bottom:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 44px rgba(0,0,0,.28);}
+      .row-head{padding-left:20px;padding-right:20px;}
+      .row-track{padding-left:20px;padding-right:20px;}
+      .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:8px;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.16);}
+      .card .thumb{border-radius:14px;}
+      .card:hover .thumb,.card:focus-visible .thumb{transform:scale(1.03);box-shadow:0 16px 36px rgba(0,0,0,.5);}
+      .card-info{padding:10px 4px 4px;}
+      .card-info .meta .cat{color:#ffb3d6;}
+      .thumb .top-badge{background:linear-gradient(90deg,#ff2d96,#8b3dff);color:#fff;border-radius:999px;}
+      .thumb .duration{background:rgba(10,8,34,.72);border:1px solid rgba(255,255,255,.2);border-radius:999px;}
+      .thumb .ep-badge{background:rgba(10,8,34,.72);color:#ffd6ec;border-color:rgba(255,95,162,.55);border-radius:999px;}
+      .veil .mini-play{background:linear-gradient(135deg,#ff2d96,#7b3ff2);border-color:rgba(255,255,255,.7);}
+      .cat-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);}
+      .cat-chip:hover{border-color:#ff5fa2;color:#ffd6ec;}
+      .step,.review-form,.review-card,.empty,.no-result{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);
+        border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16);}
+      .review-form input[type="text"],.review-form textarea{background:rgba(12,10,38,.55);border-color:rgba(255,255,255,.22);border-radius:14px;color:#fff;}
+      /* Fiche + lecteur verre */
+      .overlay{background:rgba(5,4,24,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+      .detail-box{background:rgba(24,20,58,.82);border:1px solid rgba(255,255,255,.22);border-radius:28px;
+        backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);}
+      .detail-hero::after{background:linear-gradient(0deg,rgba(24,20,58,.96) 2%,rgba(24,20,58,0) 48%),linear-gradient(180deg,rgba(0,0,0,.3),transparent 30%);}
+      .detail-close,.player-close{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;}
+      .player-overlay{background:rgba(4,3,20,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+      .player-stage{border-radius:24px;border:1px solid rgba(255,255,255,.2);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);}
+      .player-controls{background:rgba(22,18,54,.88);border:0;}
+      .pc-btn{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2);border-radius:999px;}
+      .pc-btn.on{border-color:#ff5fa2;color:#ffd6ec;background:rgba(255,45,150,.18);}
+      .pc-range::-webkit-slider-thumb{background:#ff5fa2;border-color:#fff;box-shadow:0 0 0 1px #ff5fa2;}
+      .player-next-card,.player-resume{background:rgba(26,20,62,.92);border:1px solid rgba(255,95,162,.5);border-radius:20px;}
+      /* Footer verre */
+      footer{background:rgba(255,255,255,.045);border-top:1px solid rgba(255,255,255,.14);margin:56px 10px 14px;border-radius:28px;}
+      .footer-bottom{border-top-color:rgba(255,255,255,.14);}
+      /* Intro galaxie */
+      .intro{background:radial-gradient(800px 500px at 80% 0%,rgba(123,63,242,.55),transparent 60%),radial-gradient(700px 460px at 10% 90%,rgba(38,90,255,.45),transparent 60%),linear-gradient(180deg,#0b0b2a,#070714);}
+      .intro-bar{background:rgba(255,255,255,.16);}
+      .intro-bar i{background:linear-gradient(90deg,#ff2d96,#8b3dff);}
+      /* Téléphone d'abord */
+      @media (max-width:760px){
+        header{top:8px;left:8px;right:8px;padding:7px 12px;}
+        .spotlight{padding-left:10px;padding-right:10px;}
+        .spot-card{border-radius:24px;}
+        .row,.series-band,.originals-band{margin-left:8px;margin-right:8px;border-radius:22px;}
+        .card{width:min(72vw,300px);}
+        footer{margin-bottom:96px;}
+        .bottom-nav{left:10px;right:10px;bottom:10px;border-radius:999px;
+          background:rgba(20,18,52,.62);border:1px solid rgba(255,255,255,.22);
+          backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+          box-shadow:0 18px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.24);}
+        .bottom-nav button{color:#c9c6ee;border-radius:999px;min-height:52px;}
+        .bottom-nav button.active{color:#fff;background:linear-gradient(90deg,rgba(255,45,150,.85),rgba(123,63,242,.85));}
+      }
     </style>
   
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
@@ -3664,6 +3775,7 @@
           exitFsCleanup();
           playerOverlay.classList.remove("open");
           playerOverlay.hidden = true;
+          try { var __sy = window.scrollY; renderRows(); window.scrollTo(0, __sy); } catch (e) {}
           if (!detailOverlay.classList.contains("open")) document.body.style.overflow = "";
           if (playerLastFocus && playerLastFocus.focus) playerLastFocus.focus();
         }
