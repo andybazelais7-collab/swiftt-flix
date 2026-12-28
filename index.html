@@ -1189,6 +1189,13 @@
         .card .thumb, .detail-box { transition: none; animation: none; }
         .card:hover .thumb { transform: none; }
       }
+    
+      /* Refonte Netflix polish (27 déc.) : rangées fluides, cartes cinéma */
+      .row-track { scroll-snap-type: x proximity; scroll-behavior: smooth; }
+      .row-track .card { scroll-snap-align: start; }
+      .card .thumb { transition: transform .25s ease, box-shadow .25s ease; }
+      @media (hover:hover) { .card:hover .thumb { transform: scale(1.04); box-shadow: 0 14px 34px rgba(0,0,0,.55); } }
+      .row-head h2 { letter-spacing: .01em; }
     </style>
   
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
@@ -2076,6 +2083,7 @@
           search_empty_q: "Tapez un titre ou une catégorie pour lancer la recherche.",
           row_trending: "Tendances du jour",
           row_mylist: "Ma Liste",
+          row_continue: "Continuer à regarder",
           row_series: "Séries IA",
           series_note: "Toutes les séries IA, réunies dans leur propre espace — à part des autres vidéos, comme sur Netflix.",
           count_videos: function (n) { return n + (n > 1 ? " vidéos" : " vidéo"); },
@@ -2417,6 +2425,7 @@
           search_empty_q: "Type a title or a category to start searching.",
           row_trending: "Trending today",
           row_mylist: "My List",
+          row_continue: "Continue Watching",
           row_series: "AI Series",
           series_note: "Every AI series, gathered in its own space — kept apart from the other videos, just like on Netflix.",
           count_videos: function (n) { return n + (n > 1 ? " videos" : " video"); },
@@ -2931,6 +2940,12 @@
           /* Pas de rangée « Ma Liste » sur l'accueil : chaque vidéo doit
              apparaître une seule fois, dans sa rangée de catégorie. Ma Liste
              garde sa page dédiée dans la navigation (openBrowse("list")). */
+          /* Continue Watching : vidéos commencées (position sauvegardée). */
+          try {
+            var prog = loadProgress();
+            var contList = VIDEOS.filter(function (v) { return prog[v.source || v.title] > 5; });
+            if (contList.length) rowsBox.appendChild(makeRow(t("row_continue"), contList, null, false));
+          } catch (e) {}
           var originalsList = notSpot(VIDEOS.filter(isOriginalVideo));
           if (originalsList.length) rowsBox.appendChild(makeOriginalsBand(originalsList));
           var seen = [];
@@ -3609,7 +3624,9 @@
               showNextCard();
             });
             vid.addEventListener("click", togglePlay);
+            var retried = false;
             vid.addEventListener("error", function () {
+              if (!retried) { retried = true; try { vid.load(); var rp = vid.play(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {} return; }
               if (!frame.querySelector(".frame-error")) {
                 var e2 = document.createElement("p");
                 e2.className = "frame-error";
