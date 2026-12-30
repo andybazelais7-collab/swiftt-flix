@@ -660,19 +660,19 @@
       .cat-chip .cc-count { font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
 
               /* ================= CENTRE D'AIDE : robot + messages admin ================= */
-        .help-center { pointer-events: auto; background: linear-gradient(160deg, rgba(76,29,149,.34), rgba(11,6,32,.72)); border: 1px solid rgba(167,139,250,.38); border-radius: 22px; padding: 18px; margin-bottom: 26px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 18px 44px rgba(0,0,0,.42); }
+        .help-center { pointer-events: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; background: linear-gradient(160deg, rgba(76,29,149,.34), rgba(11,6,32,.72)); border: 1px solid rgba(167,139,250,.38); border-radius: 22px; padding: 14px; margin-bottom: 0; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 18px 44px rgba(0,0,0,.42); }
         .help-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
         .help-avatar { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #7c3aed, #db2777); border: 1px solid rgba(255,255,255,.35); }
         .help-head h3 { margin: 0; font-size: 19px; font-weight: 900; color: var(--ink); }
         .help-head p { margin: 2px 0 0; color: var(--ink-2); font-size: 13.5px; }
-        .help-msgs { display: flex; flex-direction: column; gap: 9px; max-height: 46vh; overflow-y: auto; padding: 12px 2px; scroll-behavior: smooth; }
+        .help-msgs { display: flex; flex-direction: column; gap: 9px; flex: 1; min-height: 0; overflow-y: auto; padding: 12px 2px; scroll-behavior: smooth; }
         .help-msg { max-width: 86%; padding: 11px 14px; border-radius: 17px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; pointer-events: auto; }
         .help-msg.bot { align-self: flex-start; background: rgba(30,20,64,.82); border: 1px solid rgba(167,139,250,.4); color: var(--ink); border-bottom-left-radius: 6px; }
         .help-msg.user { align-self: flex-end; background: linear-gradient(135deg, #7c3aed, #db2777); color: #fff; border-bottom-right-radius: 6px; }
         .help-msg.admin { align-self: flex-start; background: rgba(217,169,44,.14); border: 1px solid rgba(217,169,44,.65); color: var(--ink); border-bottom-left-radius: 6px; }
         .help-msg .help-meta { display: block; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; opacity: .75; margin-bottom: 4px; }
         .help-msg a { color: #f9a8d4; font-weight: 800; }
-        .help-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+        .help-quick { display: flex; flex-wrap: nowrap; gap: 8px; margin: 8px 0 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; } .help-quick::-webkit-scrollbar { display: none; } .help-quick .help-chip { flex: none; }
         .help-chip { pointer-events: auto; min-height: 44px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(167,139,250,.55); background: rgba(20,14,48,.66); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
         .help-chip:hover, .help-chip:focus-visible { border-color: #f472b6; }
         .help-row { display: flex; gap: 9px; align-items: stretch; }
@@ -697,7 +697,18 @@
         .adm-help-thread { display: flex; flex-direction: column; gap: 9px; margin: 14px 0; }
         .adm-help-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
         .adm-help-actions button { pointer-events: auto; min-height: 48px; }
-        @media (max-width: 640px) { .help-center { padding: 14px; border-radius: 18px; } .help-msg { max-width: 92%; } }
+        .page-overlay.open.help-mode { display: flex; flex-direction: column; overflow: hidden; }
+        .page-overlay.help-mode .page-wrap { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; display: flex; padding: 8px 12px 12px; }
+        .help-online { display: inline-flex; align-items: center; gap: 6px; }
+        .help-online::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.22); }
+        .help-msg .help-time { display: block; text-align: right; font-size: 11px; opacity: .72; margin-top: 4px; }
+        .help-msg.grouped { margin-top: -5px; }
+        .help-typing { display: inline-flex; gap: 5px; align-items: center; padding: 14px 16px; }
+        .help-typing i { width: 7px; height: 7px; border-radius: 50%; background: #c4b5fd; animation: helpBlink 1.2s infinite; }
+        .help-typing i:nth-child(2) { animation-delay: .2s; } .help-typing i:nth-child(3) { animation-delay: .4s; }
+        @keyframes helpBlink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+        .help-form { overflow-y: auto; min-height: 0; }
+        @media (max-width: 640px) { .help-center { padding: 12px; border-radius: 18px; } .help-msg { max-width: 88%; } }
         /* ================= ADMIN ================= */
       .admin-overlay {
         position: fixed; inset: 0; z-index: 150;
@@ -2071,7 +2082,7 @@
             </div>
             <div>
               <h3 data-i18n="help_bot_name">Assistant SWIFTT FLIX</h3>
-              <p data-i18n="help_bot_sub">Réponse immédiate, ou écrivez à l'admin.</p>
+              <p class="help-online" id="help-bot-status" data-i18n="help_bot_sub">En ligne</p>
             </div>
           </div>
           <div class="help-msgs" id="help-msgs" aria-live="polite"></div>
@@ -2845,7 +2856,7 @@
           apk_later: "Plus tard",
           footer_made: "Créé par Andy Swiftt LLC",
           info_help_t: "Centre d'aide",
-          info_help_b: "<p><strong>Comment regarder une vidéo ?</strong></p><p>Touchez une carte du catalogue : la fiche s'ouvre, puis touchez « Regarder ». En gratuit, vous regardez les bandes-annonces et les extraits ; Premium débloque les films et séries complets, sans limite de durée.</p><p><strong>Le lecteur</strong></p><p>Avance et retour de 10 secondes, qualité automatique adaptée à votre connexion, sous-titres quand ils sont disponibles, plein écran — et la lecture reprend automatiquement là où vous l'aviez laissée.</p><p><strong>Ma Liste</strong></p><p>Touchez le bouton + sur une vidéo pour l'ajouter à votre liste, et retrouvez-la dans la rangée « Ma Liste » ou via l'onglet Ma Liste en bas de l'écran.</p><p><strong>Premium</strong></p><p>La page Premium détaille les formules (300 HTG par mois ou 750 HTG pour 3 mois), le paiement par MonCash / Binance ou par carte, et les avantages.</p><p><strong>Application Android</strong></p><p>Téléchargez l'APK gratuit avec le bouton « Télécharger l'app » en bas de page, puis installez-le sur votre téléphone Android.</p><p><strong>Nous contacter</strong></p><p>Écrivez-nous sur WhatsApp : +1 873 597 2113 (preuve de paiement, essai gratuit, activation Premium manuelle après vérification de la preuve).</p>",
+
           info_terms_t: "Conditions",
           info_terms_b: "<p>SWIFTT FLIX est la plateforme de vidéos IA, éditée par ANDY SWIFTT LLC. Toutes les vidéos publiées sont des créations IA originales.</p><p><strong>Lecture.</strong> Le catalogue se parcourt gratuitement, sans compte : l'offre gratuite donne accès aux bandes-annonces et aux extraits. Les films et séries complets, sans limite de durée, sont réservés aux abonnés Premium.</p><p><strong>Premium.</strong> Les formules Premium sont proposées à 300 HTG pour un mois et 750 HTG pour trois mois. Le paiement mobile (MonCash / Binance) est un paiement unique, sans prélèvement automatique ; le renouvellement se fait par un nouveau paiement. L'essai gratuit de 3 jours se demande sur WhatsApp, sans carte et sans renouvellement automatique ; l'activation Premium est manuelle après preuve de paiement.</p><p><strong>Contenu.</strong> Les vidéos restent la propriété de leurs créateurs et se regardent uniquement en streaming sur le site.</p>",
           info_credits_t: "Crédits",
@@ -3199,7 +3210,7 @@
           apk_later: "Later",
           footer_made: "Created by Andy Swiftt LLC",
           info_help_t: "Help center",
-          info_help_b: "<p><strong>How do I watch a video?</strong></p><p>Tap a catalog card: the details open, then tap “Watch”. On the free plan you watch trailers and previews; Premium unlocks the full films and series, with no duration limit.</p><p><strong>The player</strong></p><p>Skip forward or back 10 seconds, automatic quality adapted to your connection, subtitles when available, full screen — and playback automatically resumes where you left off.</p><p><strong>My List</strong></p><p>Tap the + button on any video to add it to your list, and find it in the “My List” row or via the My List tab at the bottom of the screen.</p><p><strong>Premium</strong></p><p>The Premium page details the plans (300 HTG per month or 750 HTG for 3 months), payment by MonCash / Binance or card, and the benefits.</p><p><strong>Android app</strong></p><p>Download the free APK with the “Download the app” button at the bottom of the page, then install it on your Android phone.</p><p><strong>Contact us</strong></p><p>Message us on WhatsApp: +1 873 597 2113 (payment proof, free trial, manual Premium activation after proof verification).</p>",
+
           info_terms_t: "Terms",
           info_terms_b: "<p>SWIFTT FLIX is an AI video platform, published by ANDY SWIFTT LLC. All published videos are original AI creations.</p><p><strong>Watching.</strong> The catalog is free to browse, with no account needed: the free plan covers trailers and previews. Full films and series, with no duration limit, are reserved for Premium subscribers.</p><p><strong>Premium.</strong> Premium plans are 300 HTG for one month and 750 HTG for three months. Mobile payment (MonCash / Binance) is a one-time payment with no automatic charge; renewal happens with a new payment. The 3-day free trial is requested on WhatsApp, with no card and no automatic renewal; Premium activation is manual after payment proof.</p><p><strong>Content.</strong> Videos remain their creators' property and are watched by streaming on the site only.</p>",
           info_credits_t: "Credits",
@@ -3239,12 +3250,13 @@
           dash_delete_blocked: "Supabase refused the deletion: the review is still visible. A DELETE policy is missing — in Supabase: Table Editor → reviews → RLS policies, add a public DELETE policy, then try again here.",
           dash_deleted_ok: "Review deleted."
         },
-        kr: {"doc_title": "SWIFTT FLIX — Videyo IA", "brand_home": "SWIFTT FLIX — Akèy", "nav_label": "Navigasyon", "nav_home": "Akèy", "nav_catalog": "Katalòg", "nav_series": "Seri IA", "nav_mylist": "Lis Mwen", "nav_discover": "Dekouvri", "nav_premium": "Premium", "nav_search": "Chèche", "nav_films": "Film", "nav_series_label": "Seri", "nav_animations": "Animasyon", "nav_categories": "Kategori", "nav_originals": "Orijinal", "header_add": "+ Ajoute yon videyo", "header_add_short": "+ Videyo", "hero_kicker_featured": "An vedèt sou SWIFTT FLIX", "hero_lead": "Tout videyo IA yo, menm kote : seri, film ak kreyasyon orijinal. Peze « play » epi gade — gratis, san kont.", "hero_watch": "Gade", "hero_more": "Plis enfòmasyon", "hero_browse": "Gade katalòg la", "search_ph": "Chèche yon videyo…", "search_title": "Rezilta rechèch", "search_empty_q": "Ekri yon mo pou w chèche nan katalòg la.", "row_trending": "Tandans", "row_mylist": "Lis Mwen", "row_continue": "Kontinye gade", "row_top10": "Top 10", "row_new": "Nouvo", "row_series": "Seri IA", "row_reco": "Rekòmande pou ou", "row_films": "Film", "see_all": "Wè tout", "badge_new": "Nouvo", "empty_title": "Pa gen videyo pou kounya", "similar_title": "Tit ki sanble", "detail_close": "Fèmen fich la", "facts_category": "Kategori", "facts_duration": "Dire", "facts_year": "Ane", "list_add": "Ajoute nan Lis Mwen", "list_remove": "Retire nan Lis Mwen", "footer_tag": "Videyo IA, seri ak film — gade gratis sou telefòn ou.", "footer_nav": "Navigasyon", "footer_rights": "© 2026 SWIFTT FLIX. Tout dwa rezève.", "footer_free": "Gratis", "player_close": "Fèmen lectè a", "player_error": "Videyo sa a pa disponib pou kounya.", "pl_play": "Jwe", "pl_pause": "Poz", "pl_back10": "Retounen 10 segonn", "pl_fwd10": "Avanse 10 segonn", "pl_quality": "Kalite", "pl_quality_auto": "Otomatik", "pl_audio": "Odio", "pl_subs": "Sou-tit", "pl_full": "Plen ekran", "pl_next": "Epizòd apre a", "pl_upnext": "Apre sa", "pl_restart": "Rekòmanse", "untitled": "San tit", "back_aria": "Retounen", "close_aria": "Fèmen", "browse_title": "Katalòg", "browse_films": "Film", "browse_series": "Seri", "browse_anim": "Animasyon", "browse_categories": "Kategori", "categories_hint": "Chwazi yon kategori pou w wè videyo yo.", "space_empty": "Pa gen anyen isit la pou kounya.", "prem_top": "SWIFTT FLIX Premium", "prem_h1": "Videyo IA yo, san limit.", "prem_vip_title": "Ou VIP 👑", "prem_vip_text": "Tout debloke, zewo pub, pa gen anyen pou w peye.", "prem_active_title": "Premium aktif 👑", "prem_active_text": "Tout debloke, zewo pub.", "prem_until": "Aktif jiska", "plan_monthly": "Chak mwa", "per_month": "pa mwa", "plan_quarter": "3 mwa", "for_3months": "pou 3 mwa", "plan_save": "-17%", "method_topup_t": "MonCash, Binance oswa USDT", "method_topup_sub1": "Peman manyèl : voye montan an, apre voye prèv la sou WhatsApp", "method_topup_sub2": "Aktivasyon pa ekip SWIFTT FLIX apre verifikasyon prèv la — pa gen aktivasyon otomatik", "copy_btn": "Kopye", "copied_btn": "Kopye ✓", "prem_check1": "Ou voye montan an pa MonCash oswa Binance nan kowòdone ki parèt yo", "prem_check2": "Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp — kenbe prèv ou jiskaske yo aktive w", "prem_check3": "Yon sèl peman : anyen pa preleve apre", "prem_faq_h": "Kesyon yo poze souvan", "faq4_q": "Kilè Premium mwen an aktive ?", "faq4_a": "Apre nou resevwa prèv la sou WhatsApp, ekip la aktive Premium manyèlman. Kenbe prèv ou jiskaske yo aktive w.", "faq5_q": "Kijan esè gratis 3 jou a mache ?", "faq5_a": "Mande esè gratis 3 jou a sou WhatsApp ak imèl kont ou. Pa gen kat yo mande, anyen pa debite, pa gen renouvèlman otomatik : apre 3 jou kont la retounen Gratis si w pa peye yon fòmil.", "faq6_q": "Kijan pou m anile / pa renouvle ?", "faq6_a": "Pa gen renouvèlman otomatik : tou senpleman pa peye ankò, oswa ekri nou sou WhatsApp. Premium rete aktif jiska fen peryòd ou te peye a.", "pay_newhere": "Ou nouvo isit la ?", "pay_create": "Kreye yon kont", "pay_final_title": "Dènye etap la", "auth_tab_login": "Konekte", "auth_tab_signup": "Kreye kont", "auth_google": "Kontinye ak Google", "auth_or": "oswa", "auth_name_ph": "Non ou", "auth_email_ph": "Imèl ou", "auth_pass_ph": "Modpas", "auth_forgot": "Modpas bliye ?", "auth_login_btn": "Konekte", "auth_signup_btn": "Kreye kont mwen", "prof_plan_free": "Gratis", "prof_plan_vip": "VIP", "prof_premium_btn": "Pase Premium", "prof_logout": "Dekonekte", "footer_browse": "Dekouvri", "footer_account": "Kont", "footer_help": "Èd", "footer_premium": "Pase Premium", "footer_profile": "Pwofil mwen", "footer_login": "Konekte", "footer_help_center": "Sant èd", "footer_terms": "Kondisyon", "footer_privacy": "Konfidansyalite", "footer_credits": "Kredi", "footer_ads": "Piblisite", "footer_app": "Telechaje aplikasyon an", "apk_title": "Aplikasyon SWIFTT FLIX la la !", "apk_text": "Telechaje APK la (394 Ko) epi gade seri w yo an plen ekran.", "apk_btn": "Telechaje APK la", "apk_later": "Pita", "footer_made": "Kreye pa Andy Swiftt LLC", "wa_proof_btn": "Voye prèv mwen sou WhatsApp", "wa_trial_btn": "Mande esè gratis 3 jou mwen an", "review_spam": "Tanpri tann yon minit anvan w pibliye yon lòt avi.", "reviews_h": "Avi vizitè yo", "review_name": "Non ou", "review_name_ph": "Eg. : Marie", "review_rating": "Nòt ou", "review_message": "Avi ou", "review_msg_ph": "Sa w panse de SWIFTT FLIX…", "review_send": "Pibliye avi mwen", "review_sending": "Ap voye…", "review_thanks": "Mèsi pou avi ou !", "review_error": "Tanpri ranpli non ou, avi ou, epi chwazi yon nòt.", "review_none": "Pa gen avi ankò. Se premye a !", "info_help_t": "Sant èd", "info_help_b": "<p><strong>Kijan pou m gade yon videyo ?</strong></p><p>Tape sou yon kat nan katalòg la, apre tape « Gade ». An plen ekran, videyo vètikal yo rete vètikal, videyo orizontal yo vire an peyizaj.</p><p><strong>Premium</strong></p><p>300 HTG pa mwa oswa 750 HTG pou 3 mwa, peman MonCash / Binance. Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp. Pa gen renouvèlman otomatik.</p><p><strong>Aplikasyon Android</strong></p><p>Telechaje APK gratis la ak bouton « Telechaje aplikasyon an » anba paj la.</p><p><strong>Kontakte nou</strong></p><p>WhatsApp : +1 873 597 2113.</p>", "info_terms_t": "Kondisyon", "info_terms_b": "<p>SWIFTT FLIX se platfòm videyo IA ANDY SWIFTT LLC.</p><p><strong>Premium.</strong> 300 HTG pou yon mwa, 750 HTG pou 3 mwa. Peman manyèl MonCash / Binance, yon sèl peman, pa gen renouvèlman otomatik. Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp. Esè gratis 3 jou a mande sou WhatsApp, san kat.</p>", "info_privacy_t": "Politik konfidansyalite", "info_privacy_b": "<p><strong>SWIFTT FLIX</strong> se ANDY SWIFTT LLC ki pibliye l.</p><p><strong>Done nou kolekte.</strong> Si w kreye yon kont : imèl ak non ou. Estatistik vizit ak lekti (paj, videyo, dire, peyi apwoksimatif), avi w pibliye, ak preferans sou aparèy ou (lang, lis, sesyon).</p><p><strong>Piblisite.</strong> Kont gratis yo wè piblisite Adsterra ; Premium zewo pub.</p><p><strong>Peman.</strong> Peman manyèl MonCash / Binance : nou pa wè kat ou ni kòd PIN ou.</p><p><strong>Kontak.</strong> WhatsApp +1 873 597 2113.</p>"}
+        kr: {"doc_title": "SWIFTT FLIX — Videyo IA", "brand_home": "SWIFTT FLIX — Akèy", "nav_label": "Navigasyon", "nav_home": "Akèy", "nav_catalog": "Katalòg", "nav_series": "Seri IA", "nav_mylist": "Lis Mwen", "nav_discover": "Dekouvri", "nav_premium": "Premium", "nav_search": "Chèche", "nav_films": "Film", "nav_series_label": "Seri", "nav_animations": "Animasyon", "nav_categories": "Kategori", "nav_originals": "Orijinal", "header_add": "+ Ajoute yon videyo", "header_add_short": "+ Videyo", "hero_kicker_featured": "An vedèt sou SWIFTT FLIX", "hero_lead": "Tout videyo IA yo, menm kote : seri, film ak kreyasyon orijinal. Peze « play » epi gade — gratis, san kont.", "hero_watch": "Gade", "hero_more": "Plis enfòmasyon", "hero_browse": "Gade katalòg la", "search_ph": "Chèche yon videyo…", "search_title": "Rezilta rechèch", "search_empty_q": "Ekri yon mo pou w chèche nan katalòg la.", "row_trending": "Tandans", "row_mylist": "Lis Mwen", "row_continue": "Kontinye gade", "row_top10": "Top 10", "row_new": "Nouvo", "row_series": "Seri IA", "row_reco": "Rekòmande pou ou", "row_films": "Film", "see_all": "Wè tout", "badge_new": "Nouvo", "empty_title": "Pa gen videyo pou kounya", "similar_title": "Tit ki sanble", "detail_close": "Fèmen fich la", "facts_category": "Kategori", "facts_duration": "Dire", "facts_year": "Ane", "list_add": "Ajoute nan Lis Mwen", "list_remove": "Retire nan Lis Mwen", "footer_tag": "Videyo IA, seri ak film — gade gratis sou telefòn ou.", "footer_nav": "Navigasyon", "footer_rights": "© 2026 SWIFTT FLIX. Tout dwa rezève.", "footer_free": "Gratis", "player_close": "Fèmen lectè a", "player_error": "Videyo sa a pa disponib pou kounya.", "pl_play": "Jwe", "pl_pause": "Poz", "pl_back10": "Retounen 10 segonn", "pl_fwd10": "Avanse 10 segonn", "pl_quality": "Kalite", "pl_quality_auto": "Otomatik", "pl_audio": "Odio", "pl_subs": "Sou-tit", "pl_full": "Plen ekran", "pl_next": "Epizòd apre a", "pl_upnext": "Apre sa", "pl_restart": "Rekòmanse", "untitled": "San tit", "back_aria": "Retounen", "close_aria": "Fèmen", "browse_title": "Katalòg", "browse_films": "Film", "browse_series": "Seri", "browse_anim": "Animasyon", "browse_categories": "Kategori", "categories_hint": "Chwazi yon kategori pou w wè videyo yo.", "space_empty": "Pa gen anyen isit la pou kounya.", "prem_top": "SWIFTT FLIX Premium", "prem_h1": "Videyo IA yo, san limit.", "prem_vip_title": "Ou VIP 👑", "prem_vip_text": "Tout debloke, zewo pub, pa gen anyen pou w peye.", "prem_active_title": "Premium aktif 👑", "prem_active_text": "Tout debloke, zewo pub.", "prem_until": "Aktif jiska", "plan_monthly": "Chak mwa", "per_month": "pa mwa", "plan_quarter": "3 mwa", "for_3months": "pou 3 mwa", "plan_save": "-17%", "method_topup_t": "MonCash, Binance oswa USDT", "method_topup_sub1": "Peman manyèl : voye montan an, apre voye prèv la sou WhatsApp", "method_topup_sub2": "Aktivasyon pa ekip SWIFTT FLIX apre verifikasyon prèv la — pa gen aktivasyon otomatik", "copy_btn": "Kopye", "copied_btn": "Kopye ✓", "prem_check1": "Ou voye montan an pa MonCash oswa Binance nan kowòdone ki parèt yo", "prem_check2": "Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp — kenbe prèv ou jiskaske yo aktive w", "prem_check3": "Yon sèl peman : anyen pa preleve apre", "prem_faq_h": "Kesyon yo poze souvan", "faq4_q": "Kilè Premium mwen an aktive ?", "faq4_a": "Apre nou resevwa prèv la sou WhatsApp, ekip la aktive Premium manyèlman. Kenbe prèv ou jiskaske yo aktive w.", "faq5_q": "Kijan esè gratis 3 jou a mache ?", "faq5_a": "Mande esè gratis 3 jou a sou WhatsApp ak imèl kont ou. Pa gen kat yo mande, anyen pa debite, pa gen renouvèlman otomatik : apre 3 jou kont la retounen Gratis si w pa peye yon fòmil.", "faq6_q": "Kijan pou m anile / pa renouvle ?", "faq6_a": "Pa gen renouvèlman otomatik : tou senpleman pa peye ankò, oswa ekri nou sou WhatsApp. Premium rete aktif jiska fen peryòd ou te peye a.", "pay_newhere": "Ou nouvo isit la ?", "pay_create": "Kreye yon kont", "pay_final_title": "Dènye etap la", "auth_tab_login": "Konekte", "auth_tab_signup": "Kreye kont", "auth_google": "Kontinye ak Google", "auth_or": "oswa", "auth_name_ph": "Non ou", "auth_email_ph": "Imèl ou", "auth_pass_ph": "Modpas", "auth_forgot": "Modpas bliye ?", "auth_login_btn": "Konekte", "auth_signup_btn": "Kreye kont mwen", "prof_plan_free": "Gratis", "prof_plan_vip": "VIP", "prof_premium_btn": "Pase Premium", "prof_logout": "Dekonekte", "footer_browse": "Dekouvri", "footer_account": "Kont", "footer_help": "Èd", "footer_premium": "Pase Premium", "footer_profile": "Pwofil mwen", "footer_login": "Konekte", "footer_help_center": "Sant èd", "footer_terms": "Kondisyon", "footer_privacy": "Konfidansyalite", "footer_credits": "Kredi", "footer_ads": "Piblisite", "footer_app": "Telechaje aplikasyon an", "apk_title": "Aplikasyon SWIFTT FLIX la la !", "apk_text": "Telechaje APK la (394 Ko) epi gade seri w yo an plen ekran.", "apk_btn": "Telechaje APK la", "apk_later": "Pita", "footer_made": "Kreye pa Andy Swiftt LLC", "wa_proof_btn": "Voye prèv mwen sou WhatsApp", "wa_trial_btn": "Mande esè gratis 3 jou mwen an", "review_spam": "Tanpri tann yon minit anvan w pibliye yon lòt avi.", "reviews_h": "Avi vizitè yo", "review_name": "Non ou", "review_name_ph": "Eg. : Marie", "review_rating": "Nòt ou", "review_message": "Avi ou", "review_msg_ph": "Sa w panse de SWIFTT FLIX…", "review_send": "Pibliye avi mwen", "review_sending": "Ap voye…", "review_thanks": "Mèsi pou avi ou !", "review_error": "Tanpri ranpli non ou, avi ou, epi chwazi yon nòt.", "review_none": "Pa gen avi ankò. Se premye a !", "info_help_t": "Sant èd",
+ "info_terms_t": "Kondisyon", "info_terms_b": "<p>SWIFTT FLIX se platfòm videyo IA ANDY SWIFTT LLC.</p><p><strong>Premium.</strong> 300 HTG pou yon mwa, 750 HTG pou 3 mwa. Peman manyèl MonCash / Binance, yon sèl peman, pa gen renouvèlman otomatik. Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp. Esè gratis 3 jou a mande sou WhatsApp, san kat.</p>", "info_privacy_t": "Politik konfidansyalite", "info_privacy_b": "<p><strong>SWIFTT FLIX</strong> se ANDY SWIFTT LLC ki pibliye l.</p><p><strong>Done nou kolekte.</strong> Si w kreye yon kont : imèl ak non ou. Estatistik vizit ak lekti (paj, videyo, dire, peyi apwoksimatif), avi w pibliye, ak preferans sou aparèy ou (lang, lis, sesyon).</p><p><strong>Piblisite.</strong> Kont gratis yo wè piblisite Adsterra ; Premium zewo pub.</p><p><strong>Peman.</strong> Peman manyèl MonCash / Binance : nou pa wè kat ou ni kòd PIN ou.</p><p><strong>Kontak.</strong> WhatsApp +1 873 597 2113.</p>"}
       };
 
             /* Centre d'aide : robot + messages admin (textes FR / EN / KR) */
       Object.assign(I18N.fr, {
-        help_bot_name: "Assistant SWIFTT FLIX", help_bot_sub: "Réponse immédiate, ou écrivez à l'admin.",
+        help_bot_name: "Assistant SWIFTT FLIX", help_bot_sub: "En ligne", help_typing: "Assistant écrit…",
         help_input_ph: "Écrivez votre question…", help_send: "Envoyer", help_talk_admin: "Parler à l'admin",
         help_name: "Votre nom", help_email: "Votre e-mail", help_message: "Message pour l'admin",
         help_message_ph: "Expliquez votre problème…", help_form_send: "Envoyer à l'admin",
@@ -3281,7 +3293,7 @@
         adm_help_reply_fail: "La réponse n'a pas pu partir. Réessayez."
       });
       Object.assign(I18N.en, {
-        help_bot_name: "SWIFTT FLIX Assistant", help_bot_sub: "Instant answer, or write to the admin.",
+        help_bot_name: "SWIFTT FLIX Assistant", help_bot_sub: "Online", help_typing: "Assistant is typing…",
         help_input_ph: "Write your question…", help_send: "Send", help_talk_admin: "Talk to the admin",
         help_name: "Your name", help_email: "Your email", help_message: "Message for the admin",
         help_message_ph: "Explain your problem…", help_form_send: "Send to the admin",
@@ -3318,7 +3330,7 @@
         adm_help_reply_fail: "The reply could not be sent. Try again."
       });
       Object.assign(I18N.kr, {
-        help_bot_name: "Asistan SWIFTT FLIX", help_bot_sub: "Repons touswit, oswa ekri admin la.",
+        help_bot_name: "Asistan SWIFTT FLIX", help_bot_sub: "An liy", help_typing: "Asistan an ap ekri…",
         help_input_ph: "Ekri kesyon w la…", help_send: "Voye", help_talk_admin: "Pale ak admin",
         help_name: "Non w", help_email: "Imèl ou", help_message: "Mesaj pou admin la",
         help_message_ph: "Eksplike pwoblèm ou a…", help_form_send: "Voye bay admin la",
@@ -5568,7 +5580,9 @@
         function openPremium() { syncPremiumPage(); updatePayBar(); openPage(premiumOverlay); }
         function openInfo(titleText, bodyHTML) {
           document.getElementById("info-title").textContent = titleText;
-          document.getElementById("info-body").innerHTML = bodyHTML;
+          var ib = document.getElementById("info-body");
+          ib.innerHTML = bodyHTML; ib.hidden = false;
+          infoOverlay.classList.remove("help-mode");
           hideHelpCenter();
           openPage(infoOverlay);
         }
@@ -6104,8 +6118,8 @@
           if ((el = e.target.closest(".info-open"))) {
             e.preventDefault();
             var k = el.getAttribute("data-info");
-            openInfo(t("info_" + k + "_t"), t("info_" + k + "_b"));
-            if (k === "help") openHelpCenter();
+            if (k === "help") { document.getElementById("info-title").textContent = t("info_help_t"); var ib2 = document.getElementById("info-body"); ib2.innerHTML = ""; ib2.hidden = true; infoOverlay.classList.add("help-mode"); openPage(infoOverlay); openHelpCenter(); }
+            else { openInfo(t("info_" + k + "_t"), t("info_" + k + "_b")); }
             return;
           }
           if (e.target.closest('a[href="#top"], a[href="#catalogue"], a[href="#series-ia"]')) closeBrowse();
@@ -6166,10 +6180,12 @@
           if (!box) return;
           var div = document.createElement("div");
           div.className = "help-msg " + who;
-          if (who === "admin" || who === "user") {
+          var last = box.lastElementChild;
+          if (last && last.classList && last.classList.contains("help-msg") && last.classList.contains(who)) div.classList.add("grouped");
+          if (who === "admin") {
             var meta = document.createElement("span");
             meta.className = "help-meta";
-            meta.textContent = who === "admin" ? t("help_admin_label") : t("help_you_label");
+            meta.textContent = t("help_admin_label");
             div.appendChild(meta);
           }
           div.appendChild(document.createTextNode(text));
@@ -6180,8 +6196,34 @@
             a.setAttribute("download", "swiftt-flix.apk");
             div.appendChild(a);
           }
+          var time = document.createElement("span");
+          time.className = "help-time";
+          var now = new Date();
+          time.textContent = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2) + (who === "user" ? " ✓✓" : "");
+          div.appendChild(time);
           box.appendChild(div);
           box.scrollTop = box.scrollHeight;
+        }
+        var helpTypingEl = null;
+        function helpTyping(show) {
+          var box = document.getElementById("help-msgs");
+          var status = document.getElementById("help-bot-status");
+          if (status) status.textContent = show ? t("help_typing") : t("help_bot_sub");
+          if (!box) return;
+          if (show && !helpTypingEl) {
+            helpTypingEl = document.createElement("div");
+            helpTypingEl.className = "help-msg bot help-typing";
+            helpTypingEl.setAttribute("aria-label", t("help_typing"));
+            helpTypingEl.innerHTML = "<i></i><i></i><i></i>";
+            box.appendChild(helpTypingEl);
+            box.scrollTop = box.scrollHeight;
+          } else if (!show && helpTypingEl) {
+            helpTypingEl.remove(); helpTypingEl = null;
+          }
+        }
+        function helpBotDelayed(topic, userText) {
+          helpTyping(true);
+          setTimeout(function () { helpTyping(false); helpBotReply(topic, userText); }, 2000);
         }
         function helpBotReply(topic, userText) {
           if (!topic) { helpAutoEscalate(userText || ""); return; }
@@ -6197,7 +6239,7 @@
             b.type = "button"; b.className = "help-chip"; b.textContent = t(topic.q);
             b.addEventListener("click", function () {
               helpAddMsg(t(topic.q), "user");
-              setTimeout(function () { helpBotReply(topic); }, 250);
+              helpBotDelayed(topic);
             });
             quick.appendChild(b);
           });
@@ -6238,8 +6280,10 @@
           });
         }
         function helpAutoEscalate(userText) {
+          var started = Date.now();
+          helpTyping(true);
           var now = Date.now();
-          if (!userText || now - helpLastSent < 10000) { helpAddMsg(t("help_tech_problem"), "bot"); return; }
+          if (!userText || now - helpLastSent < 10000) { setTimeout(function () { helpTyping(false); helpAddMsg(t("help_tech_problem"), "bot"); }, Math.max(0, 2000 - (Date.now() - started))); return; }
           helpLastSent = now;
           var nameEl = document.getElementById("help-name");
           var emailEl = document.getElementById("help-email");
@@ -6255,10 +6299,10 @@
             return r.json().catch(function () { return []; });
           }).then(function (rows) {
             if (rows && rows[0] && rows[0].id) helpShownIds[rows[0].id] = 1;
-            helpAddMsg(t("help_wait_owner"), "bot");
+            setTimeout(function () { helpTyping(false); helpAddMsg(t("help_wait_owner"), "bot"); }, Math.max(0, 2000 - (Date.now() - started)));
           }).catch(function () {
             helpLastSent = 0;
-            helpAddMsg(t("help_tech_problem"), "bot");
+            setTimeout(function () { helpTyping(false); helpAddMsg(t("help_tech_problem"), "bot"); }, Math.max(0, 2000 - (Date.now() - started)));
           });
         }
         function openHelpCenter() {
@@ -6267,7 +6311,7 @@
           c.hidden = false;
           renderHelpChrome();
           helpPrefill();
-          if (!helpGreeted) { helpGreeted = true; helpAddMsg(t("help_greet"), "bot"); }
+          if (!helpGreeted) { helpGreeted = true; helpTyping(true); setTimeout(function () { helpTyping(false); helpAddMsg(t("help_greet"), "bot"); }, 1200); }
           helpFetchReplies(false);
           if (helpPollTimer) clearInterval(helpPollTimer);
           helpPollTimer = setInterval(function () {
@@ -6328,7 +6372,7 @@
             input.value = "";
             helpAddMsg(text, "user");
             var topic = helpBotTopic(text);
-            setTimeout(function () { helpBotReply(topic, text); }, 300);
+            helpBotDelayed(topic, text);
           }
           sendBtn.addEventListener("click", ask);
           input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ask(); } });
