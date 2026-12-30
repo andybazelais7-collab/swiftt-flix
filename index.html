@@ -705,6 +705,34 @@
       .stat-card .stat-label { color: var(--ink-2); font-size: 13.5px; font-weight: 700; margin-top: 6px; }
       .stat-card .stat-value { font-size: 16.5px; font-weight: 800; line-height: 1.3; margin-top: 2px; }
       .admin-h3 { font-size: 18px; font-weight: 800; margin: 26px 0 12px; }
+      /* Admin 2026-12-29 : analytics, filtres, pagination, groupes paramètres */
+      .admin-overlay .stat-note { color: var(--ink-3); font-size: 12px; font-weight: 700; margin-top: 4px; }
+      .adm-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 8px; }
+      .adm-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
+      .adm-card h3 { margin: 0 0 12px; font-size: 15.5px; font-weight: 800; }
+      .adm-bars { display: grid; gap: 8px; }
+      .adm-bar-row { display: grid; grid-template-columns: minmax(64px, 110px) 1fr 44px; gap: 10px; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+      .adm-bar-row .adm-bar-lab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .adm-bar-track { height: 10px; border-radius: 99px; background: rgba(255,255,255,0.07); overflow: hidden; }
+      .adm-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #7c5cff, #b18cff); min-width: 2px; }
+      .adm-bar-row .adm-bar-n { text-align: right; color: var(--ink); }
+      .adm-filter-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+      .adm-filter-row .admin-search { flex: 1 1 200px; margin-bottom: 0; }
+      .adm-filter-row select { flex: 0 1 200px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); padding: 11px 13px; font-size: 15px; min-height: 48px; }
+      .adm-pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
+      .adm-pager .adm-page-info { color: var(--ink-2); font-size: 13.5px; font-weight: 700; text-align: center; }
+      .adm-pager button { min-height: 44px; }
+      .adm-pager button:disabled { opacity: 0.4; cursor: default; }
+      .set-group { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+      .set-group > h3 { margin: 0 0 12px; font-size: 15.5px; font-weight: 800; }
+      .set-group .admin-note { margin-bottom: 0; }
+      @media (max-width: 640px) {
+        .admin-overlay .stat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .admin-overlay .stat-card { padding: 14px; border-radius: 14px; }
+        .admin-overlay .stat-card .stat-num { font-size: 32px; }
+        .adm-grid2 { grid-template-columns: 1fr; }
+        .adm-filter-row select { flex: 1 1 100%; }
+      }
 
       /* Liste admin */
       .admin-search { margin-bottom: 16px; }
@@ -2038,6 +2066,8 @@
                   <div class="stat-card"><div class="stat-num" id="stat-cats">0</div><div class="stat-label" data-i18n="admin_stat_cats">Catégories</div></div>
                   <div class="stat-card"><div class="stat-num" id="stat-yt">0</div><div class="stat-label" data-i18n="admin_stat_yt">Vidéos en ligne</div></div>
                   <div class="stat-card"><div class="stat-num" id="stat-files">0</div><div class="stat-label" data-i18n="admin_stat_files">Fichiers MP4</div></div>
+                  <div class="stat-card"><div class="stat-num">—</div><div class="stat-label" data-i18n="admin_stat_users">Utilisateurs</div><div class="stat-note" data-i18n="admin_not_tracked">Non suivi en base</div></div>
+                  <div class="stat-card"><div class="stat-num">—</div><div class="stat-label" data-i18n="admin_stat_premium">Abonnés Premium</div><div class="stat-note" data-i18n="admin_not_tracked">Non suivi en base</div></div>
                 </div>
                 <div class="stat-card" style="margin-bottom:8px;">
                   <div class="stat-label" data-i18n="admin_featured" style="margin-top:0;">À la une</div>
@@ -2053,9 +2083,16 @@
                   <div class="stat-card"><div class="stat-num" id="dash-views-total">—</div><div class="stat-label" data-i18n="dash_views_total">Lectures de vidéos</div></div>
                   <div class="stat-card"><div class="stat-num" id="dash-watch-total">—</div><div class="stat-label" data-i18n="dash_watch_total">Temps total regardé</div></div>
                 </div>
+                <h3 class="admin-h3" data-i18n="dash_analytics_h">Analytics</h3>
+                <div class="adm-grid2">
+                  <div class="adm-card"><h3 data-i18n="dash_evolution_h">Évolution des lectures — 14 jours</h3><div class="adm-bars" id="dash-evolution"></div></div>
+                  <div class="adm-card"><h3 data-i18n="dash_activity_h">Activité des visiteurs — 14 jours</h3><div class="adm-bars" id="dash-activity"></div></div>
+                  <div class="adm-card"><h3 data-i18n="dash_catdist_h">Répartition des catégories</h3><div class="adm-bars" id="dash-catdist"></div></div>
+                  <div class="adm-card"><h3 data-i18n="dash_premium_h">Abonnements Premium</h3><div class="admin-empty" data-i18n="dash_premium_note">Non suivi en base : les abonnements Premium sont activés manuellement via WhatsApp (MonCash / Binance). Aucun compteur automatique pour le moment.</div></div>
+                </div>
                 <h3 class="admin-h3" data-i18n="dash_countries_h">Pays des visiteurs — top 5</h3>
                 <div class="admin-list" id="dash-countries"></div>
-                <h3 class="admin-h3" data-i18n="dash_byvideo_h">Par vidéo</h3>
+                <h3 class="admin-h3" data-i18n="dash_byvideo_h">Contenus les plus regardés</h3>
                 <div id="dash-byvideo"></div>
                 <h3 class="admin-h3" data-i18n="dash_reviews_h">Avis des visiteurs</h3>
                 <p class="admin-error" id="dash-reviews-status" hidden></p>
@@ -2068,11 +2105,19 @@
               <section data-apane="list" hidden>
                 <h2 data-i18n="admin_tab_list">Vidéos</h2>
                 <p class="admin-sub" data-i18n="admin_list_sub">Toutes les vidéos du catalogue. Touchez « Supprimer » sur une vidéo pour la retirer définitivement du site — la fiche et le fichier Supabase sont effacés.</p>
-                <div class="admin-search">
-                  <input type="search" id="admin-search" data-i18n-ph="admin_search_ph" data-i18n-aria="admin_search_ph" placeholder="Rechercher dans le catalogue…" aria-label="Rechercher dans le catalogue" />
+                <div class="adm-filter-row">
+                  <div class="admin-search">
+                    <input type="search" id="admin-search" data-i18n-ph="admin_search_ph" data-i18n-aria="admin_search_ph" placeholder="Rechercher dans le catalogue…" aria-label="Rechercher dans le catalogue" />
+                  </div>
+                  <select id="admin-cat-filter" data-i18n-aria="admin_cat_filter" aria-label="Filtrer par catégorie"></select>
                 </div>
                 <p class="admin-error" id="admin-list-status" hidden></p>
                 <div class="admin-list" id="admin-list"></div>
+                <div class="adm-pager" id="admin-pager">
+                  <button class="btn btn-ghost btn-small" type="button" id="admin-page-prev" data-i18n="admin_page_prev">Précédent</button>
+                  <span class="adm-page-info" id="admin-page-info"></span>
+                  <button class="btn btn-ghost btn-small" type="button" id="admin-page-next" data-i18n="admin_page_next">Suivant</button>
+                </div>
               </section>
 
               <section data-apane="add" hidden>
@@ -2141,15 +2186,32 @@
               <section data-apane="settings" hidden>
                 <h2 data-i18n="admin_tab_settings">Paramètres</h2>
                 <p class="admin-sub" data-i18n="settings_sub">Réglages du site et du compte propriétaire.</p>
-                <h3 class="admin-h3" data-i18n="settings_owner_h">Compte propriétaire</h3>
-                <div class="admin-note" id="settings-owner" style="margin-bottom:8px;"></div>
-                <h3 class="admin-h3" data-i18n="settings_lang_h">Langue de l'interface</h3>
-                <div class="lang-switch" role="group" aria-label="Langue / Language">
-                  <button type="button" data-setlang="fr">FR</button>
-                  <button type="button" data-setlang="en">EN</button>
+                <div class="set-group">
+                  <h3 data-i18n="settings_general_h">Paramètres généraux</h3>
+                  <div class="admin-note"><strong>SWIFTT FLIX</strong> — <span data-i18n="settings_platform_info">Plateforme de vidéos IA, propriété de ANDY SWIFTT LLC.</span><br>flix.andyswiftt.online</div>
                 </div>
-                <h3 class="admin-h3" data-i18n="settings_supa_h">Connexion Supabase</h3>
-                <div class="admin-note" id="settings-supa" style="margin-bottom:8px;"></div>
+                <div class="set-group">
+                  <h3 data-i18n="settings_display_h">Préférences d'affichage</h3>
+                  <p class="admin-sub" style="margin-bottom:10px;" data-i18n="settings_lang_h">Langue de l'interface</p>
+                  <div class="lang-switch" role="group" aria-label="Langue / Language">
+                    <button type="button" data-setlang="fr">FR</button>
+                    <button type="button" data-setlang="en">EN</button>
+                  </div>
+                </div>
+                <div class="set-group">
+                  <h3 data-i18n="settings_admin_h">Gestion administrative et sécurité</h3>
+                  <p class="admin-sub" style="margin-bottom:10px;" data-i18n="settings_owner_h">Compte propriétaire</p>
+                  <div class="admin-note" id="settings-owner"></div>
+                </div>
+                <div class="set-group">
+                  <h3 data-i18n="settings_notif_h">Notifications</h3>
+                  <div class="admin-note" data-i18n="settings_notif_note">Aucune notification administrateur n'est configurée pour le moment.</div>
+                </div>
+                <div class="set-group">
+                  <h3 data-i18n="settings_tech_h">Configuration technique</h3>
+                  <p class="admin-sub" style="margin-bottom:10px;" data-i18n="settings_supa_h">Connexion Supabase</p>
+                  <div class="admin-note" id="settings-supa"></div>
+                </div>
               </section>
             </div>
           </div>
@@ -2695,14 +2757,14 @@
           review_waiting: "Les avis ne sont pas encore disponibles.",
           review_star: function (n) { return "Note : " + n + " étoile" + (n > 1 ? "s" : "") + " sur 5"; },
           country_unknown: "Pays inconnu",
-          dash_traffic_h: "Trafic et audience",
+          dash_traffic_h: "Trafic et audience", dash_analytics_h: "Analytics", dash_evolution_h: "Évolution des lectures — 14 jours", dash_activity_h: "Activité des visiteurs — 14 jours", dash_catdist_h: "Répartition des catégories", dash_premium_h: "Abonnements Premium", dash_premium_note: "Non suivi en base : les abonnements Premium sont activés manuellement via WhatsApp (MonCash / Binance). Aucun compteur automatique pour le moment.", admin_stat_users: "Utilisateurs", admin_stat_premium: "Abonnés Premium", admin_not_tracked: "Non suivi en base", admin_cat_filter: "Filtrer par catégorie", admin_all_cats: "Toutes les catégories", admin_page_prev: "Précédent", admin_page_next: "Suivant", admin_page_info: "Page {p} / {n} — {t} vidéo(s)", settings_general_h: "Paramètres généraux", settings_platform_info: "Plateforme de vidéos IA, propriété de ANDY SWIFTT LLC.", settings_display_h: "Préférences d'affichage", settings_admin_h: "Gestion administrative et sécurité", settings_notif_h: "Notifications", settings_notif_note: "Aucune notification administrateur n'est configurée pour le moment.", settings_tech_h: "Configuration technique", 
           dash_visits_today: "Visites aujourd'hui",
           dash_visits_7: "Visites — 7 jours",
           dash_visits_30: "Visites — 30 jours",
           dash_views_total: "Lectures de vidéos",
           dash_watch_total: "Temps total regardé",
           dash_countries_h: "Pays des visiteurs — top 5",
-          dash_byvideo_h: "Par vidéo",
+          dash_byvideo_h: "Contenus les plus regardés",
           dash_reviews_h: "Avis des visiteurs",
           dash_col_video: "Vidéo",
           dash_col_views: "Lectures",
@@ -3049,14 +3111,14 @@
           review_waiting: "Reviews are not available yet.",
           review_star: function (n) { return "Rating: " + n + " star" + (n > 1 ? "s" : "") + " out of 5"; },
           country_unknown: "Unknown country",
-          dash_traffic_h: "Traffic & audience",
+          dash_traffic_h: "Traffic & audience", dash_analytics_h: "Analytics", dash_evolution_h: "Plays over time — 14 days", dash_activity_h: "Visitor activity — 14 days", dash_catdist_h: "Category distribution", dash_premium_h: "Premium subscriptions", dash_premium_note: "Not tracked in the database: Premium subscriptions are activated manually via WhatsApp (MonCash / Binance). No automatic counter yet.", admin_stat_users: "Users", admin_stat_premium: "Premium subscribers", admin_not_tracked: "Not tracked in database", admin_cat_filter: "Filter by category", admin_all_cats: "All categories", admin_page_prev: "Previous", admin_page_next: "Next", admin_page_info: "Page {p} / {n} — {t} video(s)", settings_general_h: "General settings", settings_platform_info: "AI video platform, owned by ANDY SWIFTT LLC.", settings_display_h: "Display preferences", settings_admin_h: "Admin management & security", settings_notif_h: "Notifications", settings_notif_note: "No admin notifications are configured yet.", settings_tech_h: "Technical configuration", 
           dash_visits_today: "Visits today",
           dash_visits_7: "Visits — 7 days",
           dash_visits_30: "Visits — 30 days",
           dash_views_total: "Video plays",
           dash_watch_total: "Total time watched",
           dash_countries_h: "Visitor countries — top 5",
-          dash_byvideo_h: "Per video",
+          dash_byvideo_h: "Most-watched content",
           dash_reviews_h: "Visitor reviews",
           dash_col_video: "Video",
           dash_col_views: "Plays",
@@ -4476,6 +4538,37 @@
             setDashStatus(t("dash_delete_blocked"), true);
           });
         }
+        function admBars(el, rows) {
+          if (!el) return;
+          el.innerHTML = "";
+          if (!rows || !rows.length || !rows.some(function (r) { return r.n > 0; })) {
+            el.innerHTML = '<div class="admin-empty">' + esc(t("dash_no_data")) + "</div>";
+            return;
+          }
+          var max = Math.max.apply(null, rows.map(function (r) { return r.n; }));
+          rows.forEach(function (r) {
+            var row = document.createElement("div");
+            row.className = "adm-bar-row";
+            var pct = max ? Math.round((r.n / max) * 100) : 0;
+            row.innerHTML = '<span class="adm-bar-lab">' + esc(r.label) + '</span><span class="adm-bar-track"><span class="adm-bar-fill" style="display:block;width:' + pct + '%"></span></span><span class="adm-bar-n">' + r.n + "</span>";
+            el.appendChild(row);
+          });
+        }
+        function admDaily(rows, days) {
+          var out = [];
+          var today = new Date(); today.setHours(0, 0, 0, 0);
+          for (var i = days - 1; i >= 0; i--) {
+            var d = new Date(today.getTime() - i * 864e5);
+            out.push({ key: d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(), label: d.getDate() + "/" + (d.getMonth() + 1), n: 0 });
+          }
+          (rows || []).forEach(function (r) {
+            var ts = new Date(r.created_at);
+            if (isNaN(ts.getTime())) return;
+            var k = ts.getFullYear() + "-" + ts.getMonth() + "-" + ts.getDate();
+            out.forEach(function (o) { if (o.key === k) o.n++; });
+          });
+          return out;
+        }
         function renderDashboard() {
           var status = document.getElementById("dash-status");
           var countriesBox = document.getElementById("dash-countries");
@@ -4493,9 +4586,13 @@
               numIds.forEach(function (id) { document.getElementById(id).textContent = "—"; });
               countriesBox.innerHTML = '<div class="admin-empty">' + esc(t("dash_no_data")) + "</div>";
               byVideoBox.innerHTML = '<div class="admin-empty">' + esc(t("dash_no_data")) + "</div>";
+              admBars(document.getElementById("dash-evolution"), []);
+              admBars(document.getElementById("dash-activity"), []);
               return;
             }
             status.textContent = "";
+            admBars(document.getElementById("dash-activity"), visitsRes.ok ? admDaily(visitsRes.rows, 14) : []);
+            admBars(document.getElementById("dash-evolution"), viewsRes.ok ? admDaily(viewsRes.rows, 14) : []);
             var now = Date.now();
             var startToday = new Date(); startToday.setHours(0, 0, 0, 0);
             if (visitsRes.ok) {
@@ -4572,6 +4669,9 @@
         var editingVideo = null;
         var pendingDelete = null;
         var adminQuery = "";
+        var adminCatFilter = "";
+        var adminPage = 1;
+        var ADMIN_PAGE_SIZE = 20;
 
         /* Accès Admin réservé aux comptes propriétaires : sessionUser.owner est
            vrai seulement pour les 3 Gmail du propriétaire (voir OWNER_EMAILS).
@@ -4772,6 +4872,11 @@
           document.getElementById("stat-yt").textContent = yt;
           document.getElementById("stat-files").textContent = files;
           document.getElementById("stat-featured").textContent = feat ? (feat.title || t("untitled")) : "—";
+          var catCount = {};
+          VIDEOS.forEach(function (v) { var c = catOf(v); if (c) catCount[c] = (catCount[c] || 0) + 1; });
+          admBars(document.getElementById("dash-catdist"),
+            Object.keys(catCount).map(function (k) { return { label: k, n: catCount[k] }; })
+              .sort(function (a, b) { return b.n - a.n; }));
           var recent = document.getElementById("admin-recent");
           recent.innerHTML = "";
           if (!VIDEOS.length) {
@@ -4781,18 +4886,51 @@
           VIDEOS.slice(-5).reverse().forEach(function (v) { recent.appendChild(makeAdminItem(v, false)); });
         }
 
+        function syncAdminCatFilter() {
+          var sel = document.getElementById("admin-cat-filter");
+          if (!sel) return;
+          var cats = [];
+          VIDEOS.forEach(function (v) { var c = catOf(v); if (c && cats.indexOf(c) === -1) cats.push(c); });
+          cats.sort();
+          var cur = adminCatFilter;
+          sel.innerHTML = "";
+          var all = document.createElement("option");
+          all.value = "";
+          all.textContent = t("admin_all_cats");
+          sel.appendChild(all);
+          cats.forEach(function (c) {
+            var o = document.createElement("option");
+            o.value = c;
+            o.textContent = c;
+            sel.appendChild(o);
+          });
+          sel.value = cats.indexOf(cur) !== -1 ? cur : "";
+          adminCatFilter = sel.value;
+        }
         function renderAdminList() {
           var box = document.getElementById("admin-list");
           box.innerHTML = "";
+          syncAdminCatFilter();
           var q = adminQuery.trim().toLowerCase();
           var list = VIDEOS.filter(function (v) {
+            if (adminCatFilter && catOf(v) !== adminCatFilter) return false;
             return !q || (v.title || "").toLowerCase().indexOf(q) !== -1 || (v.category || "").toLowerCase().indexOf(q) !== -1;
           });
+          var pages = Math.max(1, Math.ceil(list.length / ADMIN_PAGE_SIZE));
+          if (adminPage > pages) adminPage = pages;
+          if (adminPage < 1) adminPage = 1;
+          var info = document.getElementById("admin-page-info");
+          if (info) info.textContent = t("admin_page_info").replace("{p}", adminPage).replace("{n}", pages).replace("{t}", list.length);
+          var prev = document.getElementById("admin-page-prev");
+          var next = document.getElementById("admin-page-next");
+          if (prev) prev.disabled = adminPage <= 1;
+          if (next) next.disabled = adminPage >= pages;
           if (!list.length) {
             box.innerHTML = '<div class="admin-empty">' + esc(t("admin_none")) + "</div>";
             return;
           }
-          list.forEach(function (v) { box.appendChild(makeAdminItem(v, true)); });
+          list.slice((adminPage - 1) * ADMIN_PAGE_SIZE, adminPage * ADMIN_PAGE_SIZE)
+            .forEach(function (v) { box.appendChild(makeAdminItem(v, true)); });
         }
 
         function renderSettings() {
@@ -5077,10 +5215,10 @@
           });
         });
 
-        document.getElementById("admin-search").addEventListener("input", function () {
-          adminQuery = this.value;
-          renderAdminList();
-        });
+        document.getElementById("admin-search").addEventListener("input", function () { adminQuery = this.value; adminPage = 1; renderAdminList(); });
+        document.getElementById("admin-cat-filter").addEventListener("change", function () { adminCatFilter = this.value; adminPage = 1; renderAdminList(); });
+        document.getElementById("admin-page-prev").addEventListener("click", function () { if (adminPage > 1) { adminPage--; renderAdminList(); } });
+        document.getElementById("admin-page-next").addEventListener("click", function () { adminPage++; renderAdminList(); });
 
         /* Export */
         function videoCode(v) {
