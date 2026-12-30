@@ -1104,7 +1104,10 @@
       .prof-head h3 { margin: 0 0 3px; font-size: 20px; }
       .prof-head p { margin: 0; color: var(--ink-3); font-size: 14px; word-break: break-all; }
       .prof-plan { display: inline-block; margin-top: 6px; }
-      .prof-plan.tag-vip { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #171106; border-color: transparent; }
+      .prof-plan.tag-vip, .vip-pill { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(180deg, rgba(240,205,106,0.24), rgba(217,169,44,0.10)); color: var(--gold-2); border: 1px solid rgba(240,205,106,0.8); border-radius: 999px; padding: 4px 13px 4px 10px; font-size: 12px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,236,180,0.35), 0 2px 10px rgba(217,169,44,0.18); }
+      .prof-plan.tag-vip svg, .vip-pill svg { width: 15px; height: 15px; flex: none; }
+      .vip-pill { font-size: 14px; padding: 6px 18px 6px 14px; margin: 0 auto 16px; }
+      .vip-pill svg { width: 18px; height: 18px; }
       .owner-badge {
         display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; margin-left: 6px; vertical-align: middle;
         background: rgba(217,169,44,0.13); border: 1px solid rgba(217,169,44,0.55); color: var(--gold-2);
@@ -1128,7 +1131,8 @@
       .prof-name-row .owner-badge { margin-top: 0; margin-left: 0; flex: none; white-space: nowrap; }
       @media (max-width: 480px) {
         .prof-name-row h3 { font-size: 17px; }
-        .prof-name-row .prof-plan { font-size: 10px; padding: 2px 8px; }
+        .prof-name-row .prof-plan { font-size: 10px; padding: 2px 9px 2px 7px; }
+        .prof-name-row .prof-plan.tag-vip svg { width: 12px; height: 12px; }
         .prof-name-row .owner-badge { font-size: 10px; padding: 2px 8px; letter-spacing: 0.03em; }
       }
       .prof-avatar { position: relative; overflow: hidden; }
@@ -1671,6 +1675,7 @@
           <span class="crown-chip" aria-hidden="true">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5 3.2 11h12.6L21.5 5l-5.8 6.5L12 4.8l-3.7 6.7L2.5 5Z"/><path d="M5.5 20h13"/></svg>
           </span>
+          <div><span class="vip-pill" id="prem-vip-pill" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.4"/><path d="m12 6.1 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="currentColor" stroke="none"/><path d="m8.5 13.5-1.8 6.2 5.3-2.8 5.3 2.8-1.8-6.2"/></svg><span>VIP</span></span></div>
           <h1 id="prem-status-title">Vous êtes VIP 👑</h1>
           <p id="prem-status-text">Tout est débloqué pour vous : catalogue complet, lecture illimitée et zéro publicité. Aucun paiement nécessaire.</p>
           <p class="prem-status-until" id="prem-status-until" hidden></p>
@@ -2633,7 +2638,7 @@
           login_prem_note: "Connectez-vous ou créez un compte pour finaliser votre abonnement Premium.",
           show_pass: "Afficher le mot de passe",
           prof_plan_free: "Gratuit",
-          prof_plan_vip: "Pro VIP",
+          prof_plan_vip: "VIP",
           prof_owner_badge: "Propriétaire vérifié",
           prof_edit_btn: "Modifier le profil",
           prof_photo_btn: "Changer la photo de profil",
@@ -2646,7 +2651,7 @@
           admin_tab_settings: "Paramètres",
           settings_sub: "Réglages du site et du compte propriétaire.",
           settings_owner_h: "Compte propriétaire",
-          settings_owner_no: "Aucun propriétaire connecté. Connectez-vous avec l'un des Gmail du propriétaire : le compte est alors vérifié comme Admin, avec le plan Pro VIP et le badge Propriétaire.",
+          settings_owner_no: "Aucun propriétaire connecté. Connectez-vous avec l'un des Gmail du propriétaire : le compte est alors vérifié comme Admin, avec le plan VIP et le badge Propriétaire.",
           settings_lang_h: "Langue de l'interface",
           settings_supa_h: "Connexion Supabase",
           prof_premium_btn: "Passer à Premium",
@@ -2987,7 +2992,7 @@
           login_prem_note: "Log in or create an account to complete your Premium subscription.",
           show_pass: "Show password",
           prof_plan_free: "Free",
-          prof_plan_vip: "Pro VIP",
+          prof_plan_vip: "VIP",
           prof_owner_badge: "Verified owner",
           prof_edit_btn: "Edit profile",
           prof_photo_btn: "Change profile photo",
@@ -3000,7 +3005,7 @@
           admin_tab_settings: "Settings",
           settings_sub: "Site and owner account settings.",
           settings_owner_h: "Owner account",
-          settings_owner_no: "No owner signed in. Sign in with one of the owner's Gmail addresses: the account is then verified as Admin, with the Pro VIP plan and the Owner badge.",
+          settings_owner_no: "No owner signed in. Sign in with one of the owner's Gmail addresses: the account is then verified as Admin, with the VIP plan and the Owner badge.",
           settings_lang_h: "Interface language",
           settings_supa_h: "Supabase connection",
           prof_premium_btn: "Go Premium",
@@ -5373,7 +5378,7 @@
         });
 
         /* ----- Profil ----- */
-        /* Un compte déjà Premium / Pro VIP ne voit plus les boutons « Passer à Premium » */
+        /* Un compte déjà Premium / VIP ne voit plus les boutons « Passer à Premium » */
         function syncPremiumCtas() {
           var pro = isPremiumActive();
           if (window.__flixAds && window.__flixAds.refresh) window.__flixAds.refresh();
@@ -5393,6 +5398,7 @@
           box.hidden = !active;
           if (!active) return;
           var vip = !!(sessionUser && (sessionUser.owner || sessionUser.plan === "vip"));
+          var pillEl = document.getElementById("prem-vip-pill"); if (pillEl) pillEl.hidden = !vip;
           document.getElementById("prem-status-title").textContent = t(vip ? "prem_vip_title" : "prem_active_title");
           document.getElementById("prem-status-text").textContent = t(vip ? "prem_vip_text" : "prem_active_text");
           var untilEl = document.getElementById("prem-status-until");
@@ -5436,7 +5442,7 @@
           document.getElementById("prof-email").textContent = sessionUser.email;
           syncProfAvatar();
           var planEl = document.getElementById("prof-plan");
-          planEl.textContent = sessionUser.owner ? t("prof_plan_vip") : t("prof_plan_free");
+          if (sessionUser.owner) { planEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.4"/><path d="m12 6.1 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="currentColor" stroke="none"/><path d="m8.5 13.5-1.8 6.2 5.3-2.8 5.3 2.8-1.8-6.2"/></svg><span>' + esc(t("prof_plan_vip")) + '</span>'; } else { planEl.textContent = t("prof_plan_free"); }
           planEl.classList.toggle("tag-vip", !!sessionUser.owner);
           document.getElementById("prof-admin").hidden = !sessionUser.owner;
           syncPremiumCtas();
