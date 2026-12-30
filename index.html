@@ -987,6 +987,14 @@
         background: rgba(11,11,14,0.98); border-top: 1px solid var(--line);
         padding: 12px clamp(16px, 4vw, 40px) calc(12px + env(safe-area-inset-bottom));
       }
+      /* Vue statut Premium (VIP / Premium actif) : pas de paywall */
+      #premium.vip-view .page-wrap > *:not(#prem-status) { display: none !important; }
+      #premium.vip-view .pay-bar { display: none !important; }
+      .prem-status { text-align: center; padding: 36px 8px 18px; }
+      .prem-status .crown-chip { width: 78px; height: 78px; margin: 0 auto 20px; }
+      .prem-status .crown-chip svg { width: 40px; height: 40px; }
+      .prem-status p { color: var(--ink-2); font-size: 16.5px; line-height: 1.55; max-width: 520px; margin: 0 auto; }
+      .prem-status .prem-status-until { margin-top: 16px; font-weight: 800; color: var(--ink); }
       .pay-bar-inner { max-width: 760px; margin: 0 auto; display: flex; gap: 14px; align-items: center; }
       .pay-info { flex: 1; min-width: 0; }
       .pay-info .pi-top { font-size: 13px; color: var(--ink-2); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1659,6 +1667,14 @@
         </span>
       </div>
       <div class="page-wrap">
+        <div class="prem-status" id="prem-status" hidden>
+          <span class="crown-chip" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5 3.2 11h12.6L21.5 5l-5.8 6.5L12 4.8l-3.7 6.7L2.5 5Z"/><path d="M5.5 20h13"/></svg>
+          </span>
+          <h1 id="prem-status-title">Vous êtes VIP 👑</h1>
+          <p id="prem-status-text">Tout est débloqué pour vous : catalogue complet, lecture illimitée et zéro publicité. Aucun paiement nécessaire.</p>
+          <p class="prem-status-until" id="prem-status-until" hidden></p>
+        </div>
         <h1 data-i18n="prem_h1">Les vidéos IA, sans limite.</h1>
         <p class="lede" data-i18n="prem_lede">Tout le catalogue, du début à la fin. Prix en gourdes (HTG) : 300 HTG par mois ou 750 HTG pour 3 mois. Paiement MonCash ou Binance, depuis votre téléphone.</p>
         <div class="prem-benefits">
@@ -2512,6 +2528,11 @@
           noel_empty: "Aucune vidéo de Noël pour le moment. Les vidéos ajoutées avec la catégorie « Noël » apparaîtront ici.",
           prem_top: "SWIFTT FLIX Premium",
           prem_h1: "Les vidéos IA, sans limite.",
+          prem_vip_title: "Vous êtes VIP 👑",
+          prem_vip_text: "Tout est débloqué pour vous : catalogue complet, lecture illimitée et zéro publicité. Aucun paiement nécessaire — profitez bien !",
+          prem_active_title: "Premium actif 👑",
+          prem_active_text: "Votre Premium est actif : catalogue complet, lecture illimitée et zéro publicité. Aucun paiement supplémentaire nécessaire.",
+          prem_until: "Actif jusqu'au",
           prem_lede: "Tout le catalogue, du début à la fin. Prix en gourdes (HTG) : 300 HTG par mois ou 750 HTG pour 3 mois. Paiement MonCash ou Binance, depuis votre téléphone.",
           prem_b1: "Lecture illimitée",
           prem_b4: "Sans publicité — zéro pub, accueil et lecteur",
@@ -2861,6 +2882,11 @@
           noel_empty: "No Christmas videos yet. Videos added with the “Noël” category will appear here.",
           prem_top: "SWIFTT FLIX Premium",
           prem_h1: "AI videos, with no limits.",
+          prem_vip_title: "You are VIP 👑",
+          prem_vip_text: "Everything is unlocked for you: the full catalogue, unlimited watching and zero ads. No payment needed — enjoy!",
+          prem_active_title: "Premium active 👑",
+          prem_active_text: "Your Premium is active: the full catalogue, unlimited watching and zero ads. No extra payment needed.",
+          prem_until: "Active until",
           prem_lede: "The full catalogue, start to finish. Prices in gourdes (HTG): 300 HTG per month or 750 HTG for 3 months. Pay with MonCash or Binance from your phone.",
           prem_b1: "Unlimited watching",
           prem_b4: "No ads — zero advertising, home and player",
@@ -4163,6 +4189,7 @@
           if (detailVideo) syncDetailListBtn();
           if (adminUnlocked) renderAdmin();
           updatePayBar();
+          syncPremiumPage();
           syncAuthTexts();
           syncLangButtons();
           setNoelCountdown();
@@ -5179,7 +5206,7 @@
             document.body.style.overflow = "";
           }
         }
-        function openPremium() { updatePayBar(); openPage(premiumOverlay); }
+        function openPremium() { syncPremiumPage(); updatePayBar(); openPage(premiumOverlay); }
         function openInfo(titleText, bodyHTML) {
           document.getElementById("info-title").textContent = titleText;
           document.getElementById("info-body").innerHTML = bodyHTML;
@@ -5354,6 +5381,28 @@
           if (pb) pb.hidden = pro;
           var fb = document.getElementById("footer-premium-btn");
           if (fb) fb.hidden = pro;
+          syncPremiumPage();
+        }
+        /* Page Premium : un compte VIP / Premium actif voit son statut,
+           pas le paywall (formules, paiement, barre « Payer » masqués). */
+        function syncPremiumPage() {
+          var box = document.getElementById("prem-status");
+          if (!box || typeof premiumOverlay === "undefined" || !premiumOverlay) return;
+          var active = isPremiumActive();
+          premiumOverlay.classList.toggle("vip-view", active);
+          box.hidden = !active;
+          if (!active) return;
+          var vip = !!(sessionUser && (sessionUser.owner || sessionUser.plan === "vip"));
+          document.getElementById("prem-status-title").textContent = t(vip ? "prem_vip_title" : "prem_active_title");
+          document.getElementById("prem-status-text").textContent = t(vip ? "prem_vip_text" : "prem_active_text");
+          var untilEl = document.getElementById("prem-status-until");
+          var until = sessionUser && sessionUser.premiumUntil ? Date.parse(sessionUser.premiumUntil) : NaN;
+          if (!vip && !isNaN(until)) {
+            untilEl.textContent = t("prem_until") + " " + new Date(until).toLocaleDateString(lang === "en" ? "en-US" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+            untilEl.hidden = false;
+          } else {
+            untilEl.hidden = true;
+          }
         }
         function updateProfileBtn() {
           var btn = document.getElementById("profile-btn");
