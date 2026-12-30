@@ -12,6 +12,9 @@
     <meta property="og:url" content="https://flix.andyswiftt.online/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0B0620" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/icon-192.png" />
     <title>SWIFTT FLIX — Vidéos IA</title>
     <meta name="description" content="SWIFTT FLIX : toutes les vidéos IA, au même endroit. Clips musicaux, scènes IA et créations originales — lecture sans limite de durée." />
 
@@ -1530,6 +1533,7 @@
       <div class="lang-switch" role="group" aria-label="Langue / Language">
         <button type="button" id="lang-fr" class="active" aria-pressed="true">FR</button>
         <button type="button" id="lang-en" aria-pressed="false">EN</button>
+          <button type="button" id="lang-kr" aria-pressed="false">KR</button>
       </div>
     </header>
 
@@ -1596,6 +1600,7 @@
               <label class="rf-label" for="review-message" data-i18n="review_message">Votre avis</label>
               <textarea id="review-message" maxlength="600" data-i18n-ph="review_msg_ph" placeholder="Ce que vous pensez de SWIFTT FLIX…"></textarea>
             </div>
+            <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
             <p class="review-msg" id="review-form-msg" role="status"></p>
             <button class="btn btn-gold" type="submit" id="review-submit" data-i18n="review_send">Publier mon avis</button>
           </form>
@@ -1675,6 +1680,7 @@
             <ul>
               <li><a href="#" class="info-open" data-info="help" data-i18n="footer_help_center">Centre d'aide</a></li>
               <li><a href="#" class="info-open" data-info="terms" data-i18n="footer_terms">Conditions</a></li>
+              <li><a href="#" class="info-open" data-info="privacy" data-i18n="footer_privacy">Confidentialité</a></li>
               <li><a href="#" class="info-open" data-info="credits" data-i18n="footer_credits">Crédits</a></li>
               <li><a href="#" class="info-open" data-info="ads" data-i18n="footer_ads">Publicité</a></li>
             </ul>
@@ -1682,7 +1688,7 @@
         </div>
         <div class="footer-bottom">
           <p data-i18n="footer_rights">© 2026 SWIFTT FLIX. Tous droits réservés.</p>
-          <p><span data-i18n="footer_made">Créé par Andy Swiftt LLC</span> · <button class="foot-lang active" data-setlang="fr" type="button">Français</button> | <button class="foot-lang" data-setlang="en" type="button">English</button></p>
+          <p><span data-i18n="footer_made">Créé par Andy Swiftt LLC</span> · <button class="foot-lang active" data-setlang="fr" type="button">Français</button> | <button class="foot-lang" data-setlang="en" type="button">English</button> | <button class="foot-lang" data-setlang="kr" type="button">Kreyòl</button></p>
         </div>
       </div>
     </footer>
@@ -1750,7 +1756,7 @@
           <button class="choice-card method-card selected" type="button" data-method="topup">
             <span class="choice-main">
               <span class="pay-chips"><span class="chip chip-moncash">MonCash</span><span class="chip chip-binance">Binance</span><span class="chip chip-usdt">USDT</span></span>
-              <span class="choice-name"><span data-i18n="method_topup_t">MonCash, Binance ou USDT</span><span class="tag tag-gold">Recommande</span></span>
+              <span class="choice-name"><span data-i18n="method_topup_t">MonCash, Binance ou USDT</span><span class="tag tag-gold">Recommandé</span></span>
               <span class="choice-sub" data-i18n="method_topup_sub1">Paiement manuel : envoyez le montant, puis la preuve sur WhatsApp</span>
               <span class="choice-sub" data-i18n="method_topup_sub2">Activation par l'équipe SWIFTT FLIX après vérification de la preuve — pas d'activation automatique</span>
             </span>
@@ -1783,7 +1789,7 @@
         </div>
         <ul class="check-list">
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="prem_check1">Vous envoyez le montant par MonCash ou Binance aux coordonnées affichées</span></li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="prem_check2">L'accès s'ouvre dès la confirmation : quelques secondes (2–3 minutes selon l'opérateur)</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="prem_check2">Activation manuelle après vérification de la preuve sur WhatsApp — gardez votre preuve jusqu'à l'activation</span></li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="prem_check3">Paiement unique : rien n'est prélevé ensuite</span></li>
         </ul>
 
@@ -1860,7 +1866,8 @@
           </div>
           <button class="btn btn-gold" id="pay-btn" type="button">Payer 300 HTG — MonCash / Binance / USDT</button>
         </div>
-        <p class="pay-alt"><span data-i18n="pay_newhere">Nouveau ici ?</span> <button type="button" id="pay-create" data-i18n="pay_create">Créer un compte</button></p>
+        <p class="pay-alt"><button type="button" id="wa-proof" data-i18n="wa_proof_btn">Envoyer ma preuve sur WhatsApp</button> · <button type="button" id="wa-trial" data-i18n="wa_trial_btn">Demander mon essai gratuit de 3 jours</button></p>
+          <p class="pay-alt"><span data-i18n="pay_newhere">Nouveau ici ?</span> <button type="button" id="pay-create" data-i18n="pay_create">Créer un compte</button></p>
       </div>
     </div>
 
@@ -2234,6 +2241,7 @@
                 <span data-i18n="hero_watch">Regarder</span>
               </button>
               <button class="btn btn-round" id="detail-list" type="button" data-i18n-aria="list_add" aria-label="Ajouter à Ma Liste"></button>
+              <button class="btn" id="detail-share" type="button" data-i18n="share_wa">Partager sur WhatsApp</button>
             </div>
           </div>
         </div>
@@ -2254,6 +2262,7 @@
       <div class="player-box">
         <div class="player-head">
           <span class="player-brand">SWIFTT <b>FLIX</b></span>
+          <button class="btn" id="player-share" type="button" data-i18n="share_wa" style="margin-left:auto">Partager sur WhatsApp</button>
           <button class="player-close" id="player-close" type="button" data-i18n-aria="player_close" aria-label="Fermer le lecteur">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
           </button>
@@ -2632,7 +2641,7 @@
           pay_btn_topup: function (p) { return "Payer " + p + " HTG — MonCash / Binance / USDT"; },
           pay_topup_text: "Envoyez le montant exact (300 HTG ou 750 HTG) aux coordonnées ci-dessous, puis envoyez la preuve de paiement sur WhatsApp. Premium est activé manuellement après vérification. Aucun prélèvement automatique, aucun renouvellement automatique.",
           prem_check1: "Vous envoyez le montant par MonCash ou Binance aux coordonnées affichées",
-          prem_check2: "L'accès s'ouvre dès la confirmation : quelques secondes (2–3 minutes selon l'opérateur)",
+          prem_check2: "Activation manuelle après vérification de la preuve sur WhatsApp — gardez votre preuve jusqu'à l'activation",
           prem_check3: "Paiement unique : rien n'est prélevé ensuite",
           prem_trust_h: "Payez l'esprit tranquille",
           trust1_t: "Paiement sécurisé",
@@ -2735,14 +2744,14 @@
           apk_later: "Plus tard",
           footer_made: "Créé par Andy Swiftt LLC",
           info_help_t: "Centre d'aide",
-          info_help_b: "<p><strong>Comment regarder une vidéo ?</strong></p><p>Touchez une carte du catalogue : la fiche s'ouvre, puis touchez « Regarder ». En gratuit, vous regardez les bandes-annonces et les extraits ; Premium débloque les films et séries complets, sans limite de durée.</p><p><strong>Le lecteur</strong></p><p>Avance et retour de 10 secondes, qualité automatique adaptée à votre connexion, sous-titres quand ils sont disponibles, plein écran — et la lecture reprend automatiquement là où vous l'aviez laissée.</p><p><strong>Ma Liste</strong></p><p>Touchez le bouton + sur une vidéo pour l'ajouter à votre liste, et retrouvez-la dans la rangée « Ma Liste » ou via l'onglet Ma Liste en bas de l'écran.</p><p><strong>Premium</strong></p><p>La page Premium détaille les formules (300 HTG par mois ou 750 HTG pour 3 mois), le paiement par MonCash / Binance ou par carte, et les avantages.</p><p><strong>Ajouter des vidéos au catalogue</strong></p><p>Ouvrez l'espace Admin, choisissez plusieurs fichiers vidéo d'un coup : ils sont publiés immédiatement pour tous les visiteurs.</p>",
+          info_help_b: "<p><strong>Comment regarder une vidéo ?</strong></p><p>Touchez une carte du catalogue : la fiche s'ouvre, puis touchez « Regarder ». En gratuit, vous regardez les bandes-annonces et les extraits ; Premium débloque les films et séries complets, sans limite de durée.</p><p><strong>Le lecteur</strong></p><p>Avance et retour de 10 secondes, qualité automatique adaptée à votre connexion, sous-titres quand ils sont disponibles, plein écran — et la lecture reprend automatiquement là où vous l'aviez laissée.</p><p><strong>Ma Liste</strong></p><p>Touchez le bouton + sur une vidéo pour l'ajouter à votre liste, et retrouvez-la dans la rangée « Ma Liste » ou via l'onglet Ma Liste en bas de l'écran.</p><p><strong>Premium</strong></p><p>La page Premium détaille les formules (300 HTG par mois ou 750 HTG pour 3 mois), le paiement par MonCash / Binance ou par carte, et les avantages.</p><p><strong>Application Android</strong></p><p>Téléchargez l'APK gratuit avec le bouton « Télécharger l'app » en bas de page, puis installez-le sur votre téléphone Android.</p><p><strong>Nous contacter</strong></p><p>Écrivez-nous sur WhatsApp : +1 873 597 2113 (preuve de paiement, essai gratuit, activation Premium manuelle après vérification de la preuve).</p>",
           info_terms_t: "Conditions",
           info_terms_b: "<p>SWIFTT FLIX est la plateforme de vidéos IA, éditée par ANDY SWIFTT LLC. Toutes les vidéos publiées sont des créations IA originales.</p><p><strong>Lecture.</strong> Le catalogue se parcourt gratuitement, sans compte : l'offre gratuite donne accès aux bandes-annonces et aux extraits. Les films et séries complets, sans limite de durée, sont réservés aux abonnés Premium.</p><p><strong>Premium.</strong> Les formules Premium sont proposées à 300 HTG pour un mois et 750 HTG pour trois mois. Le paiement mobile (MonCash / Binance) est un paiement unique, sans prélèvement automatique ; le renouvellement se fait par un nouveau paiement. L'essai gratuit de 3 jours se demande sur WhatsApp, sans carte et sans renouvellement automatique ; l'activation Premium est manuelle après preuve de paiement.</p><p><strong>Contenu.</strong> Les vidéos restent la propriété de leurs créateurs et se regardent uniquement en streaming sur le site.</p>",
           info_credits_t: "Crédits",
           info_credits_b: "<p><strong>SWIFTT FLIX</strong> — conçu et développé pour ANDY SWIFTT LLC.</p><p>Toutes les vidéos du catalogue sont des créations IA originales : clips musicaux, scènes IA et créations originales.</p>",
           info_ads_t: "Publicité",
           info_ads_b: "<p>SWIFTT FLIX peut afficher des publicités discrètes (bannières sur l'accueil et pendant la lecture) pour financer le catalogue gratuit. Aucune publicité ne bloque le lecteur : les annonces avant une vidéo peuvent être passées après quelques secondes, et la bannière pendant la lecture peut être fermée.</p><p><strong>Premium sans publicité.</strong> Les abonnés Premium regardent sans publicité.</p><p><strong>Annoncer sur SWIFTT FLIX.</strong> Pour promouvoir votre business auprès de notre audience, contactez ANDY SWIFTT LLC sur WhatsApp.</p>",
-          reviews_h: "Avis des visiteurs",
+          footer_privacy: "Confidentialité", wa_proof_btn: "Envoyer ma preuve sur WhatsApp", wa_trial_btn: "Demander mon essai gratuit de 3 jours", share_wa: "Partager sur WhatsApp", review_spam: "Merci d'attendre une minute avant de publier un autre avis.", info_privacy_t: "Politique de confidentialité", info_privacy_b: "<p><strong>SWIFTT FLIX</strong> est édité par ANDY SWIFTT LLC.</p><p><strong>Données collectées.</strong> Si vous créez un compte : votre e-mail et votre nom (connexion Google ou e-mail). Pour faire fonctionner le service : statistiques de visites et de lectures (pages vues, vidéos regardées, durée, pays approximatif), avis que vous publiez, et préférences stockées sur votre appareil (langue, liste, reprise de lecture, session).</p><p><strong>Cookies et stockage local.</strong> Le site utilise le stockage local du navigateur pour la session et les préférences. Les publicités Adsterra affichées aux comptes gratuits peuvent déposer leurs propres cookies ; les abonnés Premium ne voient aucune publicité.</p><p><strong>Paiement.</strong> Le paiement Premium est manuel (MonCash / Binance) : nous ne voyons ni votre carte ni votre code PIN. La preuve envoyée sur WhatsApp sert uniquement à activer votre accès manuellement après vérification.</p><p><strong>Partage.</strong> Nous ne vendons pas vos données personnelles. L'hébergement et la base de données sont assurés par Supabase.</p><p><strong>Contact.</strong> Pour toute question ou demande de suppression de vos données : WhatsApp +1 873 597 2113.</p>", reviews_h: "Avis des visiteurs",
           review_name: "Votre nom",
           review_name_ph: "Ex. : Marie",
           review_rating: "Votre note",
@@ -2986,7 +2995,7 @@
           pay_btn_topup: function (p) { return "Pay " + p + " HTG — MonCash / Binance / USDT"; },
           pay_topup_text: "Send the exact amount (300 HTG or 750 HTG) to the details below, then send the payment proof on WhatsApp. Premium is activated manually after verification. No automatic debit, no automatic renewal.",
           prem_check1: "You send the amount via MonCash or Binance to the details shown",
-          prem_check2: "Access opens as soon as payment is confirmed: a few seconds (2–3 minutes depending on the operator)",
+          prem_check2: "Manual activation after your payment proof is verified on WhatsApp — keep your proof until activation",
           prem_check3: "One-time payment: nothing is charged afterwards",
           prem_trust_h: "Pay with peace of mind",
           trust1_t: "Secure payment",
@@ -3089,14 +3098,14 @@
           apk_later: "Later",
           footer_made: "Created by Andy Swiftt LLC",
           info_help_t: "Help center",
-          info_help_b: "<p><strong>How do I watch a video?</strong></p><p>Tap a catalog card: the details open, then tap “Watch”. On the free plan you watch trailers and previews; Premium unlocks the full films and series, with no duration limit.</p><p><strong>The player</strong></p><p>Skip forward or back 10 seconds, automatic quality adapted to your connection, subtitles when available, full screen — and playback automatically resumes where you left off.</p><p><strong>My List</strong></p><p>Tap the + button on any video to add it to your list, and find it in the “My List” row or via the My List tab at the bottom of the screen.</p><p><strong>Premium</strong></p><p>The Premium page details the plans (300 HTG per month or 750 HTG for 3 months), payment by MonCash / Binance or card, and the benefits.</p><p><strong>Adding videos to the catalog</strong></p><p>Open the Admin area and pick several video files at once: they are published right away for every visitor.</p>",
+          info_help_b: "<p><strong>How do I watch a video?</strong></p><p>Tap a catalog card: the details open, then tap “Watch”. On the free plan you watch trailers and previews; Premium unlocks the full films and series, with no duration limit.</p><p><strong>The player</strong></p><p>Skip forward or back 10 seconds, automatic quality adapted to your connection, subtitles when available, full screen — and playback automatically resumes where you left off.</p><p><strong>My List</strong></p><p>Tap the + button on any video to add it to your list, and find it in the “My List” row or via the My List tab at the bottom of the screen.</p><p><strong>Premium</strong></p><p>The Premium page details the plans (300 HTG per month or 750 HTG for 3 months), payment by MonCash / Binance or card, and the benefits.</p><p><strong>Android app</strong></p><p>Download the free APK with the “Download the app” button at the bottom of the page, then install it on your Android phone.</p><p><strong>Contact us</strong></p><p>Message us on WhatsApp: +1 873 597 2113 (payment proof, free trial, manual Premium activation after proof verification).</p>",
           info_terms_t: "Terms",
           info_terms_b: "<p>SWIFTT FLIX is an AI video platform, published by ANDY SWIFTT LLC. All published videos are original AI creations.</p><p><strong>Watching.</strong> The catalog is free to browse, with no account needed: the free plan covers trailers and previews. Full films and series, with no duration limit, are reserved for Premium subscribers.</p><p><strong>Premium.</strong> Premium plans are 300 HTG for one month and 750 HTG for three months. Mobile payment (MonCash / Binance) is a one-time payment with no automatic charge; renewal happens with a new payment. The 3-day free trial is requested on WhatsApp, with no card and no automatic renewal; Premium activation is manual after payment proof.</p><p><strong>Content.</strong> Videos remain their creators' property and are watched by streaming on the site only.</p>",
           info_credits_t: "Credits",
           info_credits_b: "<p><strong>SWIFTT FLIX</strong> — designed and built for ANDY SWIFTT LLC.</p><p>Every video in the catalog is an original AI creation: music clips, AI scenes and original creations.</p>",
           info_ads_t: "Advertising",
           info_ads_b: "<p>SWIFTT FLIX may show discreet ads (banners on the home page and during playback) to fund the free catalog. No ad blocks the player: pre-video ads can be skipped after a few seconds, and the in-player banner can be closed.</p><p><strong>Premium is ad-free.</strong> Premium subscribers watch without ads.</p><p><strong>Advertise on SWIFTT FLIX.</strong> To promote your business to our audience, contact ANDY SWIFTT LLC on WhatsApp.</p>",
-          reviews_h: "Visitor reviews",
+          footer_privacy: "Privacy", wa_proof_btn: "Send my proof on WhatsApp", wa_trial_btn: "Request my 3-day free trial", share_wa: "Share on WhatsApp", review_spam: "Please wait a minute before posting another review.", info_privacy_t: "Privacy policy", info_privacy_b: "<p><strong>SWIFTT FLIX</strong> is published by ANDY SWIFTT LLC.</p><p><strong>Data collected.</strong> If you create an account: your e-mail and name (Google or e-mail sign-in). To run the service: visit and playback statistics (pages viewed, videos watched, duration, approximate country), reviews you post, and preferences stored on your device (language, list, resume position, session).</p><p><strong>Cookies and local storage.</strong> The site uses browser local storage for your session and preferences. Adsterra ads shown to free accounts may set their own cookies; Premium subscribers see no ads.</p><p><strong>Payment.</strong> Premium payment is manual (MonCash / Binance): we never see your card or PIN. The proof sent on WhatsApp is only used to activate your access manually after verification.</p><p><strong>Sharing.</strong> We do not sell your personal data. Hosting and database are provided by Supabase.</p><p><strong>Contact.</strong> For any question or data-deletion request: WhatsApp +1 873 597 2113.</p>", reviews_h: "Visitor reviews",
           review_name: "Your name",
           review_name_ph: "E.g.: Marie",
           review_rating: "Your rating",
@@ -3128,14 +3137,15 @@
           dash_no_data: "No data yet.",
           dash_delete_blocked: "Supabase refused the deletion: the review is still visible. A DELETE policy is missing — in Supabase: Table Editor → reviews → RLS policies, add a public DELETE policy, then try again here.",
           dash_deleted_ok: "Review deleted."
-        }
+        },
+        kr: {"doc_title": "SWIFTT FLIX — Videyo IA", "brand_home": "SWIFTT FLIX — Akèy", "nav_label": "Navigasyon", "nav_home": "Akèy", "nav_catalog": "Katalòg", "nav_series": "Seri IA", "nav_mylist": "Lis Mwen", "nav_discover": "Dekouvri", "nav_premium": "Premium", "nav_search": "Chèche", "nav_films": "Film", "nav_series_label": "Seri", "nav_animations": "Animasyon", "nav_categories": "Kategori", "nav_originals": "Orijinal", "header_add": "+ Ajoute yon videyo", "header_add_short": "+ Videyo", "hero_kicker_featured": "An vedèt sou SWIFTT FLIX", "hero_lead": "Tout videyo IA yo, menm kote : seri, film ak kreyasyon orijinal. Peze « play » epi gade — gratis, san kont.", "hero_watch": "Gade", "hero_more": "Plis enfòmasyon", "hero_browse": "Gade katalòg la", "search_ph": "Chèche yon videyo…", "search_title": "Rezilta rechèch", "search_empty_q": "Ekri yon mo pou w chèche nan katalòg la.", "row_trending": "Tandans", "row_mylist": "Lis Mwen", "row_continue": "Kontinye gade", "row_top10": "Top 10", "row_new": "Nouvo", "row_series": "Seri IA", "row_reco": "Rekòmande pou ou", "row_films": "Film", "see_all": "Wè tout", "badge_new": "Nouvo", "empty_title": "Pa gen videyo pou kounya", "similar_title": "Tit ki sanble", "detail_close": "Fèmen fich la", "facts_category": "Kategori", "facts_duration": "Dire", "facts_year": "Ane", "list_add": "Ajoute nan Lis Mwen", "list_remove": "Retire nan Lis Mwen", "footer_tag": "Videyo IA, seri ak film — gade gratis sou telefòn ou.", "footer_nav": "Navigasyon", "footer_rights": "© 2026 SWIFTT FLIX. Tout dwa rezève.", "footer_free": "Gratis", "player_close": "Fèmen lectè a", "player_error": "Videyo sa a pa disponib pou kounya.", "pl_play": "Jwe", "pl_pause": "Poz", "pl_back10": "Retounen 10 segonn", "pl_fwd10": "Avanse 10 segonn", "pl_quality": "Kalite", "pl_quality_auto": "Otomatik", "pl_audio": "Odio", "pl_subs": "Sou-tit", "pl_full": "Plen ekran", "pl_next": "Epizòd apre a", "pl_upnext": "Apre sa", "pl_restart": "Rekòmanse", "untitled": "San tit", "back_aria": "Retounen", "close_aria": "Fèmen", "browse_title": "Katalòg", "browse_films": "Film", "browse_series": "Seri", "browse_anim": "Animasyon", "browse_categories": "Kategori", "categories_hint": "Chwazi yon kategori pou w wè videyo yo.", "space_empty": "Pa gen anyen isit la pou kounya.", "prem_top": "SWIFTT FLIX Premium", "prem_h1": "Videyo IA yo, san limit.", "prem_vip_title": "Ou VIP 👑", "prem_vip_text": "Tout debloke, zewo pub, pa gen anyen pou w peye.", "prem_active_title": "Premium aktif 👑", "prem_active_text": "Tout debloke, zewo pub.", "prem_until": "Aktif jiska", "plan_monthly": "Chak mwa", "per_month": "pa mwa", "plan_quarter": "3 mwa", "for_3months": "pou 3 mwa", "plan_save": "-17%", "method_topup_t": "MonCash, Binance oswa USDT", "method_topup_sub1": "Peman manyèl : voye montan an, apre voye prèv la sou WhatsApp", "method_topup_sub2": "Aktivasyon pa ekip SWIFTT FLIX apre verifikasyon prèv la — pa gen aktivasyon otomatik", "copy_btn": "Kopye", "copied_btn": "Kopye ✓", "prem_check1": "Ou voye montan an pa MonCash oswa Binance nan kowòdone ki parèt yo", "prem_check2": "Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp — kenbe prèv ou jiskaske yo aktive w", "prem_check3": "Yon sèl peman : anyen pa preleve apre", "prem_faq_h": "Kesyon yo poze souvan", "faq4_q": "Kilè Premium mwen an aktive ?", "faq4_a": "Apre nou resevwa prèv la sou WhatsApp, ekip la aktive Premium manyèlman. Kenbe prèv ou jiskaske yo aktive w.", "faq5_q": "Kijan esè gratis 3 jou a mache ?", "faq5_a": "Mande esè gratis 3 jou a sou WhatsApp ak imèl kont ou. Pa gen kat yo mande, anyen pa debite, pa gen renouvèlman otomatik : apre 3 jou kont la retounen Gratis si w pa peye yon fòmil.", "faq6_q": "Kijan pou m anile / pa renouvle ?", "faq6_a": "Pa gen renouvèlman otomatik : tou senpleman pa peye ankò, oswa ekri nou sou WhatsApp. Premium rete aktif jiska fen peryòd ou te peye a.", "pay_newhere": "Ou nouvo isit la ?", "pay_create": "Kreye yon kont", "pay_final_title": "Dènye etap la", "auth_tab_login": "Konekte", "auth_tab_signup": "Kreye kont", "auth_google": "Kontinye ak Google", "auth_or": "oswa", "auth_name_ph": "Non ou", "auth_email_ph": "Imèl ou", "auth_pass_ph": "Modpas", "auth_forgot": "Modpas bliye ?", "auth_login_btn": "Konekte", "auth_signup_btn": "Kreye kont mwen", "prof_plan_free": "Gratis", "prof_plan_vip": "VIP", "prof_premium_btn": "Pase Premium", "prof_logout": "Dekonekte", "footer_browse": "Dekouvri", "footer_account": "Kont", "footer_help": "Èd", "footer_premium": "Pase Premium", "footer_profile": "Pwofil mwen", "footer_login": "Konekte", "footer_help_center": "Sant èd", "footer_terms": "Kondisyon", "footer_privacy": "Konfidansyalite", "footer_credits": "Kredi", "footer_ads": "Piblisite", "footer_app": "Telechaje aplikasyon an", "apk_title": "Aplikasyon SWIFTT FLIX la la !", "apk_text": "Telechaje APK la (394 Ko) epi gade seri w yo an plen ekran.", "apk_btn": "Telechaje APK la", "apk_later": "Pita", "footer_made": "Kreye pa Andy Swiftt LLC", "wa_proof_btn": "Voye prèv mwen sou WhatsApp", "wa_trial_btn": "Mande esè gratis 3 jou mwen an", "share_wa": "Pataje sou WhatsApp", "review_spam": "Tanpri tann yon minit anvan w pibliye yon lòt avi.", "reviews_h": "Avi vizitè yo", "review_name": "Non ou", "review_name_ph": "Eg. : Marie", "review_rating": "Nòt ou", "review_message": "Avi ou", "review_msg_ph": "Sa w panse de SWIFTT FLIX…", "review_send": "Pibliye avi mwen", "review_sending": "Ap voye…", "review_thanks": "Mèsi pou avi ou !", "review_error": "Tanpri ranpli non ou, avi ou, epi chwazi yon nòt.", "review_none": "Pa gen avi ankò. Se premye a !", "info_help_t": "Sant èd", "info_help_b": "<p><strong>Kijan pou m gade yon videyo ?</strong></p><p>Tape sou yon kat nan katalòg la, apre tape « Gade ». An plen ekran, videyo vètikal yo rete vètikal, videyo orizontal yo vire an peyizaj.</p><p><strong>Premium</strong></p><p>300 HTG pa mwa oswa 750 HTG pou 3 mwa, peman MonCash / Binance. Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp. Pa gen renouvèlman otomatik.</p><p><strong>Aplikasyon Android</strong></p><p>Telechaje APK gratis la ak bouton « Telechaje aplikasyon an » anba paj la.</p><p><strong>Kontakte nou</strong></p><p>WhatsApp : +1 873 597 2113.</p>", "info_terms_t": "Kondisyon", "info_terms_b": "<p>SWIFTT FLIX se platfòm videyo IA ANDY SWIFTT LLC.</p><p><strong>Premium.</strong> 300 HTG pou yon mwa, 750 HTG pou 3 mwa. Peman manyèl MonCash / Binance, yon sèl peman, pa gen renouvèlman otomatik. Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp. Esè gratis 3 jou a mande sou WhatsApp, san kat.</p>", "info_privacy_t": "Politik konfidansyalite", "info_privacy_b": "<p><strong>SWIFTT FLIX</strong> se ANDY SWIFTT LLC ki pibliye l.</p><p><strong>Done nou kolekte.</strong> Si w kreye yon kont : imèl ak non ou. Estatistik vizit ak lekti (paj, videyo, dire, peyi apwoksimatif), avi w pibliye, ak preferans sou aparèy ou (lang, lis, sesyon).</p><p><strong>Piblisite.</strong> Kont gratis yo wè piblisite Adsterra ; Premium zewo pub.</p><p><strong>Peman.</strong> Peman manyèl MonCash / Binance : nou pa wè kat ou ni kòd PIN ou.</p><p><strong>Kontak.</strong> WhatsApp +1 873 597 2113.</p>"}
       };
 
       /* ================= Logique de la page ================= */
       (function () {
         var lang = "fr";
-        function t(key) { return I18N[lang][key]; }
-        function esc(s) { return String(s == null ? "" : s).replace(/</g, "&lt;"); }
+        function t(key) { var v = I18N[lang] ? I18N[lang][key] : undefined; return v === undefined ? I18N.fr[key] : v; }
+        function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 
         var rowsBox = document.getElementById("rows");
         var catalogueState = document.getElementById("catalogue-state");
@@ -3716,6 +3726,9 @@
         document.getElementById("detail-play").addEventListener("click", function () {
           if (detailVideo) openPlayer(detailVideo);
         });
+        function shareVideoWhatsApp(v) { if (!v) return; var title = v.title || t("untitled"); var msg = lang === "en" ? "Watch \"" + title + "\" on SWIFTT FLIX 🎬\nhttps://flix.andyswiftt.online/" : lang === "kr" ? "Gade \"" + title + "\" sou SWIFTT FLIX 🎬\nhttps://flix.andyswiftt.online/" : "Regarde \"" + title + "\" sur SWIFTT FLIX 🎬\nhttps://flix.andyswiftt.online/"; window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener"); }
+        document.getElementById("detail-share").addEventListener("click", function () { shareVideoWhatsApp(detailVideo); });
+        document.getElementById("player-share").addEventListener("click", function () { shareVideoWhatsApp(playerCurrent); });
         document.getElementById("detail-list").addEventListener("click", function () {
           if (detailVideo) toggleList(detailVideo);
         });
@@ -4246,7 +4259,7 @@
           document.getElementById("lang-fr").classList.toggle("active", lang === "fr");
           document.getElementById("lang-en").classList.toggle("active", lang === "en");
           document.getElementById("lang-fr").setAttribute("aria-pressed", lang === "fr" ? "true" : "false");
-          document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+          document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false"); var _krBtn = document.getElementById("lang-kr"); if (_krBtn) { _krBtn.classList.toggle("active", lang === "kr"); _krBtn.setAttribute("aria-pressed", lang === "kr" ? "true" : "false"); }
 
           refreshHeroTexts();
           renderRows();
@@ -4264,6 +4277,7 @@
         }
         document.getElementById("lang-fr").addEventListener("click", function () { if (lang !== "fr") applyLang("fr"); });
         document.getElementById("lang-en").addEventListener("click", function () { if (lang !== "en") applyLang("en"); });
+        document.getElementById("lang-kr").addEventListener("click", function () { if (lang !== "kr") applyLang("kr"); });
 
         /* ---------- Suivi d'audience + avis (Supabase : visits, video_views, reviews) ----------
            Aucun chiffre inventé : si une table n'existe pas encore côté Supabase,
@@ -4422,7 +4436,7 @@
           var note = document.getElementById("review-form-msg");
           var name = nameEl.value.trim();
           var msg = msgEl.value.trim();
-          if (!name || !msg || reviewRating < 1) {
+          var hp = document.getElementById("review-website"); if (hp && hp.value) { note.className = "review-msg ok"; try { localStorage.setItem("swiftt_review_last", String(Date.now())); } catch (e) {} note.textContent = t("review_thanks"); return; } try { var lastRev = parseInt(localStorage.getItem("swiftt_review_last") || "0", 10); if (lastRev && Date.now() - lastRev < 60000) { note.className = "review-msg err"; note.textContent = t("review_spam"); return; } } catch (e) {} if (!name || name.length > 60 || !msg || msg.length < 3 || msg.length > 600 || reviewRating < 1 || (msg.match(/https?:\/\//gi) || []).length > 2) {
             note.className = "review-msg err";
             note.textContent = t("review_error");
             return;
@@ -5287,19 +5301,9 @@
         function isOwnerEmail(email) {
           return OWNER_EMAILS.indexOf(String(email || "").trim().toLowerCase()) !== -1;
         }
-        function makeSession(name, email, savedPlan, savedUntil) {
-          var owner = isOwnerEmail(email);
-          var plan = owner ? "vip" : (savedPlan === "premium" || savedPlan === "vip" ? savedPlan : "free");
-          return { name: name, email: email, owner: owner, plan: plan, premiumUntil: savedUntil || null, photo: null };
-        }
+        function makeSession(name, email, savedPlan, savedUntil) { var owner = isOwnerEmail(email); var untilMs = savedUntil ? Date.parse(savedUntil) : NaN; var plan = owner ? "vip" : (savedPlan === "premium" && !isNaN(untilMs) && untilMs > Date.now() ? "premium" : "free"); return { name: name, email: email, owner: owner, plan: plan, premiumUntil: plan === "premium" ? savedUntil : null, photo: null }; }
         /* Premium actif = zéro publicité (promesse Premium). */
-        function isPremiumActive() {
-          if (!sessionUser) return false;
-          if (sessionUser.plan !== "premium" && sessionUser.plan !== "vip") return false;
-          if (!sessionUser.premiumUntil) return true;
-          var until = Date.parse(sessionUser.premiumUntil);
-          return isNaN(until) || until > Date.now();
-        }
+        function isPremiumActive() { if (!sessionUser) return false; if (sessionUser.owner && sessionUser.plan === "vip") return true; if (sessionUser.plan !== "premium" || !sessionUser.premiumUntil) return false; var until = Date.parse(sessionUser.premiumUntil); return !isNaN(until) && until > Date.now(); }
         /* ----- Session durable : sauvegardée dans le navigateur (localStorage)
            pour survivre à la fermeture de l'onglet et du navigateur. ----- */
         var SESSION_KEY = "swifttflix_session_v1";
@@ -5403,6 +5407,10 @@
             updatePayBar();
           });
         });
+        function waProofLink() { var email = sessionUser && sessionUser.email ? sessionUser.email : (lang === "en" ? "(not signed in)" : lang === "kr" ? "(pa konekte)" : "(non connecté)"); var msg = lang === "en" ? "Hello SWIFTT FLIX, here is my payment proof.\nPlan: " + planName() + " — " + PLANS[selPlan].price + " HTG\nPayment method: " + methodName() + "\nAccount e-mail: " + email + "\nI am attaching the proof screenshot." : lang === "kr" ? "Bonjou SWIFTT FLIX, men prèv peman mwen.\nFòmil: " + planName() + " — " + PLANS[selPlan].price + " HTG\nMwayen peman: " + methodName() + "\nImèl kont: " + email + "\nM ap voye capture prèv la." : "Bonjour SWIFTT FLIX, voici ma preuve de paiement.\nFormule : " + planName() + " — " + PLANS[selPlan].price + " HTG\nMoyen de paiement : " + methodName() + "\nE-mail du compte : " + email + "\nJe joins la capture de la preuve."; return "https://wa.me/18735972113?text=" + encodeURIComponent(msg); }
+        function waTrialLink() { var email = sessionUser && sessionUser.email ? sessionUser.email : (lang === "en" ? "(not signed in)" : lang === "kr" ? "(pa konekte)" : "(non connecté)"); var msg = lang === "en" ? "Hello SWIFTT FLIX, I would like my 3-day free Premium trial.\nAccount e-mail: " + email : lang === "kr" ? "Bonjou SWIFTT FLIX, mwen vle esè Premium gratis 3 jou mwen an.\nImèl kont: " + email : "Bonjour SWIFTT FLIX, je demande mon essai Premium gratuit de 3 jours.\nE-mail du compte : " + email; return "https://wa.me/18735972113?text=" + encodeURIComponent(msg); }
+        document.getElementById("wa-proof").addEventListener("click", function () { window.open(waProofLink(), "_blank", "noopener"); });
+        document.getElementById("wa-trial").addEventListener("click", function () { window.open(waTrialLink(), "_blank", "noopener"); });
         document.getElementById("pay-btn").addEventListener("click", function () {
           if (!sessionUser) { openLogin("login", true); return; }
           var body = "<p><strong>" + esc(planName()) + " — " + PLANS[selPlan].price + " HTG</strong> · " + esc(methodName()) + "</p>";
@@ -5414,7 +5422,7 @@
           } else {
             body += "<p>" + esc(t("pay_final_text")) + "</p>";
           }
-          openInfo(t("pay_final_title"), body);
+          body += '<p><a class="btn btn-gold" href="' + waProofLink() + '" target="_blank" rel="noopener">' + esc(t("wa_proof_btn")) + "</a></p>"; openInfo(t("pay_final_title"), body);
         });
         document.getElementById("pay-create").addEventListener("click", function () { openLogin("signup", true); });
 
@@ -5914,19 +5922,7 @@
         /* Premium actif (session du site) = zéro pub, partout.
            Propriétaires (vip) et abonnés Premium non expirés inclus. */
         var OWNER_EMAILS = ["andybazelais380@gmail.com", "4ndysuperman@gmail.com", "andybazelais7@gmail.com"];
-        function premiumActive() {
-          try {
-            var raw = localStorage.getItem("swifttflix_session_v1");
-            if (!raw) return false;
-            var d = JSON.parse(raw);
-            if (!d || !d.email) return false;
-            if (OWNER_EMAILS.indexOf(String(d.email).trim().toLowerCase()) !== -1) return true;
-            if (d.plan !== "premium" && d.plan !== "vip") return false;
-            if (!d.premium_until) return true;
-            var until = Date.parse(d.premium_until);
-            return isNaN(until) || until > Date.now();
-          } catch (e) { return false; }
-        }
+        function premiumActive() { try { var raw = localStorage.getItem("swifttflix_session_v1"); if (!raw) return false; var d = JSON.parse(raw); if (!d || !d.email) return false; if (OWNER_EMAILS.indexOf(String(d.email).trim().toLowerCase()) !== -1) return true; if (d.plan !== "premium" || !d.premium_until) return false; var until = Date.parse(d.premium_until); return !isNaN(until) && until > Date.now(); } catch (e) { return false; } }
         function has(name) { return !premiumActive() && !!(cfg.enabled && slots[name] && String(slots[name]).trim()); }
         function refreshHomeSlots() {
           document.querySelectorAll("[data-ad-slot]").forEach(function (box) {
@@ -6050,7 +6046,7 @@
     <script>
       (function () {
         var ua = navigator.userAgent || "";
-        var inApp = /; wv\)/.test(ua) || /SWIFTTFLIX/i.test(ua);
+        var inApp = /; wv\)/.test(ua) || /SWIFTTFLIX/i.test(ua); try { if ((document.referrer || "").indexOf("android-app://com.andyswiftt.swifttflix") === 0) sessionStorage.setItem("swiftt_in_app", "1"); if (sessionStorage.getItem("swiftt_in_app") === "1") inApp = true; } catch (e) {}
         var footerBtn = document.getElementById("footer-app");
         if (inApp) { if (footerBtn) footerBtn.style.display = "none"; return; }
         if (!/Android/i.test(ua)) return;
@@ -6086,5 +6082,6 @@
       })();
     </script>
 
+  <script>if ("serviceWorker" in navigator && location.protocol === "https:") { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); }</script>
   </body>
 </html>

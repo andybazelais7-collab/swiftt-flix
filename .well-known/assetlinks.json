@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.andyswiftt.swifttflix",
+      "sha256_cert_fingerprints": [
+        "49:70:F2:69:E7:5F:A6:1A:F1:93:68:1E:5D:A2:08:AB:52:EF:87:69:92:90:4A:C5:54:D0:00:8D:3A:71:19:EE"
+      ]
+    }
+  }
+]

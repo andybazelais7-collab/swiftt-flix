@@ -1,0 +1,33 @@
+{
+  "name": "SWIFTT FLIX",
+  "short_name": "SWIFTT FLIX",
+  "description": "Vidéos IA, séries et films — SWIFTT FLIX par ANDY SWIFTT LLC.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0620",
+  "theme_color": "#0B0620",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
