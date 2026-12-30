@@ -5932,13 +5932,12 @@
           var gb = this; gb.disabled = true;
           var gl = gb.querySelector("[data-i18n]"); if (gl) gl.textContent = t("auth_google_opening");
           showNote("auth-note", t("auth_google_opening"), false);
-          /* Connexion Google via Supabase Auth (OAuth) : redirection vers Google,
-             puis retour avec le jeton de session. Dans l'app APK (pont JS
-             SwifttApp), le retour passe par swifttflix://auth-callback pour
-             rouvrir DANS l'app ; dans le navigateur, retour sur le site. */
-          var inSwifttApp = false;
-          try { inSwifttApp = !!(window.SwifttApp && window.SwifttApp.isApp && window.SwifttApp.isApp()); } catch (e) {}
-          var redirect = inSwifttApp ? "swifttflix://auth-callback" : "https://flix.andyswiftt.online/";
+          /* Connexion Google via Supabase Auth (OAuth) : exactement comme
+             sur le site web, dans le navigateur comme dans l'app APK.
+             L'APK garde tout le flux Google dans sa WebView (choix du
+             compte inclus) et le retour arrive sur le site, dans l'app,
+             avec le jeton de session. Aucune etape dashboard requise. */
+          var redirect = "https://flix.andyswiftt.online/";
           window.location.assign(SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(redirect));
         });
         /* Retour de Google : le jeton arrive dans le # de l'adresse. */
@@ -6406,7 +6405,7 @@
         }
         function openNoel() { buildNoel(); openPage(noelOverlay); }
 
-        document.getElementById("footer-app").addEventListener("click", function () { window.location.href = "https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/swiftt-flix-v1.2.apk?download=swiftt-flix.apk"; });
+        document.getElementById("footer-app").addEventListener("click", function () { window.location.href = "https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/swiftt-flix-v1.3.apk?download=swiftt-flix.apk"; });
 
         /* ----- Navigation du bas (mobile) ----- */
         function goHome() {
@@ -6481,7 +6480,7 @@
            Messages admin = table Supabase help_messages (SQL à exécuter par
            Boss : help-messages-sql.sql). Avant le SQL, l'envoi échoue
            proprement et propose WhatsApp — jamais de faux « envoyé ». */
-        var HELP_APK_URL = "https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/swiftt-flix-v1.2.apk?download=swiftt-flix.apk";
+        var HELP_APK_URL = "https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/swiftt-flix-v1.3.apk?download=swiftt-flix.apk";
         var HELP_TOPICS = [
           { id: "price", q: "help_q_price", a: "help_a_price", keys: ["prix", "price", "pri", "combien", "konbyen", "how much", "coute", "koute", "300", "750", "htg", "goud", "gourde"] },
           { id: "pay", q: "help_q_pay", a: "help_a_pay", keys: ["payer", "pay", "peye", "moncash", "binance", "preuve", "prev", "proof", "paiement", "peman", "payment"] },
@@ -7080,7 +7079,7 @@
         </div>
       </div>
       <div class="apk-actions">
-        <a class="apk-dl" id="apk-dl" href="https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/swiftt-flix-v1.2.apk?download=swiftt-flix.apk" data-i18n="apk_btn">Télécharger l'APK</a>
+        <a class="apk-dl" id="apk-dl" href="https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/swiftt-flix-v1.3.apk?download=swiftt-flix.apk" data-i18n="apk_btn">Télécharger l'APK</a>
         <button class="apk-later" id="apk-later" type="button" data-i18n="apk_later">Plus tard</button>
       </div>
     </div>
