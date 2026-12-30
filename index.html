@@ -1550,6 +1550,13 @@
       .player-ad-preroll .ad-body>*{max-width:100%}
       .ad-skip{min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:linear-gradient(90deg,#ff2d96,#8b3dff);color:#fff;font-weight:800;cursor:pointer}
       .ad-skip[disabled]{background:rgba(255,255,255,.16);color:rgba(255,255,255,.75);cursor:default}
+      .flix-toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); z-index: 400; max-width: min(92vw, 420px); padding: 12px 18px; border-radius: 999px; background: rgba(24,14,48,.96); border: 1px solid rgba(167,139,250,.55); color: #fff; font-size: 14px; font-weight: 700; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+      .flix-toast.show { opacity: 1; transform: translate(-50%, 0); }
+      .ptr-indicator { position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 50%; z-index: 390; display: flex; align-items: center; gap: 9px; padding: 9px 16px 9px 12px; border-radius: 999px; background: rgba(24,14,48,.94); border: 1px solid rgba(167,139,250,.55); color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 12px 34px rgba(0,0,0,.5); transform: translate(-50%,-70px); opacity: 0; pointer-events: none; }
+      .ptr-spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(167,139,250,.35); border-top-color: #c4b5fd; }
+      .ptr-indicator.spin .ptr-spinner { animation: ptr-spin .7s linear infinite; }
+      @keyframes ptr-spin { to { transform: rotate(360deg); } }
+      .avatar-initial { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg,#7c3aed,#db2777); color: #fff; font-weight: 900; font-size: 15px; }
     </style>
   
 <link rel="icon" type="image/png" sizes="512x512" href="https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/logo-swiftt-flix.png">
@@ -2858,7 +2865,22 @@
           auth_code_send: "Recevoir un code",
           auth_code_btn: "Valider le code",
           auth_soon: "Cette option arrive très bientôt — continuez avec votre e-mail et votre mot de passe.",
-          auth_error: "Vérifiez votre e-mail et un mot de passe d'au moins 4 caractères.",
+          auth_error: "Vérifiez votre e-mail et un mot de passe d'au moins 6 caractères.",
+          auth_wrong_pass: "Mot de passe incorrect — ou ce compte n'existe pas encore. Vérifiez, ou créez votre compte avec le même e-mail.",
+          auth_confirm_email: "Compte créé ! Vérifiez votre boîte e-mail et cliquez le lien de confirmation, puis connectez-vous.",
+          auth_not_confirmed: "E-mail pas encore confirmé : cliquez le lien reçu par e-mail, puis réessayez.",
+          auth_exists: "Un compte existe déjà avec cet e-mail. Connectez-vous, ou utilisez « Mot de passe oublié ? ».",
+          auth_weak_pass: "Mot de passe trop faible : 6 caractères minimum.",
+          auth_network: "Problème de connexion. Vérifiez votre internet puis réessayez.",
+          auth_busy: "Un instant…",
+          auth_forgot_sent: "Si un compte existe avec cet e-mail, un lien de réinitialisation vient d'être envoyé.",
+          auth_code_sent: "Code envoyé ! Vérifiez votre boîte e-mail.",
+          auth_logout_done: "Vous êtes déconnecté. À bientôt !",
+          auth_migration: "Les anciens comptes locaux ont été remplacés par de vrais comptes : créez votre compte avec le même e-mail, ou continuez avec Google.",
+          prof_plan_premium: "Premium",
+          prof_saved: "Profil enregistré.",
+          refresh_pull: "Tirez pour actualiser",
+          refresh_release: "Relâchez pour actualiser",
           auth_code_error: "Code incorrect ou expiré. Vérifiez le code reçu par e-mail.",
           login_prem_note: "Connectez-vous ou créez un compte pour finaliser votre abonnement Premium.",
           show_pass: "Afficher le mot de passe",
@@ -3212,7 +3234,22 @@
           auth_code_send: "Get a code",
           auth_code_btn: "Validate the code",
           auth_soon: "This option is coming very soon — please continue with your email and password.",
-          auth_error: "Check your email and a password of at least 4 characters.",
+          auth_error: "Check your email and a password of at least 6 characters.",
+          auth_wrong_pass: "Incorrect password — or this account does not exist yet. Check it, or create your account with the same email.",
+          auth_confirm_email: "Account created! Check your inbox and click the confirmation link, then log in.",
+          auth_not_confirmed: "Email not confirmed yet: click the link in your inbox, then try again.",
+          auth_exists: "An account already exists with this email. Log in, or use \"Forgot your password?\".",
+          auth_weak_pass: "Password too weak: at least 6 characters.",
+          auth_network: "Connection problem. Check your internet and try again.",
+          auth_busy: "One moment…",
+          auth_forgot_sent: "If an account exists with this email, a reset link has just been sent.",
+          auth_code_sent: "Code sent! Check your inbox.",
+          auth_logout_done: "You are logged out. See you soon!",
+          auth_migration: "Old local accounts were replaced by real accounts: create your account with the same email, or continue with Google.",
+          prof_plan_premium: "Premium",
+          prof_saved: "Profile saved.",
+          refresh_pull: "Pull to refresh",
+          refresh_release: "Release to refresh",
           auth_code_error: "Incorrect or expired code. Check the code you received by email.",
           login_prem_note: "Log in or create an account to complete your Premium subscription.",
           show_pass: "Show password",
@@ -3292,7 +3329,7 @@
           dash_delete_blocked: "Supabase refused the deletion: the review is still visible. A DELETE policy is missing — in Supabase: Table Editor → reviews → RLS policies, add a public DELETE policy, then try again here.",
           dash_deleted_ok: "Review deleted."
         },
-        kr: {"doc_title": "SWIFTT FLIX — Videyo IA", "brand_home": "SWIFTT FLIX — Akèy", "nav_label": "Navigasyon", "nav_home": "Akèy", "nav_catalog": "Katalòg", "nav_series": "Seri IA", "nav_mylist": "Lis Mwen", "nav_discover": "Dekouvri", "nav_premium": "Premium", "nav_search": "Chèche", "nav_films": "Film", "nav_series_label": "Seri", "nav_animations": "Animasyon", "nav_categories": "Kategori", "nav_originals": "Orijinal", "header_add": "+ Ajoute yon videyo", "header_add_short": "+ Videyo", "hero_kicker_featured": "An vedèt sou SWIFTT FLIX", "hero_lead": "Tout videyo IA yo, menm kote : seri, film ak kreyasyon orijinal. Peze « play » epi gade — gratis, san kont.", "hero_watch": "Gade", "hero_more": "Plis enfòmasyon", "hero_browse": "Gade katalòg la", "search_ph": "Chèche yon videyo…", "search_title": "Rezilta rechèch", "search_empty_q": "Ekri yon mo pou w chèche nan katalòg la.", "row_trending": "Tandans", "row_mylist": "Lis Mwen", "row_continue": "Kontinye gade", "row_top10": "Top 10", "row_new": "Nouvo", "row_series": "Seri IA", "row_reco": "Rekòmande pou ou", "row_films": "Film", "see_all": "Wè tout", "badge_new": "Nouvo", "empty_title": "Pa gen videyo pou kounya", "similar_title": "Tit ki sanble", "detail_close": "Fèmen fich la", "facts_category": "Kategori", "facts_duration": "Dire", "facts_year": "Ane", "list_add": "Ajoute nan Lis Mwen", "list_remove": "Retire nan Lis Mwen", "footer_tag": "Videyo IA, seri ak film — gade gratis sou telefòn ou.", "footer_nav": "Navigasyon", "footer_rights": "© 2026 SWIFTT FLIX. Tout dwa rezève.", "footer_free": "Gratis", "player_close": "Fèmen lectè a", "player_error": "Videyo sa a pa disponib pou kounya.", "pl_play": "Jwe", "pl_pause": "Poz", "pl_back10": "Retounen 10 segonn", "pl_fwd10": "Avanse 10 segonn", "pl_quality": "Kalite", "pl_quality_auto": "Otomatik", "pl_audio": "Odio", "pl_subs": "Sou-tit", "pl_full": "Plen ekran", "pl_next": "Epizòd apre a", "pl_upnext": "Apre sa", "pl_restart": "Rekòmanse", "untitled": "San tit", "back_aria": "Retounen", "close_aria": "Fèmen", "browse_title": "Katalòg", "browse_films": "Film", "browse_series": "Seri", "browse_anim": "Animasyon", "browse_categories": "Kategori", "categories_hint": "Chwazi yon kategori pou w wè videyo yo.", "space_empty": "Pa gen anyen isit la pou kounya.", "prem_top": "SWIFTT FLIX Premium", "prem_h1": "Videyo IA yo, san limit.", "prem_vip_title": "Ou VIP 👑", "prem_vip_text": "Tout debloke, zewo pub, pa gen anyen pou w peye.", "prem_active_title": "Premium aktif 👑", "prem_active_text": "Tout debloke, zewo pub.", "prem_until": "Aktif jiska", "plan_monthly": "Chak mwa", "per_month": "pa mwa", "plan_quarter": "3 mwa", "for_3months": "pou 3 mwa", "plan_save": "-17%", "method_topup_t": "MonCash, Binance oswa USDT", "method_topup_sub1": "Peman manyèl : voye montan an, apre voye prèv la sou WhatsApp", "method_topup_sub2": "Aktivasyon pa ekip SWIFTT FLIX apre verifikasyon prèv la — pa gen aktivasyon otomatik", "copy_btn": "Kopye", "copied_btn": "Kopye ✓", "prem_check1": "Ou voye montan an pa MonCash oswa Binance nan kowòdone ki parèt yo", "prem_check2": "Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp — kenbe prèv ou jiskaske yo aktive w", "prem_check3": "Yon sèl peman : anyen pa preleve apre", "prem_faq_h": "Kesyon yo poze souvan", "faq4_q": "Kilè Premium mwen an aktive ?", "faq4_a": "Apre nou resevwa prèv la sou WhatsApp, ekip la aktive Premium manyèlman. Kenbe prèv ou jiskaske yo aktive w.", "faq5_q": "Kijan esè gratis 3 jou a mache ?", "faq5_a": "Mande esè gratis 3 jou a sou WhatsApp ak imèl kont ou. Pa gen kat yo mande, anyen pa debite, pa gen renouvèlman otomatik : apre 3 jou kont la retounen Gratis si w pa peye yon fòmil.", "faq6_q": "Kijan pou m anile / pa renouvle ?", "faq6_a": "Pa gen renouvèlman otomatik : tou senpleman pa peye ankò, oswa ekri nou sou WhatsApp. Premium rete aktif jiska fen peryòd ou te peye a.", "pay_newhere": "Ou nouvo isit la ?", "pay_create": "Kreye yon kont", "pay_final_title": "Dènye etap la", "auth_tab_login": "Konekte", "auth_tab_signup": "Kreye kont", "auth_google": "Kontinye ak Google", "auth_or": "oswa", "auth_name_ph": "Non ou", "auth_email_ph": "Imèl ou", "auth_pass_ph": "Modpas", "auth_forgot": "Modpas bliye ?", "auth_login_btn": "Konekte", "auth_signup_btn": "Kreye kont mwen", "prof_plan_free": "Gratis", "prof_plan_vip": "VIP", "prof_premium_btn": "Pase Premium", "prof_logout": "Dekonekte", "footer_browse": "Dekouvri", "footer_account": "Kont", "footer_help": "Èd", "footer_premium": "Pase Premium", "footer_profile": "Pwofil mwen", "footer_login": "Konekte", "footer_help_center": "Sant èd", "footer_terms": "Kondisyon", "footer_privacy": "Konfidansyalite", "footer_credits": "Kredi", "footer_ads": "Piblisite", "footer_app": "Telechaje aplikasyon an", "apk_title": "Aplikasyon SWIFTT FLIX la la !", "apk_text": "Telechaje APK la (394 Ko) epi gade seri w yo an plen ekran.", "apk_btn": "Telechaje APK la", "apk_later": "Pita", "footer_made": "Kreye pa Andy Swiftt LLC", "wa_proof_btn": "Voye prèv mwen sou WhatsApp", "wa_trial_btn": "Mande esè gratis 3 jou mwen an", "review_spam": "Tanpri tann yon minit anvan w pibliye yon lòt avi.", "reviews_h": "Avi vizitè yo", "review_name": "Non ou", "review_name_ph": "Eg. : Marie", "review_rating": "Nòt ou", "review_message": "Avi ou", "review_msg_ph": "Sa w panse de SWIFTT FLIX…", "review_send": "Pibliye avi mwen", "review_sending": "Ap voye…", "review_thanks": "Mèsi pou avi ou !", "review_error": "Tanpri ranpli non ou, avi ou, epi chwazi yon nòt.", "review_none": "Pa gen avi ankò. Se premye a !", "info_help_t": "Sant èd",
+        kr: {"doc_title": "SWIFTT FLIX — Videyo IA", "brand_home": "SWIFTT FLIX — Akèy", "nav_label": "Navigasyon", "nav_home": "Akèy", "nav_catalog": "Katalòg", "nav_series": "Seri IA", "nav_mylist": "Lis Mwen", "nav_discover": "Dekouvri", "nav_premium": "Premium", "nav_search": "Chèche", "nav_films": "Film", "nav_series_label": "Seri", "nav_animations": "Animasyon", "nav_categories": "Kategori", "nav_originals": "Orijinal", "header_add": "+ Ajoute yon videyo", "header_add_short": "+ Videyo", "hero_kicker_featured": "An vedèt sou SWIFTT FLIX", "hero_lead": "Tout videyo IA yo, menm kote : seri, film ak kreyasyon orijinal. Peze « play » epi gade — gratis, san kont.", "hero_watch": "Gade", "hero_more": "Plis enfòmasyon", "hero_browse": "Gade katalòg la", "search_ph": "Chèche yon videyo…", "search_title": "Rezilta rechèch", "search_empty_q": "Ekri yon mo pou w chèche nan katalòg la.", "row_trending": "Tandans", "row_mylist": "Lis Mwen", "row_continue": "Kontinye gade", "row_top10": "Top 10", "row_new": "Nouvo", "row_series": "Seri IA", "row_reco": "Rekòmande pou ou", "row_films": "Film", "see_all": "Wè tout", "badge_new": "Nouvo", "empty_title": "Pa gen videyo pou kounya", "similar_title": "Tit ki sanble", "detail_close": "Fèmen fich la", "facts_category": "Kategori", "facts_duration": "Dire", "facts_year": "Ane", "list_add": "Ajoute nan Lis Mwen", "list_remove": "Retire nan Lis Mwen", "footer_tag": "Videyo IA, seri ak film — gade gratis sou telefòn ou.", "footer_nav": "Navigasyon", "footer_rights": "© 2026 SWIFTT FLIX. Tout dwa rezève.", "footer_free": "Gratis", "player_close": "Fèmen lectè a", "player_error": "Videyo sa a pa disponib pou kounya.", "pl_play": "Jwe", "pl_pause": "Poz", "pl_back10": "Retounen 10 segonn", "pl_fwd10": "Avanse 10 segonn", "pl_quality": "Kalite", "pl_quality_auto": "Otomatik", "pl_audio": "Odio", "pl_subs": "Sou-tit", "pl_full": "Plen ekran", "pl_next": "Epizòd apre a", "pl_upnext": "Apre sa", "pl_restart": "Rekòmanse", "untitled": "San tit", "back_aria": "Retounen", "close_aria": "Fèmen", "browse_title": "Katalòg", "browse_films": "Film", "browse_series": "Seri", "browse_anim": "Animasyon", "browse_categories": "Kategori", "categories_hint": "Chwazi yon kategori pou w wè videyo yo.", "space_empty": "Pa gen anyen isit la pou kounya.", "prem_top": "SWIFTT FLIX Premium", "prem_h1": "Videyo IA yo, san limit.", "prem_vip_title": "Ou VIP 👑", "prem_vip_text": "Tout debloke, zewo pub, pa gen anyen pou w peye.", "prem_active_title": "Premium aktif 👑", "prem_active_text": "Tout debloke, zewo pub.", "prem_until": "Aktif jiska", "plan_monthly": "Chak mwa", "per_month": "pa mwa", "plan_quarter": "3 mwa", "for_3months": "pou 3 mwa", "plan_save": "-17%", "method_topup_t": "MonCash, Binance oswa USDT", "method_topup_sub1": "Peman manyèl : voye montan an, apre voye prèv la sou WhatsApp", "method_topup_sub2": "Aktivasyon pa ekip SWIFTT FLIX apre verifikasyon prèv la — pa gen aktivasyon otomatik", "copy_btn": "Kopye", "copied_btn": "Kopye ✓", "prem_check1": "Ou voye montan an pa MonCash oswa Binance nan kowòdone ki parèt yo", "prem_check2": "Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp — kenbe prèv ou jiskaske yo aktive w", "prem_check3": "Yon sèl peman : anyen pa preleve apre", "prem_faq_h": "Kesyon yo poze souvan", "faq4_q": "Kilè Premium mwen an aktive ?", "faq4_a": "Apre nou resevwa prèv la sou WhatsApp, ekip la aktive Premium manyèlman. Kenbe prèv ou jiskaske yo aktive w.", "faq5_q": "Kijan esè gratis 3 jou a mache ?", "faq5_a": "Mande esè gratis 3 jou a sou WhatsApp ak imèl kont ou. Pa gen kat yo mande, anyen pa debite, pa gen renouvèlman otomatik : apre 3 jou kont la retounen Gratis si w pa peye yon fòmil.", "faq6_q": "Kijan pou m anile / pa renouvle ?", "faq6_a": "Pa gen renouvèlman otomatik : tou senpleman pa peye ankò, oswa ekri nou sou WhatsApp. Premium rete aktif jiska fen peryòd ou te peye a.", "pay_newhere": "Ou nouvo isit la ?", "pay_create": "Kreye yon kont", "pay_final_title": "Dènye etap la", "auth_tab_login": "Konekte", "auth_tab_signup": "Kreye kont", "auth_google": "Kontinye ak Google", "auth_or": "oswa", "auth_name_ph": "Non ou", "auth_email_ph": "Imèl ou", "auth_pass_ph": "Modpas", "auth_forgot": "Modpas bliye ?", "auth_login_btn": "Konekte", "auth_signup_btn": "Kreye kont mwen", "prof_plan_free": "Gratis", "prof_plan_vip": "VIP", "prof_premium_btn": "Pase Premium", "prof_logout": "Dekonekte", "auth_wrong_pass": "Modpas la pa bon — oswa kont sa a poko egziste. Verifye, oswa kreye kont ou ak menm imèl la.", "auth_confirm_email": "Kont la kreye ! Verifye bwat imèl ou, klike lyen konfimasyon an, epi konekte.", "auth_not_confirmed": "Imèl la poko konfime : klike lyen ou resevwa nan imèl la, epi eseye ankò.", "auth_exists": "Yon kont deja egziste ak imèl sa a. Konekte, oswa itilize « Modpas bliye ? ».", "auth_weak_pass": "Modpas la twò fèb : 6 karaktè minimòm.", "auth_network": "Pwoblèm koneksyon. Verifye entènèt ou epi eseye ankò.", "auth_busy": "Yon ti moman…", "auth_forgot_sent": "Si yon kont egziste ak imèl sa a, nou voye yon lyen pou chanje modpas la.", "auth_code_sent": "Kòd la voye ! Verifye bwat imèl ou.", "auth_logout_done": "Ou dekonekte. N a wè pita !", "auth_migration": "Ansyen kont lokal yo ranplase pa vrai kont : kreye kont ou ak menm imèl la, oswa kontinye ak Google.", "prof_plan_premium": "Premium", "prof_saved": "Pwofil la anrejistre.", "refresh_pull": "Rale pou rafrechi", "refresh_release": "Lage pou rafrechi", "footer_browse": "Dekouvri", "footer_account": "Kont", "footer_help": "Èd", "footer_premium": "Pase Premium", "footer_profile": "Pwofil mwen", "footer_login": "Konekte", "footer_help_center": "Sant èd", "footer_terms": "Kondisyon", "footer_privacy": "Konfidansyalite", "footer_credits": "Kredi", "footer_ads": "Piblisite", "footer_app": "Telechaje aplikasyon an", "apk_title": "Aplikasyon SWIFTT FLIX la la !", "apk_text": "Telechaje APK la (394 Ko) epi gade seri w yo an plen ekran.", "apk_btn": "Telechaje APK la", "apk_later": "Pita", "footer_made": "Kreye pa Andy Swiftt LLC", "wa_proof_btn": "Voye prèv mwen sou WhatsApp", "wa_trial_btn": "Mande esè gratis 3 jou mwen an", "review_spam": "Tanpri tann yon minit anvan w pibliye yon lòt avi.", "reviews_h": "Avi vizitè yo", "review_name": "Non ou", "review_name_ph": "Eg. : Marie", "review_rating": "Nòt ou", "review_message": "Avi ou", "review_msg_ph": "Sa w panse de SWIFTT FLIX…", "review_send": "Pibliye avi mwen", "review_sending": "Ap voye…", "review_thanks": "Mèsi pou avi ou !", "review_error": "Tanpri ranpli non ou, avi ou, epi chwazi yon nòt.", "review_none": "Pa gen avi ankò. Se premye a !", "info_help_t": "Sant èd",
  "info_terms_t": "Kondisyon", "info_terms_b": "<p>SWIFTT FLIX se platfòm videyo IA ANDY SWIFTT LLC.</p><p><strong>Premium.</strong> 300 HTG pou yon mwa, 750 HTG pou 3 mwa. Peman manyèl MonCash / Binance, yon sèl peman, pa gen renouvèlman otomatik. Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp. Esè gratis 3 jou a mande sou WhatsApp, san kat.</p>", "info_privacy_t": "Politik konfidansyalite", "info_privacy_b": "<p><strong>SWIFTT FLIX</strong> se ANDY SWIFTT LLC ki pibliye l.</p><p><strong>Done nou kolekte.</strong> Si w kreye yon kont : imèl ak non ou. Estatistik vizit ak lekti (paj, videyo, dire, peyi apwoksimatif), avi w pibliye, ak preferans sou aparèy ou (lang, lis, sesyon).</p><p><strong>Piblisite.</strong> Kont gratis yo wè piblisite Adsterra ; Premium zewo pub.</p><p><strong>Peman.</strong> Peman manyèl MonCash / Binance : nou pa wè kat ou ni kòd PIN ou.</p><p><strong>Kontak.</strong> WhatsApp +1 873 597 2113.</p>"}
       };
 
@@ -5567,7 +5604,7 @@
         function isOwnerEmail(email) {
           return OWNER_EMAILS.indexOf(String(email || "").trim().toLowerCase()) !== -1;
         }
-        function makeSession(name, email, savedPlan, savedUntil) { var owner = isOwnerEmail(email); var untilMs = savedUntil ? Date.parse(savedUntil) : NaN; var plan = owner ? "vip" : (savedPlan === "premium" && !isNaN(untilMs) && untilMs > Date.now() ? "premium" : "free"); return { name: name, email: email, owner: owner, plan: plan, premiumUntil: plan === "premium" ? savedUntil : null, photo: null }; }
+        function makeSession(name, email, savedPlan, savedUntil, verified) { var owner = !!verified && isOwnerEmail(email); var untilMs = savedUntil ? Date.parse(savedUntil) : NaN; var plan = owner ? "vip" : (verified && savedPlan === "premium" && !isNaN(untilMs) && untilMs > Date.now() ? "premium" : "free"); return { name: name, email: email, owner: owner, plan: plan, premiumUntil: plan === "premium" ? savedUntil : null, photo: null, verified: !!verified }; }
         /* Premium actif = zéro publicité (promesse Premium). */
         function isPremiumActive() { if (!sessionUser) return false; if (sessionUser.owner && sessionUser.plan === "vip") return true; if (sessionUser.plan !== "premium" || !sessionUser.premiumUntil) return false; var until = Date.parse(sessionUser.premiumUntil); return !isNaN(until) && until > Date.now(); }
         /* ----- Session durable : sauvegardée dans le navigateur (localStorage)
@@ -5576,7 +5613,7 @@
         function saveSession() {
           try {
             if (!sessionUser) { localStorage.removeItem(SESSION_KEY); return; }
-            var data = { name: sessionUser.name, email: sessionUser.email, photo: sessionUser.photo || null, plan: sessionUser.plan, premium_until: sessionUser.premiumUntil || null };
+            var data = { name: sessionUser.name, email: sessionUser.email, photo: sessionUser.photo || null, plan: sessionUser.plan, premium_until: sessionUser.premiumUntil || null, verified: !!sessionUser.verified };
             try {
               localStorage.setItem(SESSION_KEY, JSON.stringify(data));
             } catch (e) {
@@ -5592,9 +5629,17 @@
             if (!raw) return;
             var data = JSON.parse(raw);
             if (!data || !data.email) return;
-            /* owner / plan sont recalculés depuis l'e-mail : le badge PRO VIP
-               et le bouton Admin reviennent avec la session restaurée. */
-            sessionUser = makeSession(data.name || String(data.email).split("@")[0], data.email, data.plan, data.premium_until);
+            /* Session vérifiée seulement : les anciennes sessions locales
+               (mot de passe jamais contrôlé) sont invalidées. Une session
+               Google/e-mail réelle a un refresh_token et sera revalidée. */
+            var hasRefresh = false;
+            try { hasRefresh = !!localStorage.getItem("flix-refresh-token"); } catch (e) {}
+            if (!data.verified && !hasRefresh) {
+              try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+              sessionUser = null;
+              return;
+            }
+            sessionUser = makeSession(data.name || String(data.email).split("@")[0], data.email, data.plan, data.premium_until, true);
             if (data.photo) sessionUser.photo = data.photo;
           } catch (e) { sessionUser = null; }
         }
@@ -5707,6 +5752,138 @@
           n.classList.remove("show");
           n.textContent = "";
         }
+        /* ----- Auth réelle Supabase (e-mail/mot de passe, code, Google) ----- */
+        var toastTimer = null;
+        function showToast(msg) {
+          var el = document.getElementById("flix-toast");
+          if (!el) return;
+          el.textContent = msg;
+          el.hidden = false;
+          requestAnimationFrame(function () { el.classList.add("show"); });
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            el.classList.remove("show");
+            setTimeout(function () { el.hidden = true; }, 300);
+          }, 3200);
+        }
+        function storeAuthTokens(d) {
+          if (!d) return;
+          if (d.access_token) {
+            AUTH_TOKEN = d.access_token;
+            try { sessionStorage.setItem("flix-auth-token", d.access_token); } catch (e) {}
+          }
+          if (d.refresh_token) {
+            try { localStorage.setItem("flix-refresh-token", d.refresh_token); } catch (e) {}
+          }
+        }
+        function clearAuthTokens() {
+          AUTH_TOKEN = "";
+          try { sessionStorage.removeItem("flix-auth-token"); } catch (e) {}
+          try { localStorage.removeItem("flix-refresh-token"); } catch (e) {}
+        }
+        function authRequest(path, body, token) {
+          var headers = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
+          if (token) headers["Authorization"] = "Bearer " + token;
+          return fetch(SUPABASE_URL + path, { method: "POST", headers: headers, body: JSON.stringify(body || {}) })
+            .then(function (r) {
+              return r.json().catch(function () { return {}; }).then(function (d) {
+                if (!r.ok) {
+                  var err = new Error((d && (d.msg || d.message || d.error_description || d.error)) || ("HTTP " + r.status));
+                  err.status = r.status;
+                  err.code = (d && (d.error_code || d.code || d.error)) || "";
+                  throw err;
+                }
+                return d;
+              });
+            });
+        }
+        function authErrorKey(err) {
+          var code = String((err && err.code) || "").toLowerCase();
+          var msg = String((err && err.message) || "").toLowerCase();
+          if (code.indexOf("email_not_confirmed") !== -1 || msg.indexOf("email not confirmed") !== -1) return "auth_not_confirmed";
+          if (code.indexOf("weak_password") !== -1 || msg.indexOf("password") !== -1 && msg.indexOf("at least") !== -1) return "auth_weak_pass";
+          if (code.indexOf("user_already_exists") !== -1 || msg.indexOf("already registered") !== -1 || msg.indexOf("already exists") !== -1) return "auth_exists";
+          if (code.indexOf("invalid_credentials") !== -1 || msg.indexOf("invalid login credentials") !== -1) return "auth_wrong_pass";
+          if (!err || !err.status) return "auth_network";
+          return "auth_wrong_pass";
+        }
+        function sessionFromUser(u, keepPhoto) {
+          var meta = (u && u.user_metadata) || {};
+          var name = meta.full_name || meta.name || String(u.email || "").split("@")[0];
+          var su = makeSession(name, u.email, meta.plan, meta.premium_until, true);
+          var photo = meta.avatar_url || meta.picture || meta.photo || keepPhoto || null;
+          if (photo) su.photo = photo;
+          return su;
+        }
+        function applyAuthSession(d) {
+          storeAuthTokens(d);
+          var u = d && d.user;
+          if (u && u.email) {
+            var keep = sessionUser && sessionUser.email === u.email ? sessionUser.photo : null;
+            sessionUser = sessionFromUser(u, keep);
+            saveSession();
+            updateProfileBtn();
+            return Promise.resolve(sessionUser);
+          }
+          return fetchCurrentUser().then(function (uu) {
+            if (!uu || !uu.email) throw new Error("no user");
+            sessionUser = sessionFromUser(uu, null);
+            saveSession();
+            updateProfileBtn();
+            return sessionUser;
+          });
+        }
+        function fetchCurrentUser() {
+          if (!AUTH_TOKEN) return Promise.resolve(null);
+          return fetch(SUPABASE_URL + "/auth/v1/user", { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + AUTH_TOKEN } })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .catch(function () { return null; });
+        }
+        /* Revalide la session restaurée et recharge le profil depuis le
+           serveur (nom/photo/plan) : jamais besoin de remplir à nouveau. */
+        function validateRestoredSession() {
+          var hasRefresh = false;
+          try { hasRefresh = !!localStorage.getItem("flix-refresh-token"); } catch (e) {}
+          if (!hasRefresh) return;
+          ensureAdminToken().then(function (ok) {
+            if (!ok) {
+              sessionUser = null;
+              saveSession();
+              clearAuthTokens();
+              updateProfileBtn();
+              return;
+            }
+            fetchCurrentUser().then(function (u) {
+              if (u && u.email) {
+                var keep = sessionUser && sessionUser.email === u.email ? sessionUser.photo : null;
+                sessionUser = sessionFromUser(u, keep);
+                saveSession();
+                updateProfileBtn();
+              } else {
+                sessionUser = null;
+                saveSession();
+                clearAuthTokens();
+                updateProfileBtn();
+              }
+            });
+          });
+        }
+        function syncProfileMetadata() {
+          if (!sessionUser || !AUTH_TOKEN) return Promise.resolve(false);
+          var data = { full_name: sessionUser.name };
+          if (sessionUser.photo && sessionUser.photo.length < 150000) data.photo = sessionUser.photo;
+          return fetch(SUPABASE_URL + "/auth/v1/user", {
+            method: "PUT",
+            headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json", "Authorization": "Bearer " + AUTH_TOKEN },
+            body: JSON.stringify({ data: data })
+          }).then(function (r) { return r.ok; }).catch(function () { return false; });
+        }
+        function setAuthBusy(busy) {
+          var btn = document.querySelector("#auth-form .btn-login");
+          if (btn) btn.disabled = !!busy;
+          var label = document.getElementById("auth-submit-label");
+          if (label) label.textContent = busy ? t("auth_busy") : t(authMode === "signup" ? "auth_signup_btn" : "auth_login_btn");
+        }
         function syncAuthTexts() {
           var signup = authMode === "signup";
           document.getElementById("tab-login").classList.toggle("active", !signup);
@@ -5756,22 +5933,25 @@
             var rtok = params.get("refresh_token");
             if (rtok) localStorage.setItem("flix-refresh-token", rtok);
           } catch (e) {}
-          fetch(SUPABASE_URL + "/auth/v1/user", { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + token } })
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (u) {
+          applyAuthSession({ access_token: token, refresh_token: params.get("refresh_token") })
+            .then(function () {
               cleanHash();
-              if (u && u.email) {
-                var meta = u.user_metadata || {};
-                sessionUser = makeSession(meta.full_name || meta.name || u.email.split("@")[0], u.email);
-                if (meta.avatar_url || meta.picture) sessionUser.photo = meta.avatar_url || meta.picture;
-                saveSession();
-                updateProfileBtn();
-                openProfile();
-              }
+              openProfile();
             })
-            .catch(function () { cleanHash(); });
+            .catch(function () {
+              cleanHash();
+              clearAuthTokens();
+              openLogin("login", false);
+              showNote("auth-note", t("auth_google_error"), true);
+            });
         })();
-        document.getElementById("forgot-btn").addEventListener("click", function () { showNote("auth-note", t("auth_soon"), false); });
+        document.getElementById("forgot-btn").addEventListener("click", function () {
+          var email = document.getElementById("auth-email").value.trim();
+          if (email.indexOf("@") === -1) { showNote("auth-note", t("auth_error"), true); return; }
+          authRequest("/auth/v1/recover", { email: email })
+            .then(function () { showNote("auth-note", t("auth_forgot_sent"), false); })
+            .catch(function () { showNote("auth-note", t("auth_network"), true); });
+        });
         document.getElementById("pass-eye").addEventListener("click", function () {
           var inp = document.getElementById("auth-pass");
           inp.type = inp.type === "password" ? "text" : "password";
@@ -5781,19 +5961,58 @@
           row.classList.toggle("open");
           this.setAttribute("aria-expanded", row.classList.contains("open") ? "true" : "false");
         });
-        document.getElementById("code-send").addEventListener("click", function () { showNote("code-note", t("auth_soon"), false); });
-        document.getElementById("code-submit").addEventListener("click", function () { showNote("code-note", t("auth_code_error"), true); });
+        document.getElementById("code-send").addEventListener("click", function () {
+          var email = document.getElementById("code-email").value.trim();
+          if (email.indexOf("@") === -1) { showNote("code-note", t("auth_error"), true); return; }
+          authRequest("/auth/v1/otp", { email: email, create_user: true })
+            .then(function () { showNote("code-note", t("auth_code_sent"), false); })
+            .catch(function (err) { showNote("code-note", t(authErrorKey(err)), true); });
+        });
+        document.getElementById("code-submit").addEventListener("click", function () {
+          var email = document.getElementById("code-email").value.trim();
+          var code = document.getElementById("code-value").value.trim();
+          if (email.indexOf("@") === -1 || code.length < 6) { showNote("code-note", t("auth_code_error"), true); return; }
+          authRequest("/auth/v1/verify", { type: "email", email: email, token: code })
+            .then(function (d) { return applyAuthSession(d); })
+            .then(function () { closePage(loginOverlay); openProfile(); })
+            .catch(function () { showNote("code-note", t("auth_code_error"), true); });
+        });
         document.getElementById("auth-form").addEventListener("submit", function (e) {
           e.preventDefault();
-          var email = document.getElementById("auth-email").value.trim();
+          var email = document.getElementById("auth-email").value.trim().toLowerCase();
           var pass = document.getElementById("auth-pass").value;
           var name = document.getElementById("auth-name").value.trim();
-          if (email.indexOf("@") === -1 || pass.length < 4) { showNote("auth-note", t("auth_error"), true); return; }
-          sessionUser = makeSession(name || email.split("@")[0], email);
-          saveSession();
-          closePage(loginOverlay);
-          updateProfileBtn();
-          openProfile();
+          if (email.indexOf("@") === -1 || pass.length < 6) { showNote("auth-note", t(pass.length && pass.length < 6 ? "auth_weak_pass" : "auth_error"), true); return; }
+          hideNote("auth-note");
+          setAuthBusy(true);
+          var done = function () { setAuthBusy(false); };
+          if (authMode === "signup") {
+            authRequest("/auth/v1/signup", { email: email, password: pass, data: { full_name: name || email.split("@")[0] } })
+              .then(function (d) {
+                if (d && d.access_token) {
+                  return applyAuthSession(d).then(function () { closePage(loginOverlay); openProfile(); });
+                }
+                var identities = d && d.identities;
+                if (identities && identities.length === 0) {
+                  showNote("auth-note", t("auth_exists"), true);
+                  return;
+                }
+                authMode = "login";
+                syncAuthTexts();
+                showNote("auth-note", t("auth_confirm_email"), false);
+              })
+              .catch(function (err) { showNote("auth-note", t(authErrorKey(err)), true); })
+              .then(done, done);
+          } else {
+            authRequest("/auth/v1/token?grant_type=password", { email: email, password: pass })
+              .then(function (d) { return applyAuthSession(d); })
+              .then(function () { closePage(loginOverlay); openProfile(); })
+              .catch(function (err) {
+                sessionUser = null;
+                showNote("auth-note", t(authErrorKey(err)), true);
+              })
+              .then(done, done);
+          }
         });
 
         /* ----- Profil ----- */
@@ -5835,8 +6054,10 @@
           syncAdminAccess();
           if (sessionUser && sessionUser.photo) {
             btn.innerHTML = '<img class="avatar-photo" src="' + esc(sessionUser.photo) + '" alt="" />';
+          } else if (sessionUser) {
+            btn.innerHTML = '<span class="avatar-initial">' + esc(String(sessionUser.name || sessionUser.email || "S").trim().charAt(0).toUpperCase()) + '</span>';
           } else {
-            btn.innerHTML = '<img class="avatar-photo" src="' + SITE_PHOTO + '" alt="" />';
+            btn.innerHTML = PERSON_SVG;
           }
           syncPremiumCtas();
         }
@@ -5861,7 +6082,7 @@
           document.getElementById("prof-email").textContent = sessionUser.email;
           syncProfAvatar();
           var planEl = document.getElementById("prof-plan");
-          if (sessionUser.owner) { planEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.4"/><path d="m12 6.1 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="currentColor" stroke="none"/><path d="m8.5 13.5-1.8 6.2 5.3-2.8 5.3 2.8-1.8-6.2"/></svg><span>' + esc(t("prof_plan_vip")) + '</span>'; } else { planEl.textContent = t("prof_plan_free"); }
+          if (sessionUser.owner) { planEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.4"/><path d="m12 6.1 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="currentColor" stroke="none"/><path d="m8.5 13.5-1.8 6.2 5.3-2.8 5.3 2.8-1.8-6.2"/></svg><span>' + esc(t("prof_plan_vip")) + '</span>'; } else if (sessionUser.plan === "premium") { planEl.textContent = t("prof_plan_premium"); } else { planEl.textContent = t("prof_plan_free"); }
           planEl.classList.toggle("tag-vip", !!sessionUser.owner);
           document.getElementById("prof-admin").hidden = !sessionUser.owner;
           syncPremiumCtas();
@@ -5891,6 +6112,7 @@
               saveSession();
               syncProfAvatar();
               updateProfileBtn();
+              ensureAdminToken().then(function () { syncProfileMetadata(); });
             }
             var img = new Image();
             img.onload = function () {
@@ -5931,6 +6153,8 @@
           this.hidden = true;
           fillProfile();
           updateProfileBtn();
+          ensureAdminToken().then(function () { syncProfileMetadata(); });
+          showToast(t("prof_saved"));
         });
         function closeProfile() {
           profileOverlay.classList.remove("open");
@@ -5940,10 +6164,24 @@
         document.getElementById("profile-close").addEventListener("click", closeProfile);
         profileOverlay.addEventListener("click", function (e) { if (e.target === profileOverlay) closeProfile(); });
         document.getElementById("prof-logout").addEventListener("click", function () {
-          sessionUser = null;
-          saveSession(); /* sessionUser vide : efface la session sauvegardée */
-          updateProfileBtn();
-          closeProfile();
+          var finish = function () {
+            sessionUser = null;
+            saveSession();
+            clearAuthTokens();
+            updateProfileBtn();
+            syncPremiumPage();
+            closeProfile();
+            if (typeof closeAdmin === "function") closeAdmin();
+            showToast(t("auth_logout_done"));
+          };
+          if (AUTH_TOKEN) {
+            fetch(SUPABASE_URL + "/auth/v1/logout", {
+              method: "POST",
+              headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + AUTH_TOKEN }
+            }).then(finish, finish);
+          } else {
+            finish();
+          }
         });
         document.getElementById("prof-list").addEventListener("click", function () {
           closeProfile();
@@ -6565,8 +6803,78 @@
 
         /* Retour sur le site : on retrouve la session sauvegardée (connecté
            automatiquement, même nom, même photo) sans rien refaire. */
+
+        /* ----- Pull-to-refresh : glisser vers le bas en haut de page ----- */
+        (function setupPullToRefresh() {
+          var ind = document.getElementById("ptr-indicator");
+          var label = document.getElementById("ptr-label");
+          if (!ind || !label) return;
+          var THRESHOLD = 80;
+          var startY = null, startX = null, pulling = false, refreshing = false;
+          function overlayOpen() {
+            return !!document.querySelector(".page-overlay.open, .overlay.open, #player.open, #detail.open");
+          }
+          function atTop() {
+            return (window.scrollY || document.documentElement.scrollTop || 0) <= 0;
+          }
+          function setIndicator(pull) {
+            var shown = Math.min(pull, 110);
+            ind.style.transform = "translate(-50%," + (-70 + shown) + "px)";
+            ind.style.opacity = pull > 8 ? "1" : "0";
+            label.textContent = t(pull >= THRESHOLD ? "refresh_release" : "refresh_pull");
+          }
+          function reset() {
+            startY = null; startX = null; pulling = false;
+            if (!refreshing) {
+              ind.style.transition = "transform .25s ease, opacity .25s ease";
+              ind.style.transform = "translate(-50%,-70px)";
+              ind.style.opacity = "0";
+              setTimeout(function () { ind.style.transition = ""; }, 260);
+            }
+          }
+          document.addEventListener("touchstart", function (e) {
+            if (refreshing || overlayOpen() || !atTop() || e.touches.length !== 1) { startY = null; return; }
+            startY = e.touches[0].clientY;
+            startX = e.touches[0].clientX;
+            pulling = false;
+          }, { passive: true });
+          document.addEventListener("touchmove", function (e) {
+            if (startY === null || refreshing || e.touches.length !== 1) return;
+            var dy = e.touches[0].clientY - startY;
+            var dx = Math.abs(e.touches[0].clientX - startX);
+            if (!pulling) {
+              if (dy > 12 && dy > dx * 1.4 && atTop() && !overlayOpen()) pulling = true;
+              else if (dy < -8 || dx > 24) { startY = null; return; }
+              else return;
+            }
+            if (pulling) {
+              e.preventDefault();
+              setIndicator(dy * 0.55);
+            }
+          }, { passive: false });
+          document.addEventListener("touchend", function (e) {
+            if (startY === null) return;
+            var endY = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : startY;
+            var pull = (endY - startY) * 0.55;
+            var wasPulling = pulling;
+            startY = null; startX = null; pulling = false;
+            if (wasPulling && pull >= THRESHOLD && !refreshing) {
+              refreshing = true;
+              ind.classList.add("spin");
+              ind.style.transition = "transform .2s ease, opacity .2s ease";
+              ind.style.transform = "translate(-50%,6px)";
+              ind.style.opacity = "1";
+              label.textContent = t("refresh_release");
+              setTimeout(function () { window.location.reload(); }, 250);
+            } else {
+              reset();
+            }
+          }, { passive: true });
+          document.addEventListener("touchcancel", reset, { passive: true });
+        })();
         restoreSession();
         updateProfileBtn();
+        validateRestoredSession();
 
         updatePayBar();
         setNoelCountdown();
@@ -6588,7 +6896,7 @@
         /* Premium actif (session du site) = zéro pub, partout.
            Propriétaires (vip) et abonnés Premium non expirés inclus. */
         var OWNER_EMAILS = ["andybazelais380@gmail.com", "4ndysuperman@gmail.com", "andybazelais7@gmail.com"];
-        function premiumActive() { try { var raw = localStorage.getItem("swifttflix_session_v1"); if (!raw) return false; var d = JSON.parse(raw); if (!d || !d.email) return false; if (OWNER_EMAILS.indexOf(String(d.email).trim().toLowerCase()) !== -1) return true; if (d.plan !== "premium" || !d.premium_until) return false; var until = Date.parse(d.premium_until); return !isNaN(until) && until > Date.now(); } catch (e) { return false; } }
+        function premiumActive() { try { var raw = localStorage.getItem("swifttflix_session_v1"); if (!raw) return false; var d = JSON.parse(raw); if (!d || !d.email) return false; if (d.verified && OWNER_EMAILS.indexOf(String(d.email).trim().toLowerCase()) !== -1) return true; if (!d.verified || d.plan !== "premium" || !d.premium_until) return false; var until = Date.parse(d.premium_until); return !isNaN(until) && until > Date.now(); } catch (e) { return false; } }
         function has(name) { return !premiumActive() && !!(cfg.enabled && slots[name] && String(slots[name]).trim()); }
         function refreshHomeSlots() {
           document.querySelectorAll("[data-ad-slot]").forEach(function (box) {
@@ -6748,6 +7056,8 @@
       })();
     </script>
 
+  <div class="flix-toast" id="flix-toast" role="status" aria-live="polite" hidden></div>
+  <div class="ptr-indicator" id="ptr-indicator" aria-hidden="true"><span class="ptr-spinner"></span><span id="ptr-label"></span></div>
   <script>if ("serviceWorker" in navigator && location.protocol === "https:") { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); }</script>
   </body>
 </html>
