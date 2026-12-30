@@ -659,7 +659,46 @@
       .cat-chip:hover { border-color: var(--gold); color: var(--gold-2); }
       .cat-chip .cc-count { font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
 
-      /* ================= ADMIN ================= */
+              /* ================= CENTRE D'AIDE : robot + messages admin ================= */
+        .help-center { pointer-events: auto; background: linear-gradient(160deg, rgba(76,29,149,.34), rgba(11,6,32,.72)); border: 1px solid rgba(167,139,250,.38); border-radius: 22px; padding: 18px; margin-bottom: 26px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 18px 44px rgba(0,0,0,.42); }
+        .help-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+        .help-avatar { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #7c3aed, #db2777); border: 1px solid rgba(255,255,255,.35); }
+        .help-head h3 { margin: 0; font-size: 19px; font-weight: 900; color: var(--ink); }
+        .help-head p { margin: 2px 0 0; color: var(--ink-2); font-size: 13.5px; }
+        .help-msgs { display: flex; flex-direction: column; gap: 9px; max-height: 46vh; overflow-y: auto; padding: 12px 2px; scroll-behavior: smooth; }
+        .help-msg { max-width: 86%; padding: 11px 14px; border-radius: 17px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; pointer-events: auto; }
+        .help-msg.bot { align-self: flex-start; background: rgba(30,20,64,.82); border: 1px solid rgba(167,139,250,.4); color: var(--ink); border-bottom-left-radius: 6px; }
+        .help-msg.user { align-self: flex-end; background: linear-gradient(135deg, #7c3aed, #db2777); color: #fff; border-bottom-right-radius: 6px; }
+        .help-msg.admin { align-self: flex-start; background: rgba(217,169,44,.14); border: 1px solid rgba(217,169,44,.65); color: var(--ink); border-bottom-left-radius: 6px; }
+        .help-msg .help-meta { display: block; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; opacity: .75; margin-bottom: 4px; }
+        .help-msg a { color: #f9a8d4; font-weight: 800; }
+        .help-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+        .help-chip { pointer-events: auto; min-height: 44px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(167,139,250,.55); background: rgba(20,14,48,.66); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+        .help-chip:hover, .help-chip:focus-visible { border-color: #f472b6; }
+        .help-row { display: flex; gap: 9px; align-items: stretch; }
+        .help-input, .help-field { pointer-events: auto; width: 100%; min-height: 48px; border-radius: 14px; border: 1px solid rgba(167,139,250,.45); background: rgba(8,5,24,.78); color: var(--ink); font: inherit; font-size: 16px; padding: 11px 14px; box-sizing: border-box; }
+        textarea.help-field { min-height: 96px; resize: vertical; }
+        .help-send { pointer-events: auto; flex: none; min-width: 52px; min-height: 48px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #7c3aed, #db2777); color: #fff; font: inherit; font-weight: 900; cursor: pointer; display: grid; place-items: center; padding: 0 16px; }
+        .help-admin-btn { pointer-events: auto; width: 100%; min-height: 50px; margin-top: 12px; border-radius: 14px; border: 1px solid rgba(217,169,44,.7); background: rgba(217,169,44,.13); color: #f5d67b; font: inherit; font-weight: 900; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; }
+        .help-form { margin-top: 14px; display: grid; gap: 10px; }
+        .help-form label { font-size: 13px; font-weight: 800; color: var(--ink-2); display: grid; gap: 6px; }
+        .help-status { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin: 4px 0 0; }
+        .help-status.err { color: #fda4af; }
+        .help-status.ok { color: #86efac; }
+        .help-wa { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 16px; border-radius: 14px; background: #128c4a; color: #fff; font-weight: 900; text-decoration: none; margin-top: 10px; }
+        .help-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+        .adm-help-list { display: grid; gap: 10px; margin: 14px 0; }
+        .adm-help-item { pointer-events: auto; text-align: left; width: 100%; min-height: 56px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; padding: 13px 15px; cursor: pointer; box-sizing: border-box; }
+        .adm-help-item.active { border-color: var(--gold); }
+        .adm-help-item strong { display: block; font-size: 15px; overflow-wrap: anywhere; }
+        .adm-help-item span { display: block; color: var(--ink-2); font-size: 13px; margin-top: 3px; overflow-wrap: anywhere; }
+        .adm-help-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; background: rgba(219,39,119,.2); color: #f9a8d4; border: 1px solid rgba(219,39,119,.55); margin-left: 8px; vertical-align: middle; }
+        .adm-help-badge.done { background: rgba(34,197,94,.15); color: #86efac; border-color: rgba(34,197,94,.5); }
+        .adm-help-thread { display: flex; flex-direction: column; gap: 9px; margin: 14px 0; }
+        .adm-help-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .adm-help-actions button { pointer-events: auto; min-height: 48px; }
+        @media (max-width: 640px) { .help-center { padding: 14px; border-radius: 18px; } .help-msg { max-width: 92%; } }
+        /* ================= ADMIN ================= */
       .admin-overlay {
         position: fixed; inset: 0; z-index: 150;
         background: var(--bg); display: none; overflow-y: auto;
@@ -2024,6 +2063,49 @@
         <span style="width:40px;flex:none;" aria-hidden="true"></span>
       </div>
       <div class="page-wrap">
+                <!-- Centre d'aide : robot + messages admin -->
+        <div class="help-center" id="help-center" hidden>
+          <div class="help-head">
+            <div class="help-avatar" aria-hidden="true">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1" fill="currentColor"/><circle cx="9" cy="13" r=".6" fill="currentColor"/><circle cx="15" cy="13" r=".6" fill="currentColor"/><path d="M9.5 16.5h5"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="help_bot_name">Assistant SWIFTT FLIX</h3>
+              <p data-i18n="help_bot_sub">Réponse immédiate, ou écrivez à l'admin.</p>
+            </div>
+          </div>
+          <div class="help-msgs" id="help-msgs" aria-live="polite"></div>
+          <div class="help-quick" id="help-quick"></div>
+          <div class="help-row">
+            <input class="help-input" id="help-input" type="text" maxlength="600" data-i18n-ph="help_input_ph" placeholder="Écrivez votre question…" autocomplete="off" />
+            <button class="help-send" id="help-send" type="button" data-i18n-aria="help_send" aria-label="Envoyer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </div>
+          <button class="help-admin-btn" id="help-talk-admin" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+            <span data-i18n="help_talk_admin">Parler à l'admin</span>
+          </button>
+          <form class="help-form" id="help-form" hidden>
+            <label><span data-i18n="help_name">Votre nom</span>
+              <input class="help-field" id="help-name" type="text" maxlength="60" autocomplete="name" />
+            </label>
+            <label><span data-i18n="help_email">Votre e-mail</span>
+              <input class="help-field" id="help-email" type="email" maxlength="120" autocomplete="email" />
+            </label>
+            <label><span data-i18n="help_message">Message pour l'admin</span>
+              <textarea class="help-field" id="help-message" maxlength="1200" data-i18n-ph="help_message_ph" placeholder="Expliquez votre problème…"></textarea>
+            </label>
+            <input class="help-honey" id="help-honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="help-send" id="help-form-send" type="submit" style="width:100%;">
+              <span data-i18n="help_form_send">Envoyer à l'admin</span>
+            </button>
+            <button class="help-chip" id="help-refresh" type="button" style="justify-self:start;">
+              <span data-i18n="help_refresh">Voir les réponses de l'admin</span>
+            </button>
+          </form>
+          <p class="help-status" id="help-status" role="status"></p>
+        </div>
         <div class="info-body" id="info-body"></div>
       </div>
     </div>
@@ -2049,6 +2131,10 @@
             <button type="button" data-atab="export">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
               <span data-i18n="admin_tab_export">Exporter</span>
+            </button>
+                        <button type="button" data-atab="messages">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+              <span data-i18n="admin_tab_messages">Messages</span>
             </button>
             <button type="button" data-atab="settings">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
@@ -2187,6 +2273,23 @@
                 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
                   <button class="btn btn-gold" type="button" id="export-copy" data-i18n="admin_copy">Copier le code</button>
                   <button class="btn btn-ghost" type="button" id="export-download" data-i18n="admin_download">Télécharger le fichier (.js)</button>
+                </div>
+              </section>
+
+                            <section data-apane="messages" hidden>
+                <h2 data-i18n="admin_tab_messages">Messages</h2>
+                <p class="admin-sub" data-i18n="adm_help_sub">Messages des visiteurs depuis le Centre d'aide. Touchez une conversation pour répondre.</p>
+                <button class="help-chip" id="adm-help-refresh" type="button"><span data-i18n="help_refresh">Voir les réponses de l'admin</span></button>
+                <p class="help-status" id="adm-help-status" role="status"></p>
+                <div class="adm-help-list" id="adm-help-list"></div>
+                <div id="adm-help-thread-wrap" hidden>
+                  <h3 id="adm-help-thread-title" style="margin:18px 0 4px;"></h3>
+                  <div class="adm-help-thread" id="adm-help-thread"></div>
+                  <textarea class="help-field" id="adm-help-reply" maxlength="1200" data-i18n-ph="adm_help_reply_ph" placeholder="Votre réponse…"></textarea>
+                  <div class="adm-help-actions">
+                    <button class="help-send" id="adm-help-send" type="button"><span data-i18n="adm_help_reply_btn">Répondre</span></button>
+                    <button class="help-chip" id="adm-help-resolve" type="button"><span data-i18n="adm_help_resolve">Marquer résolu</span></button>
+                  </div>
                 </div>
               </section>
 
@@ -3138,6 +3241,119 @@
         },
         kr: {"doc_title": "SWIFTT FLIX — Videyo IA", "brand_home": "SWIFTT FLIX — Akèy", "nav_label": "Navigasyon", "nav_home": "Akèy", "nav_catalog": "Katalòg", "nav_series": "Seri IA", "nav_mylist": "Lis Mwen", "nav_discover": "Dekouvri", "nav_premium": "Premium", "nav_search": "Chèche", "nav_films": "Film", "nav_series_label": "Seri", "nav_animations": "Animasyon", "nav_categories": "Kategori", "nav_originals": "Orijinal", "header_add": "+ Ajoute yon videyo", "header_add_short": "+ Videyo", "hero_kicker_featured": "An vedèt sou SWIFTT FLIX", "hero_lead": "Tout videyo IA yo, menm kote : seri, film ak kreyasyon orijinal. Peze « play » epi gade — gratis, san kont.", "hero_watch": "Gade", "hero_more": "Plis enfòmasyon", "hero_browse": "Gade katalòg la", "search_ph": "Chèche yon videyo…", "search_title": "Rezilta rechèch", "search_empty_q": "Ekri yon mo pou w chèche nan katalòg la.", "row_trending": "Tandans", "row_mylist": "Lis Mwen", "row_continue": "Kontinye gade", "row_top10": "Top 10", "row_new": "Nouvo", "row_series": "Seri IA", "row_reco": "Rekòmande pou ou", "row_films": "Film", "see_all": "Wè tout", "badge_new": "Nouvo", "empty_title": "Pa gen videyo pou kounya", "similar_title": "Tit ki sanble", "detail_close": "Fèmen fich la", "facts_category": "Kategori", "facts_duration": "Dire", "facts_year": "Ane", "list_add": "Ajoute nan Lis Mwen", "list_remove": "Retire nan Lis Mwen", "footer_tag": "Videyo IA, seri ak film — gade gratis sou telefòn ou.", "footer_nav": "Navigasyon", "footer_rights": "© 2026 SWIFTT FLIX. Tout dwa rezève.", "footer_free": "Gratis", "player_close": "Fèmen lectè a", "player_error": "Videyo sa a pa disponib pou kounya.", "pl_play": "Jwe", "pl_pause": "Poz", "pl_back10": "Retounen 10 segonn", "pl_fwd10": "Avanse 10 segonn", "pl_quality": "Kalite", "pl_quality_auto": "Otomatik", "pl_audio": "Odio", "pl_subs": "Sou-tit", "pl_full": "Plen ekran", "pl_next": "Epizòd apre a", "pl_upnext": "Apre sa", "pl_restart": "Rekòmanse", "untitled": "San tit", "back_aria": "Retounen", "close_aria": "Fèmen", "browse_title": "Katalòg", "browse_films": "Film", "browse_series": "Seri", "browse_anim": "Animasyon", "browse_categories": "Kategori", "categories_hint": "Chwazi yon kategori pou w wè videyo yo.", "space_empty": "Pa gen anyen isit la pou kounya.", "prem_top": "SWIFTT FLIX Premium", "prem_h1": "Videyo IA yo, san limit.", "prem_vip_title": "Ou VIP 👑", "prem_vip_text": "Tout debloke, zewo pub, pa gen anyen pou w peye.", "prem_active_title": "Premium aktif 👑", "prem_active_text": "Tout debloke, zewo pub.", "prem_until": "Aktif jiska", "plan_monthly": "Chak mwa", "per_month": "pa mwa", "plan_quarter": "3 mwa", "for_3months": "pou 3 mwa", "plan_save": "-17%", "method_topup_t": "MonCash, Binance oswa USDT", "method_topup_sub1": "Peman manyèl : voye montan an, apre voye prèv la sou WhatsApp", "method_topup_sub2": "Aktivasyon pa ekip SWIFTT FLIX apre verifikasyon prèv la — pa gen aktivasyon otomatik", "copy_btn": "Kopye", "copied_btn": "Kopye ✓", "prem_check1": "Ou voye montan an pa MonCash oswa Binance nan kowòdone ki parèt yo", "prem_check2": "Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp — kenbe prèv ou jiskaske yo aktive w", "prem_check3": "Yon sèl peman : anyen pa preleve apre", "prem_faq_h": "Kesyon yo poze souvan", "faq4_q": "Kilè Premium mwen an aktive ?", "faq4_a": "Apre nou resevwa prèv la sou WhatsApp, ekip la aktive Premium manyèlman. Kenbe prèv ou jiskaske yo aktive w.", "faq5_q": "Kijan esè gratis 3 jou a mache ?", "faq5_a": "Mande esè gratis 3 jou a sou WhatsApp ak imèl kont ou. Pa gen kat yo mande, anyen pa debite, pa gen renouvèlman otomatik : apre 3 jou kont la retounen Gratis si w pa peye yon fòmil.", "faq6_q": "Kijan pou m anile / pa renouvle ?", "faq6_a": "Pa gen renouvèlman otomatik : tou senpleman pa peye ankò, oswa ekri nou sou WhatsApp. Premium rete aktif jiska fen peryòd ou te peye a.", "pay_newhere": "Ou nouvo isit la ?", "pay_create": "Kreye yon kont", "pay_final_title": "Dènye etap la", "auth_tab_login": "Konekte", "auth_tab_signup": "Kreye kont", "auth_google": "Kontinye ak Google", "auth_or": "oswa", "auth_name_ph": "Non ou", "auth_email_ph": "Imèl ou", "auth_pass_ph": "Modpas", "auth_forgot": "Modpas bliye ?", "auth_login_btn": "Konekte", "auth_signup_btn": "Kreye kont mwen", "prof_plan_free": "Gratis", "prof_plan_vip": "VIP", "prof_premium_btn": "Pase Premium", "prof_logout": "Dekonekte", "footer_browse": "Dekouvri", "footer_account": "Kont", "footer_help": "Èd", "footer_premium": "Pase Premium", "footer_profile": "Pwofil mwen", "footer_login": "Konekte", "footer_help_center": "Sant èd", "footer_terms": "Kondisyon", "footer_privacy": "Konfidansyalite", "footer_credits": "Kredi", "footer_ads": "Piblisite", "footer_app": "Telechaje aplikasyon an", "apk_title": "Aplikasyon SWIFTT FLIX la la !", "apk_text": "Telechaje APK la (394 Ko) epi gade seri w yo an plen ekran.", "apk_btn": "Telechaje APK la", "apk_later": "Pita", "footer_made": "Kreye pa Andy Swiftt LLC", "wa_proof_btn": "Voye prèv mwen sou WhatsApp", "wa_trial_btn": "Mande esè gratis 3 jou mwen an", "review_spam": "Tanpri tann yon minit anvan w pibliye yon lòt avi.", "reviews_h": "Avi vizitè yo", "review_name": "Non ou", "review_name_ph": "Eg. : Marie", "review_rating": "Nòt ou", "review_message": "Avi ou", "review_msg_ph": "Sa w panse de SWIFTT FLIX…", "review_send": "Pibliye avi mwen", "review_sending": "Ap voye…", "review_thanks": "Mèsi pou avi ou !", "review_error": "Tanpri ranpli non ou, avi ou, epi chwazi yon nòt.", "review_none": "Pa gen avi ankò. Se premye a !", "info_help_t": "Sant èd", "info_help_b": "<p><strong>Kijan pou m gade yon videyo ?</strong></p><p>Tape sou yon kat nan katalòg la, apre tape « Gade ». An plen ekran, videyo vètikal yo rete vètikal, videyo orizontal yo vire an peyizaj.</p><p><strong>Premium</strong></p><p>300 HTG pa mwa oswa 750 HTG pou 3 mwa, peman MonCash / Binance. Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp. Pa gen renouvèlman otomatik.</p><p><strong>Aplikasyon Android</strong></p><p>Telechaje APK gratis la ak bouton « Telechaje aplikasyon an » anba paj la.</p><p><strong>Kontakte nou</strong></p><p>WhatsApp : +1 873 597 2113.</p>", "info_terms_t": "Kondisyon", "info_terms_b": "<p>SWIFTT FLIX se platfòm videyo IA ANDY SWIFTT LLC.</p><p><strong>Premium.</strong> 300 HTG pou yon mwa, 750 HTG pou 3 mwa. Peman manyèl MonCash / Binance, yon sèl peman, pa gen renouvèlman otomatik. Aktivasyon manyèl apre verifikasyon prèv la sou WhatsApp. Esè gratis 3 jou a mande sou WhatsApp, san kat.</p>", "info_privacy_t": "Politik konfidansyalite", "info_privacy_b": "<p><strong>SWIFTT FLIX</strong> se ANDY SWIFTT LLC ki pibliye l.</p><p><strong>Done nou kolekte.</strong> Si w kreye yon kont : imèl ak non ou. Estatistik vizit ak lekti (paj, videyo, dire, peyi apwoksimatif), avi w pibliye, ak preferans sou aparèy ou (lang, lis, sesyon).</p><p><strong>Piblisite.</strong> Kont gratis yo wè piblisite Adsterra ; Premium zewo pub.</p><p><strong>Peman.</strong> Peman manyèl MonCash / Binance : nou pa wè kat ou ni kòd PIN ou.</p><p><strong>Kontak.</strong> WhatsApp +1 873 597 2113.</p>"}
       };
+
+            /* Centre d'aide : robot + messages admin (textes FR / EN / KR) */
+      Object.assign(I18N.fr, {
+        help_bot_name: "Assistant SWIFTT FLIX", help_bot_sub: "Réponse immédiate, ou écrivez à l'admin.",
+        help_input_ph: "Écrivez votre question…", help_send: "Envoyer", help_talk_admin: "Parler à l'admin",
+        help_name: "Votre nom", help_email: "Votre e-mail", help_message: "Message pour l'admin",
+        help_message_ph: "Expliquez votre problème…", help_form_send: "Envoyer à l'admin",
+        help_refresh: "Actualiser les réponses", help_wa_btn: "Écrire sur WhatsApp",
+        help_greet: "Bonjour ! Je suis l'assistant SWIFTT FLIX. Touchez une question ci-dessous ou écrivez la vôtre. Si je ne peux pas vous aider, touchez « Parler à l'admin ».",
+        help_unknown: "Je n'ai pas la réponse à cette question.", help_wait_owner: "Je ne peux pas répondre à cette question. Votre message est parti chez le propriétaire — attendez un moment, il vous répondra ici même plus tard.", help_tech_problem: "Il y a un petit problème technique, votre message n'a pas pu partir. Réessayez dans un moment.",
+        help_q_price: "Prix Premium ?", help_q_pay: "Comment payer ?", help_q_trial: "Essai gratuit ?",
+        help_q_apk: "Télécharger l'app", help_q_ads: "Publicités ?", help_q_login: "Connexion Google",
+        help_q_play: "La vidéo ne joue pas", help_q_cancel: "Annuler Premium",
+        help_a_price: "Premium coûte 300 HTG par mois ou 750 HTG pour 3 mois. Il donne zéro publicité, sur l'accueil et dans le lecteur.",
+        help_a_pay: "Payez par MonCash au +509 3497 9011 ou par Binance Pay, puis envoyez votre preuve sur WhatsApp (+1 873 597 2113) avec le bouton « Envoyer ma preuve » de la page Premium. L'activation est manuelle, après vérification de la preuve.",
+        help_a_trial: "Oui : essai Premium gratuit de 3 jours, sans carte. Touchez « Demander mon essai gratuit de 3 jours » sur la page Premium pour l'envoyer sur WhatsApp. Aucun débit automatique à la fin.",
+        help_a_apk: "L'application Android SWIFTT FLIX est gratuite (394 Ko). Touchez le bouton ci-dessous pour la télécharger, puis autorisez l'installation si Android le demande.",
+        help_apk_btn: "Télécharger l'APK",
+        help_a_ads: "Les comptes gratuits voient des publicités. Premium les retire complètement : zéro pub sur l'accueil et pendant la lecture.",
+        help_a_login: "Touchez l'icône profil en haut, puis « Continuer avec Google » et choisissez votre compte. Si la connexion ne revient pas sur le site, fermez puis rouvrez flix.andyswiftt.online et réessayez. Toujours bloqué ? Écrivez à l'admin ci-dessous.",
+        help_a_play: "Essayez : 1) vérifiez votre connexion internet, 2) fermez puis rouvrez la vidéo, 3) rechargez la page, 4) si vous êtes dans l'application, fermez-la complètement puis rouvrez-la. Si ça continue, écrivez à l'admin avec le titre de la vidéo.",
+        help_a_cancel: "Il n'y a aucun renouvellement automatique : pour arrêter Premium, ne repayez simplement pas. Votre accès reste actif jusqu'à la fin de la période déjà payée.",
+        help_a_contact: "Vous pouvez écrire à l'admin ici même avec « Parler à l'admin », ou sur WhatsApp au +1 873 597 2113.",
+        help_admin_label: "Admin", help_you_label: "Vous",
+        help_sent_ok: "Message envoyé à l'admin. Revenez ici pour lire sa réponse : touchez « Actualiser les réponses ».",
+        help_not_ready: "La messagerie du site n'est pas encore activée. Écrivez-nous sur WhatsApp, on vous répond là-bas.",
+        help_send_fail: "Le message n'a pas pu partir. Vérifiez votre connexion, ou écrivez-nous sur WhatsApp.",
+        help_need_fields: "Écrivez votre nom, un e-mail valide et votre message (3 caractères minimum).",
+        help_too_fast: "Attendez quelques secondes avant d'envoyer un autre message.",
+        help_no_reply_yet: "Pas encore de réponse de l'admin. Revenez un peu plus tard et touchez « Actualiser les réponses ».",
+        admin_tab_messages: "Messages",
+        adm_help_sub: "Messages des visiteurs depuis le Centre d'aide. Touchez une conversation pour répondre.",
+        adm_help_reply_ph: "Votre réponse…", adm_help_reply_btn: "Répondre", adm_help_resolve: "Marquer résolu",
+        adm_help_unread: "À répondre", adm_help_done: "Résolu", adm_help_empty: "Aucun message pour le moment.",
+        adm_help_not_ready: "La table des messages n'existe pas encore : exécutez le fichier help-messages-sql.sql dans Supabase (SQL Editor), puis revenez ici.",
+        adm_help_load_fail: "Impossible de charger les messages. Vérifiez votre connexion Google propriétaire, puis actualisez.",
+        adm_help_reply_ok: "Réponse envoyée.", adm_help_resolved_ok: "Conversation marquée résolue.",
+        adm_help_reply_fail: "La réponse n'a pas pu partir. Réessayez."
+      });
+      Object.assign(I18N.en, {
+        help_bot_name: "SWIFTT FLIX Assistant", help_bot_sub: "Instant answer, or write to the admin.",
+        help_input_ph: "Write your question…", help_send: "Send", help_talk_admin: "Talk to the admin",
+        help_name: "Your name", help_email: "Your email", help_message: "Message for the admin",
+        help_message_ph: "Explain your problem…", help_form_send: "Send to the admin",
+        help_refresh: "Refresh replies", help_wa_btn: "Write on WhatsApp",
+        help_greet: "Hello! I am the SWIFTT FLIX assistant. Tap a question below or write your own. If I cannot help, tap “Talk to the admin”.",
+        help_unknown: "I do not have the answer to that question.", help_wait_owner: "I cannot answer that question. Your message has gone to the owner — please wait a moment, he will reply to you right here later.", help_tech_problem: "There is a small technical problem, your message could not be sent. Please try again in a moment.",
+        help_q_price: "Premium price?", help_q_pay: "How to pay?", help_q_trial: "Free trial?",
+        help_q_apk: "Download the app", help_q_ads: "Ads?", help_q_login: "Google sign-in",
+        help_q_play: "Video not playing", help_q_cancel: "Cancel Premium",
+        help_a_price: "Premium costs 300 HTG per month or 750 HTG for 3 months. It removes all ads, on the home page and in the player.",
+        help_a_pay: "Pay by MonCash to +509 3497 9011 or by Binance Pay, then send your proof on WhatsApp (+1 873 597 2113) with the “Send my proof” button on the Premium page. Activation is manual, after proof verification.",
+        help_a_trial: "Yes: a free 3-day Premium trial, no card needed. Tap “Request my 3-day free trial” on the Premium page to send it on WhatsApp. No automatic charge at the end.",
+        help_a_apk: "The SWIFTT FLIX Android app is free (394 KB). Tap the button below to download it, then allow installation if Android asks.",
+        help_apk_btn: "Download the APK",
+        help_a_ads: "Free accounts see ads. Premium removes them completely: zero ads on the home page and during playback.",
+        help_a_login: "Tap the profile icon at the top, then “Continue with Google” and choose your account. If sign-in does not return to the site, close and reopen flix.andyswiftt.online and try again. Still stuck? Write to the admin below.",
+        help_a_play: "Try: 1) check your internet connection, 2) close and reopen the video, 3) reload the page, 4) if you are in the app, close it fully and reopen it. If it continues, write to the admin with the video title.",
+        help_a_cancel: "There is no automatic renewal: to stop Premium, simply do not pay again. Your access stays active until the end of the period already paid.",
+        help_a_contact: "You can write to the admin right here with “Talk to the admin”, or on WhatsApp at +1 873 597 2113.",
+        help_admin_label: "Admin", help_you_label: "You",
+        help_sent_ok: "Message sent to the admin. Come back here to read the reply: tap “Refresh replies”.",
+        help_not_ready: "Site messaging is not activated yet. Write to us on WhatsApp and we will reply there.",
+        help_send_fail: "The message could not be sent. Check your connection, or write to us on WhatsApp.",
+        help_need_fields: "Write your name, a valid email and your message (at least 3 characters).",
+        help_too_fast: "Wait a few seconds before sending another message.",
+        help_no_reply_yet: "No reply from the admin yet. Come back a little later and tap “Refresh replies”.",
+        admin_tab_messages: "Messages",
+        adm_help_sub: "Visitor messages from the Help center. Tap a conversation to reply.",
+        adm_help_reply_ph: "Your reply…", adm_help_reply_btn: "Reply", adm_help_resolve: "Mark resolved",
+        adm_help_unread: "To reply", adm_help_done: "Resolved", adm_help_empty: "No messages yet.",
+        adm_help_not_ready: "The messages table does not exist yet: run the help-messages-sql.sql file in Supabase (SQL Editor), then come back here.",
+        adm_help_load_fail: "Could not load messages. Check your owner Google sign-in, then refresh.",
+        adm_help_reply_ok: "Reply sent.", adm_help_resolved_ok: "Conversation marked resolved.",
+        adm_help_reply_fail: "The reply could not be sent. Try again."
+      });
+      Object.assign(I18N.kr, {
+        help_bot_name: "Asistan SWIFTT FLIX", help_bot_sub: "Repons touswit, oswa ekri admin la.",
+        help_input_ph: "Ekri kesyon w la…", help_send: "Voye", help_talk_admin: "Pale ak admin",
+        help_name: "Non w", help_email: "Imèl ou", help_message: "Mesaj pou admin la",
+        help_message_ph: "Eksplike pwoblèm ou a…", help_form_send: "Voye bay admin la",
+        help_refresh: "Wè repons admin la", help_wa_btn: "Ekri sou WhatsApp",
+        help_greet: "Bonjou ! Mwen se asistan SWIFTT FLIX la. Tape yon kesyon anba a oswa ekri pa w la. Si m pa ka ede w, tape « Pale ak admin ».",
+        help_unknown: "M pa gen repons pou kesyon sa a.", help_wait_owner: "Mwen pa ka reponn kesyon sa a. Mesaj ou a ale jwenn pwopriyetè a — tann yon ti moman, l ap reponn ou isit la pi ta.", help_tech_problem: "Gen yon ti pwoblèm teknik, mesaj ou a pat ka pati. Eseye ankò nan yon ti moman.",
+        help_q_price: "Pri Premium ?", help_q_pay: "Kijan pou m peye ?", help_q_trial: "Esè gratis ?",
+        help_q_apk: "Telechaje aplikasyon an", help_q_ads: "Piblisite ?", help_q_login: "Koneksyon Google",
+        help_q_play: "Videyo a pa jwe", help_q_cancel: "Anile Premium",
+        help_a_price: "Premium koute 300 HTG pa mwa oswa 750 HTG pou 3 mwa. Li retire tout piblisite, sou akèy la ak nan lecteur a.",
+        help_a_pay: "Peye pa MonCash sou +509 3497 9011 oswa pa Binance Pay, apre voye prèv ou sou WhatsApp (+1 873 597 2113) ak bouton « Voye prèv mwen » sou paj Premium la. Aktivasyon an manyèl, apre verifikasyon prèv la.",
+        help_a_trial: "Wi : esè Premium gratis 3 jou, san kat. Tape « Mande esè gratis 3 jou mwen an » sou paj Premium la pou voye l sou WhatsApp. Pa gen okenn debi otomatik nan fen an.",
+        help_a_apk: "Aplikasyon Android SWIFTT FLIX la gratis (394 Ko). Tape bouton anba a pou telechaje l, apre otorize enstalasyon an si Android mande l.",
+        help_apk_btn: "Telechaje APK la",
+        help_a_ads: "Kont gratis yo wè piblisite. Premium retire yo nèt : zewo pub sou akèy la ak pandan w ap gade videyo.",
+        help_a_login: "Tape ikòn profil anwo a, apre « Kontinye ak Google » epi chwazi kont ou. Si koneksyon an pa retounen sou sit la, fèmen epi relouvri flix.andyswiftt.online epi eseye ankò. Toujou bloke ? Ekri admin la anba a.",
+        help_a_play: "Eseye : 1) verifye koneksyon entènèt ou, 2) fèmen epi relouvri videyo a, 3) rechaje paj la, 4) si w nan aplikasyon an, fèmen l nèt epi relouvri l. Si l kontinye, ekri admin la ak tit videyo a.",
+        help_a_cancel: "Pa gen renouvèlman otomatik : pou w kanpe Premium, tou senpleman pa repaye. Aksè w rete aktif jiska fen peryòd ou te deja peye a.",
+        help_a_contact: "Ou ka ekri admin la isit la menm ak « Pale ak admin », oswa sou WhatsApp nan +1 873 597 2113.",
+        help_admin_label: "Admin", help_you_label: "Ou",
+        help_sent_ok: "Mesaj la voye bay admin la. Retounen isit la pou w li repons li : tape « Wè repons admin la ».",
+        help_not_ready: "Mesajri sit la poko aktive. Ekri nou sou WhatsApp, n ap reponn ou la.",
+        help_send_fail: "Mesaj la pat ka pati. Verifye koneksyon w, oswa ekri nou sou WhatsApp.",
+        help_need_fields: "Ekri non w, yon imèl ki valab ak mesaj ou a (3 karaktè minimòm).",
+        help_too_fast: "Tann kèk segonn anvan w voye yon lòt mesaj.",
+        help_no_reply_yet: "Admin la poko reponn. Retounen yon ti moman apre epi tape « Wè repons admin la ».",
+        admin_tab_messages: "Mesaj",
+        adm_help_sub: "Mesaj vizitè yo depi Sant èd la. Tape yon konvèsasyon pou reponn.",
+        adm_help_reply_ph: "Repons ou…", adm_help_reply_btn: "Reponn", adm_help_resolve: "Make rezoud",
+        adm_help_unread: "Pou reponn", adm_help_done: "Rezoud", adm_help_empty: "Pa gen mesaj pou kounya.",
+        adm_help_not_ready: "Tab mesaj yo poko egziste : egzekite fichye help-messages-sql.sql la nan Supabase (SQL Editor), apre retounen isit la.",
+        adm_help_load_fail: "Nou pa ka chaje mesaj yo. Verifye koneksyon Google pwopriyetè w la, apre aktyalize.",
+        adm_help_reply_ok: "Repons la voye.", adm_help_resolved_ok: "Konvèsasyon an make rezoud.",
+        adm_help_reply_fail: "Repons la pat ka pati. Eseye ankò."
+      });
 
       /* ================= Logique de la page ================= */
       (function () {
@@ -4263,6 +4479,7 @@
           buildStarInput();
           if (detailVideo) syncDetailListBtn();
           if (adminUnlocked) renderAdmin();
+          renderHelpChrome();
           updatePayBar();
           syncPremiumPage();
           syncAuthTexts();
@@ -4729,7 +4946,7 @@
             p.hidden = p.getAttribute("data-apane") !== name;
           });
           if (name === "export") renderExport();
-          if (name === "settings") renderSettings();
+          if (name === "settings") renderSettings(); if (name === "messages") renderAdminHelp();
           adminOverlay.scrollTop = 0;
         }
         document.querySelectorAll("#admin-tabs [data-atab]").forEach(function (b) {
@@ -5352,6 +5569,7 @@
         function openInfo(titleText, bodyHTML) {
           document.getElementById("info-title").textContent = titleText;
           document.getElementById("info-body").innerHTML = bodyHTML;
+          hideHelpCenter();
           openPage(infoOverlay);
         }
 
@@ -5887,10 +6105,367 @@
             e.preventDefault();
             var k = el.getAttribute("data-info");
             openInfo(t("info_" + k + "_t"), t("info_" + k + "_b"));
+            if (k === "help") openHelpCenter();
             return;
           }
           if (e.target.closest('a[href="#top"], a[href="#catalogue"], a[href="#series-ia"]')) closeBrowse();
         });
+
+                /* ================= Centre d'aide : robot + messages admin =================
+           Robot = réponses par mots-clés (KR/FR/EN selon la langue du site).
+           Messages admin = table Supabase help_messages (SQL à exécuter par
+           Boss : help-messages-sql.sql). Avant le SQL, l'envoi échoue
+           proprement et propose WhatsApp — jamais de faux « envoyé ». */
+        var HELP_APK_URL = "https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/swiftt-flix.apk?download=swiftt-flix.apk";
+        var HELP_TOPICS = [
+          { id: "price", q: "help_q_price", a: "help_a_price", keys: ["prix", "price", "pri", "combien", "konbyen", "how much", "coute", "koute", "300", "750", "htg", "goud", "gourde"] },
+          { id: "pay", q: "help_q_pay", a: "help_a_pay", keys: ["payer", "pay", "peye", "moncash", "binance", "preuve", "prev", "proof", "paiement", "peman", "payment"] },
+          { id: "trial", q: "help_q_trial", a: "help_a_trial", keys: ["essai", "ese", "trial", "gratuit", "gratis", "free", "3 jours", "3 jou", "3 days"] },
+          { id: "apk", q: "help_q_apk", a: "help_a_apk", keys: ["apk", "telecharger", "telechaje", "download", "application", "aplikasyon", "app", "android", "installer", "enstale", "install"] },
+          { id: "ads", q: "help_q_ads", a: "help_a_ads", keys: ["pub", "publicite", "piblisite", "ads", "advert"] },
+          { id: "login", q: "help_q_login", a: "help_a_login", keys: ["connexion", "koneksyon", "login", "google", "compte", "kont", "account", "connecter", "konekte", "sign in"] },
+          { id: "play", q: "help_q_play", a: "help_a_play", keys: ["joue pas", "pa jwe", "not playing", "bloque", "bloke", "stuck", "charge pas", "pa chaje", "ecran noir", "black screen", "bug", "pwoblem", "probleme", "problem"] },
+          { id: "cancel", q: "help_q_cancel", a: "help_a_cancel", keys: ["annuler", "anile", "cancel", "arreter", "kanpe", "stop", "renouvel", "renouvle", "renew"] },
+          { id: "contact", q: null, a: "help_a_contact", keys: ["contact", "kontakte", "whatsapp", "admin", "parler", "pale", "talk", "humain", "moun"] }
+        ];
+        function helpNorm(s) {
+          return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+        }
+        function helpBotTopic(text) {
+          var n = " " + helpNorm(text) + " ";
+          for (var i = 0; i < HELP_TOPICS.length; i++) {
+            var keys = HELP_TOPICS[i].keys;
+            for (var j = 0; j < keys.length; j++) {
+              if (n.indexOf(keys[j]) !== -1) return HELP_TOPICS[i];
+            }
+          }
+          return null;
+        }
+        var helpGreeted = false, helpPollTimer = null, helpLastSent = 0, helpShownIds = {};
+        function helpConvId() {
+          var id = "";
+          try { id = localStorage.getItem("swifttflix_help_conv") || ""; } catch (e) {}
+          if (!id) {
+            id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+              : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+                  var r = Math.random() * 16 | 0, v = c === "x" ? r : (r & 0x3 | 0x8);
+                  return v.toString(16);
+                });
+            try { localStorage.setItem("swifttflix_help_conv", id); } catch (e) {}
+          }
+          return id;
+        }
+        function helpStatus(msg, kind) {
+          var el = document.getElementById("help-status");
+          if (!el) return;
+          el.textContent = msg || "";
+          el.className = "help-status" + (kind ? " " + kind : "");
+        }
+        function helpAddMsg(text, who, withApkBtn) {
+          var box = document.getElementById("help-msgs");
+          if (!box) return;
+          var div = document.createElement("div");
+          div.className = "help-msg " + who;
+          if (who === "admin" || who === "user") {
+            var meta = document.createElement("span");
+            meta.className = "help-meta";
+            meta.textContent = who === "admin" ? t("help_admin_label") : t("help_you_label");
+            div.appendChild(meta);
+          }
+          div.appendChild(document.createTextNode(text));
+          if (withApkBtn) {
+            div.appendChild(document.createElement("br"));
+            var a = document.createElement("a");
+            a.href = HELP_APK_URL; a.textContent = t("help_apk_btn");
+            a.setAttribute("download", "swiftt-flix.apk");
+            div.appendChild(a);
+          }
+          box.appendChild(div);
+          box.scrollTop = box.scrollHeight;
+        }
+        function helpBotReply(topic, userText) {
+          if (!topic) { helpAutoEscalate(userText || ""); return; }
+          helpAddMsg(t(topic.a), "bot", topic.id === "apk");
+        }
+        function renderHelpChrome() {
+          var quick = document.getElementById("help-quick");
+          if (!quick) return;
+          quick.innerHTML = "";
+          HELP_TOPICS.forEach(function (topic) {
+            if (!topic.q) return;
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "help-chip"; b.textContent = t(topic.q);
+            b.addEventListener("click", function () {
+              helpAddMsg(t(topic.q), "user");
+              setTimeout(function () { helpBotReply(topic); }, 250);
+            });
+            quick.appendChild(b);
+          });
+        }
+        function helpPrefill() {
+          var nameEl = document.getElementById("help-name");
+          var emailEl = document.getElementById("help-email");
+          try {
+            if (nameEl && !nameEl.value) nameEl.value = localStorage.getItem("swifttflix_help_name") || "";
+            if (emailEl && !emailEl.value) emailEl.value = localStorage.getItem("swifttflix_help_email") || "";
+          } catch (e) {}
+          if (sessionUser) {
+            if (nameEl && !nameEl.value && sessionUser.name) nameEl.value = sessionUser.name;
+            if (emailEl && !emailEl.value && sessionUser.email) emailEl.value = sessionUser.email;
+          }
+        }
+        function helpFetchReplies(announceEmpty) {
+          var conv = "";
+          try { conv = localStorage.getItem("swifttflix_help_conv") || ""; } catch (e) {}
+          if (!conv) { if (announceEmpty) helpStatus(t("help_no_reply_yet")); return; }
+          fetch(SUPABASE_URL + "/rest/v1/help_messages?conversation_id=eq." + encodeURIComponent(conv) + "&order=created_at.asc&limit=200", {
+            headers: supaHeaders({ "x-conversation-id": conv })
+          }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          }).then(function (rows) {
+            var added = 0;
+            (rows || []).forEach(function (row) {
+              if (row.id && helpShownIds[row.id]) return;
+              if (row.id) helpShownIds[row.id] = 1;
+              helpAddMsg(String(row.message || ""), row.sender === "admin" ? "admin" : "user");
+              added++;
+            });
+            if (announceEmpty && !added) helpStatus(t("help_no_reply_yet"));
+            else if (added) helpStatus("");
+          }).catch(function () {
+            if (announceEmpty) helpStatus(t("help_tech_problem"), "err");
+          });
+        }
+        function helpAutoEscalate(userText) {
+          var now = Date.now();
+          if (!userText || now - helpLastSent < 10000) { helpAddMsg(t("help_tech_problem"), "bot"); return; }
+          helpLastSent = now;
+          var nameEl = document.getElementById("help-name");
+          var emailEl = document.getElementById("help-email");
+          var name = (nameEl && nameEl.value.trim()) || (sessionUser && sessionUser.name) || "Visiteur";
+          var email = (emailEl && emailEl.value.trim()) || (sessionUser && sessionUser.email) || "";
+          var conv = helpConvId();
+          fetch(SUPABASE_URL + "/rest/v1/help_messages", {
+            method: "POST",
+            headers: supaHeaders({ "Content-Type": "application/json", "Prefer": "return=representation", "x-conversation-id": conv }),
+            body: JSON.stringify({ conversation_id: conv, sender: "user", name: name.slice(0,60), email: email.slice(0,120), message: userText.slice(0,1200) })
+          }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json().catch(function () { return []; });
+          }).then(function (rows) {
+            if (rows && rows[0] && rows[0].id) helpShownIds[rows[0].id] = 1;
+            helpAddMsg(t("help_wait_owner"), "bot");
+          }).catch(function () {
+            helpLastSent = 0;
+            helpAddMsg(t("help_tech_problem"), "bot");
+          });
+        }
+        function openHelpCenter() {
+          var c = document.getElementById("help-center");
+          if (!c) return;
+          c.hidden = false;
+          renderHelpChrome();
+          helpPrefill();
+          if (!helpGreeted) { helpGreeted = true; helpAddMsg(t("help_greet"), "bot"); }
+          helpFetchReplies(false);
+          if (helpPollTimer) clearInterval(helpPollTimer);
+          helpPollTimer = setInterval(function () {
+            if (!infoOverlay.classList.contains("open")) { clearInterval(helpPollTimer); helpPollTimer = null; return; }
+            helpFetchReplies(false);
+          }, 20000);
+        }
+        function hideHelpCenter() {
+          var c = document.getElementById("help-center");
+          if (c) c.hidden = true;
+          if (helpPollTimer) { clearInterval(helpPollTimer); helpPollTimer = null; }
+        }
+        function helpSendToAdmin() {
+          var name = document.getElementById("help-name").value.trim();
+          var email = document.getElementById("help-email").value.trim();
+          var message = document.getElementById("help-message").value.trim();
+          var honey = document.getElementById("help-honey").value;
+          if (honey) return;
+          if (name.length < 1 || name.length > 60 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || message.length < 3 || message.length > 1200) {
+            helpStatus(t("help_need_fields"), "err"); return;
+          }
+          var now = Date.now();
+          if (now - helpLastSent < 20000) { helpStatus(t("help_too_fast"), "err"); return; }
+          helpLastSent = now;
+          try {
+            localStorage.setItem("swifttflix_help_name", name);
+            localStorage.setItem("swifttflix_help_email", email);
+          } catch (e) {}
+          var conv = helpConvId();
+          var btn = document.getElementById("help-form-send");
+          btn.disabled = true;
+          fetch(SUPABASE_URL + "/rest/v1/help_messages", {
+            method: "POST",
+            headers: supaHeaders({ "Content-Type": "application/json", "Prefer": "return=representation", "x-conversation-id": conv }),
+            body: JSON.stringify({ conversation_id: conv, sender: "user", name: name, email: email, message: message })
+          }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json().catch(function () { return []; });
+          }).then(function (rows) {
+            btn.disabled = false;
+            if (rows && rows[0] && rows[0].id) helpShownIds[rows[0].id] = 1;
+            helpAddMsg(message, "user");
+            document.getElementById("help-message").value = "";
+            helpStatus(t("help_sent_ok"), "ok");
+          }).catch(function () {
+            btn.disabled = false;
+            helpLastSent = 0;
+            helpAddMsg(t("help_tech_problem"), "bot"); helpStatus(t("help_tech_problem"), "err");
+          });
+        }
+        (function initHelp() {
+          var sendBtn = document.getElementById("help-send");
+          var input = document.getElementById("help-input");
+          if (!sendBtn || !input) return;
+          function ask() {
+            var text = input.value.trim();
+            if (!text) return;
+            input.value = "";
+            helpAddMsg(text, "user");
+            var topic = helpBotTopic(text);
+            setTimeout(function () { helpBotReply(topic, text); }, 300);
+          }
+          sendBtn.addEventListener("click", ask);
+          input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ask(); } });
+          document.getElementById("help-talk-admin").addEventListener("click", function () {
+            var form = document.getElementById("help-form");
+            form.hidden = !form.hidden;
+            if (!form.hidden) {
+              helpPrefill();
+              var msg = document.getElementById("help-message");
+              if (msg) msg.focus();
+            }
+          });
+          document.getElementById("help-form").addEventListener("submit", function (e) {
+            e.preventDefault(); helpSendToAdmin();
+          });
+          document.getElementById("help-refresh").addEventListener("click", function () { helpFetchReplies(true); });
+        })();
+        /* ----- Admin : boîte de réception des messages d'aide ----- */
+        var admHelpConvs = [], admHelpCurrent = null;
+        function admHelpStatus(msg, kind) {
+          var el = document.getElementById("adm-help-status");
+          if (!el) return;
+          el.textContent = msg || "";
+          el.className = "help-status" + (kind ? " " + kind : "");
+        }
+        function admHelpDate(iso) {
+          try { return new Date(iso).toLocaleString(lang === "en" ? "en-US" : "fr-FR"); } catch (e) { return ""; }
+        }
+        function renderAdminHelp() {
+          var list = document.getElementById("adm-help-list");
+          if (!list) return;
+          fetch(SUPABASE_URL + "/rest/v1/help_messages?select=id,conversation_id,sender,name,email,message,resolved,created_at&order=created_at.desc&limit=500", {
+            headers: supaAdminHeaders()
+          }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          }).then(function (rows) {
+            var byConv = {}, order = [];
+            (rows || []).forEach(function (row) {
+              if (!byConv[row.conversation_id]) { byConv[row.conversation_id] = []; order.push(row.conversation_id); }
+              byConv[row.conversation_id].push(row);
+            });
+            admHelpConvs = order.map(function (cid) {
+              var msgs = byConv[cid].slice().reverse();
+              var firstUser = msgs.filter(function (m) { return m.sender === "user"; })[0] || msgs[0];
+              var last = msgs[msgs.length - 1];
+              return { id: cid, msgs: msgs, name: firstUser.name || "", email: firstUser.email || "",
+                       last: last, resolved: msgs.some(function (m) { return m.resolved; }) && last.sender === "admin" };
+            });
+            list.innerHTML = "";
+            if (!admHelpConvs.length) { admHelpStatus(t("adm_help_empty")); }
+            else admHelpStatus("");
+            admHelpConvs.forEach(function (conv) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "adm-help-item" + (admHelpCurrent === conv.id ? " active" : "");
+              var strong = document.createElement("strong");
+              strong.textContent = (conv.name || conv.email || "—") + (conv.email && conv.name ? " · " + conv.email : "");
+              var badge = document.createElement("span");
+              badge.className = "adm-help-badge" + (conv.resolved ? " done" : "");
+              badge.textContent = conv.resolved ? t("adm_help_done") : t("adm_help_unread");
+              strong.appendChild(badge);
+              var span = document.createElement("span");
+              span.textContent = admHelpDate(conv.last.created_at) + " — " + String(conv.last.message || "").slice(0, 120);
+              b.appendChild(strong); b.appendChild(span);
+              b.addEventListener("click", function () { admHelpOpenThread(conv.id); });
+              list.appendChild(b);
+            });
+            if (admHelpCurrent) admHelpOpenThread(admHelpCurrent, true);
+          }).catch(function (err) {
+            list.innerHTML = "";
+            admHelpStatus(String(err && err.message).indexOf("404") !== -1 || String(err && err.message).indexOf("400") !== -1
+              ? t("adm_help_not_ready") : t("adm_help_load_fail"), "err");
+          });
+        }
+        function admHelpOpenThread(cid, keepStatus) {
+          admHelpCurrent = cid;
+          var conv = admHelpConvs.filter(function (c) { return c.id === cid; })[0];
+          var wrap = document.getElementById("adm-help-thread-wrap");
+          var thread = document.getElementById("adm-help-thread");
+          if (!conv || !wrap || !thread) return;
+          wrap.hidden = false;
+          document.getElementById("adm-help-thread-title").textContent =
+            (conv.name || "") + (conv.email ? " · " + conv.email : "");
+          thread.innerHTML = "";
+          conv.msgs.forEach(function (m) {
+            var div = document.createElement("div");
+            div.className = "help-msg " + (m.sender === "admin" ? "admin" : "user");
+            var meta = document.createElement("span");
+            meta.className = "help-meta";
+            meta.textContent = (m.sender === "admin" ? t("help_admin_label") : (m.name || t("help_you_label"))) + " · " + admHelpDate(m.created_at);
+            div.appendChild(meta);
+            div.appendChild(document.createTextNode(String(m.message || "")));
+            thread.appendChild(div);
+          });
+          document.querySelectorAll(".adm-help-item").forEach(function (el, i) {
+            el.classList.toggle("active", admHelpConvs[i] && admHelpConvs[i].id === cid);
+          });
+          if (!keepStatus) admHelpStatus("");
+        }
+        (function initAdminHelp() {
+          var refresh = document.getElementById("adm-help-refresh");
+          if (!refresh) return;
+          refresh.addEventListener("click", renderAdminHelp);
+          document.getElementById("adm-help-send").addEventListener("click", function () {
+            var ta = document.getElementById("adm-help-reply");
+            var message = ta.value.trim();
+            if (!admHelpCurrent || message.length < 1 || message.length > 1200) return;
+            var btn = this; btn.disabled = true;
+            fetch(SUPABASE_URL + "/rest/v1/help_messages", {
+              method: "POST",
+              headers: supaAdminHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+              body: JSON.stringify({ conversation_id: admHelpCurrent, sender: "admin",
+                name: "SWIFTT FLIX", email: sessionUser ? sessionUser.email : "", message: message })
+            }).then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              btn.disabled = false; ta.value = "";
+              admHelpStatus(t("adm_help_reply_ok"), "ok");
+              renderAdminHelp();
+            }).catch(function () {
+              btn.disabled = false;
+              admHelpStatus(t("adm_help_reply_fail"), "err");
+            });
+          });
+          document.getElementById("adm-help-resolve").addEventListener("click", function () {
+            if (!admHelpCurrent) return;
+            fetch(SUPABASE_URL + "/rest/v1/help_messages?conversation_id=eq." + encodeURIComponent(admHelpCurrent), {
+              method: "PATCH",
+              headers: supaAdminHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+              body: JSON.stringify({ resolved: true })
+            }).then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              admHelpStatus(t("adm_help_resolved_ok"), "ok");
+              renderAdminHelp();
+            }).catch(function () { admHelpStatus(t("adm_help_reply_fail"), "err"); });
+          });
+        })();
 
         /* Retour sur le site : on retrouve la session sauvegardée (connecté
            automatiquement, même nom, même photo) sans rien refaire. */
