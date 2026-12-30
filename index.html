@@ -2641,6 +2641,10 @@
           footer_credits: "Crédits",
           footer_ads: "Publicité",
           footer_app: "Télécharger l'app",
+          apk_title: "L'application SWIFTT FLIX est là !",
+          apk_text: "Télécharge l'APK (394 Ko) et regarde tes séries en plein écran, directement depuis ton téléphone.",
+          apk_btn: "Télécharger l'APK",
+          apk_later: "Plus tard",
           footer_made: "Créé par Andy Swiftt LLC",
           info_help_t: "Centre d'aide",
           info_help_b: "<p><strong>Comment regarder une vidéo ?</strong></p><p>Touchez une carte du catalogue : la fiche s'ouvre, puis touchez « Regarder ». En gratuit, vous regardez les bandes-annonces et les extraits ; Premium débloque les films et séries complets, sans limite de durée.</p><p><strong>Le lecteur</strong></p><p>Avance et retour de 10 secondes, qualité automatique adaptée à votre connexion, sous-titres quand ils sont disponibles, plein écran — et la lecture reprend automatiquement là où vous l'aviez laissée.</p><p><strong>Ma Liste</strong></p><p>Touchez le bouton + sur une vidéo pour l'ajouter à votre liste, et retrouvez-la dans la rangée « Ma Liste » ou via l'onglet Ma Liste en bas de l'écran.</p><p><strong>Premium</strong></p><p>La page Premium détaille les formules (300 HTG par mois ou 750 HTG pour 3 mois), le paiement par MonCash / Binance ou par carte, et les avantages.</p><p><strong>Ajouter des vidéos au catalogue</strong></p><p>Ouvrez l'espace Admin, choisissez plusieurs fichiers vidéo d'un coup : ils sont publiés immédiatement pour tous les visiteurs.</p>",
@@ -2986,6 +2990,10 @@
           footer_credits: "Credits",
           footer_ads: "Advertising",
           footer_app: "Download the app",
+          apk_title: "The SWIFTT FLIX app is here!",
+          apk_text: "Download the APK (394 KB) and watch your series full screen, right from your phone.",
+          apk_btn: "Download the APK",
+          apk_later: "Later",
           footer_made: "Created by Andy Swiftt LLC",
           info_help_t: "Help center",
           info_help_b: "<p><strong>How do I watch a video?</strong></p><p>Tap a catalog card: the details open, then tap “Watch”. On the free plan you watch trailers and previews; Premium unlocks the full films and series, with no duration limit.</p><p><strong>The player</strong></p><p>Skip forward or back 10 seconds, automatic quality adapted to your connection, subtitles when available, full screen — and playback automatically resumes where you left off.</p><p><strong>My List</strong></p><p>Tap the + button on any video to add it to your list, and find it in the “My List” row or via the My List tab at the bottom of the screen.</p><p><strong>Premium</strong></p><p>The Premium page details the plans (300 HTG per month or 750 HTG for 3 months), payment by MonCash / Binance or card, and the benefits.</p><p><strong>Adding videos to the catalog</strong></p><p>Open the Admin area and pick several video files at once: they are published right away for every visitor.</p>",
@@ -5619,7 +5627,7 @@
         }
         function openNoel() { buildNoel(); openPage(noelOverlay); }
 
-        document.getElementById("footer-app").addEventListener("click", function () { openPremium(); });
+        document.getElementById("footer-app").addEventListener("click", function () { window.location.href = "https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/swiftt-flix.apk?download=swiftt-flix.apk"; });
 
         /* ----- Navigation du bas (mobile) ----- */
         function goHome() {
@@ -5808,5 +5816,82 @@
         };
       })();
     </script>
+  
+    <!-- ===== APK SWIFTT FLIX : annonce telechargement (Boss 2026-12-29) ===== -->
+    <style>
+      #apk-pop { position: fixed; left: 12px; right: 12px; bottom: 84px; z-index: 9990; max-width: 430px; margin: 0 auto;
+        background: linear-gradient(145deg, rgba(38,24,92,.88), rgba(10,8,38,.92));
+        border: 1px solid rgba(167,139,250,.55); border-radius: 20px; padding: 16px 16px 14px;
+        box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 24px rgba(124,58,237,.35);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff;
+        transform: translateY(24px); opacity: 0; pointer-events: none; transition: transform .45s ease, opacity .45s ease; }
+      #apk-pop.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+      #apk-pop .apk-row { display: flex; gap: 13px; align-items: center; }
+      #apk-pop img { width: 58px; height: 58px; border-radius: 14px; flex: 0 0 auto; }
+      #apk-pop h3 { margin: 0 22px 4px 0; font-size: 16.5px; line-height: 1.25; }
+      #apk-pop p { margin: 0; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.85); }
+      #apk-pop .apk-actions { display: flex; gap: 10px; margin-top: 13px; }
+      #apk-pop .apk-dl { flex: 1; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; color: #fff;
+        background: linear-gradient(90deg, #7c3aed, #db2777); border-radius: 13px; padding: 12px 10px;
+        box-shadow: 0 8px 22px rgba(219,39,119,.4); }
+      #apk-pop .apk-later { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff;
+        border-radius: 13px; padding: 12px 16px; font-size: 14px; cursor: pointer; }
+      #apk-pop .apk-x { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: rgba(255,255,255,.75);
+        font-size: 20px; line-height: 1; cursor: pointer; padding: 4px; }
+      @media (min-width: 720px) { #apk-pop { left: auto; right: 22px; bottom: 22px; margin: 0; } }
+    </style>
+    <div id="apk-pop" role="dialog" aria-label="SWIFTT FLIX APK" hidden>
+      <button class="apk-x" id="apk-x" type="button" aria-label="Fermer">&times;</button>
+      <div class="apk-row">
+        <img src="https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/logo-swiftt-flix-192.png" alt="" />
+        <div>
+          <h3 data-i18n="apk_title">L'application SWIFTT FLIX est là !</h3>
+          <p data-i18n="apk_text">Télécharge l'APK (394 Ko) et regarde tes séries en plein écran, directement depuis ton téléphone.</p>
+        </div>
+      </div>
+      <div class="apk-actions">
+        <a class="apk-dl" id="apk-dl" href="https://fgobqfoohdyxsnkywsqz.supabase.co/storage/v1/object/public/videos/branding/swiftt-flix.apk?download=swiftt-flix.apk" data-i18n="apk_btn">Télécharger l'APK</a>
+        <button class="apk-later" id="apk-later" type="button" data-i18n="apk_later">Plus tard</button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var ua = navigator.userAgent || "";
+        var inApp = /; wv\)/.test(ua) || /SWIFTTFLIX/i.test(ua);
+        var footerBtn = document.getElementById("footer-app");
+        if (inApp) { if (footerBtn) footerBtn.style.display = "none"; return; }
+        if (!/Android/i.test(ua)) return;
+        var KEY = "swiftt_apk_pop_dismissed";
+        try {
+          var until = parseInt(localStorage.getItem(KEY) || "0", 10);
+          if (until && Date.now() < until) return;
+        } catch (e) {}
+        var pop = document.getElementById("apk-pop");
+        function dismiss(days) {
+          pop.classList.remove("show");
+          setTimeout(function () { pop.hidden = true; }, 480);
+          try { localStorage.setItem(KEY, String(Date.now() + days * 86400000)); } catch (e) {}
+        }
+        document.getElementById("apk-x").addEventListener("click", function () { dismiss(3); });
+        document.getElementById("apk-later").addEventListener("click", function () { dismiss(3); });
+        document.getElementById("apk-dl").addEventListener("click", function () { dismiss(30); });
+        function busy() {
+          if (document.fullscreenElement) return true;
+          var vids = document.querySelectorAll("video");
+          for (var i = 0; i < vids.length; i++) { if (!vids[i].paused && !vids[i].ended && vids[i].readyState > 2) return true; }
+          return false;
+        }
+        var tries = 0;
+        function maybeShow() {
+          tries++;
+          if (busy() && tries < 20) { setTimeout(maybeShow, 5000); return; }
+          if (busy()) return;
+          pop.hidden = false;
+          requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add("show"); }); });
+        }
+        setTimeout(maybeShow, 3500);
+      })();
+    </script>
+
   </body>
 </html>
