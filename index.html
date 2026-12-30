@@ -2497,6 +2497,34 @@
         if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
         return h;
       }
+      /* Jeton admin : l'access_token Google expire (~1 h). On garde le refresh_token
+         pour renouveler sans redemander la connexion à chaque visite Admin. */
+      function authTokenValid() {
+        if (!AUTH_TOKEN) return false;
+        try {
+          var p = JSON.parse(atob(AUTH_TOKEN.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+          return !p.exp || (p.exp * 1000) > Date.now() + 60000;
+        } catch (e) { return false; }
+      }
+      function ensureAdminToken() {
+        if (authTokenValid()) return Promise.resolve(true);
+        var rt = "";
+        try { rt = localStorage.getItem("flix-refresh-token") || ""; } catch (e) {}
+        if (!rt) return Promise.resolve(false);
+        return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+          method: "POST",
+          headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ refresh_token: rt })
+        }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (!d || !d.access_token) return false;
+          AUTH_TOKEN = d.access_token;
+          try {
+            sessionStorage.setItem("flix-auth-token", AUTH_TOKEN);
+            if (d.refresh_token) localStorage.setItem("flix-refresh-token", d.refresh_token);
+          } catch (e) {}
+          return true;
+        }).catch(function () { return false; });
+      }
       function supaHeaders(extra) {
         var h = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY };
         if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
@@ -3300,7 +3328,7 @@
         admin_tab_messages: "Messages",
         adm_help_sub: "Messages des visiteurs depuis le Centre d'aide. Touchez une conversation pour répondre.",
         adm_help_reply_ph: "Votre réponse…", adm_help_reply_btn: "Répondre", adm_help_resolve: "Marquer résolu",
-        adm_help_unread: "À répondre", adm_help_done: "Résolu", adm_help_empty: "Aucun message pour le moment.",
+        adm_help_unread: "À répondre", adm_help_done: "Résolu", adm_help_empty: "Aucun message pour le moment.", adm_help_reconnect: "Session Google expirée : déconnectez-vous puis reconnectez-vous avec Google (compte propriétaire) pour voir les messages.",
         adm_help_not_ready: "La table des messages n'existe pas encore : exécutez le fichier help-messages-sql.sql dans Supabase (SQL Editor), puis revenez ici.",
         adm_help_load_fail: "Impossible de charger les messages. Vérifiez votre connexion Google propriétaire, puis actualisez.",
         adm_help_reply_ok: "Réponse envoyée.", adm_help_resolved_ok: "Conversation marquée résolue.",
@@ -3337,7 +3365,7 @@
         admin_tab_messages: "Messages",
         adm_help_sub: "Visitor messages from the Help center. Tap a conversation to reply.",
         adm_help_reply_ph: "Your reply…", adm_help_reply_btn: "Reply", adm_help_resolve: "Mark resolved",
-        adm_help_unread: "To reply", adm_help_done: "Resolved", adm_help_empty: "No messages yet.",
+        adm_help_unread: "To reply", adm_help_done: "Resolved", adm_help_empty: "No messages yet.", adm_help_reconnect: "Google session expired: sign out and sign back in with Google (owner account) to see the messages.",
         adm_help_not_ready: "The messages table does not exist yet: run the help-messages-sql.sql file in Supabase (SQL Editor), then come back here.",
         adm_help_load_fail: "Could not load messages. Check your owner Google sign-in, then refresh.",
         adm_help_reply_ok: "Reply sent.", adm_help_resolved_ok: "Conversation marked resolved.",
@@ -3374,7 +3402,7 @@
         admin_tab_messages: "Mesaj",
         adm_help_sub: "Mesaj vizitè yo depi Sant èd la. Tape yon konvèsasyon pou reponn.",
         adm_help_reply_ph: "Repons ou…", adm_help_reply_btn: "Reponn", adm_help_resolve: "Make rezoud",
-        adm_help_unread: "Pou reponn", adm_help_done: "Rezoud", adm_help_empty: "Pa gen mesaj pou kounya.",
+        adm_help_unread: "Pou reponn", adm_help_done: "Rezoud", adm_help_empty: "Pa gen mesaj pou kounya.", adm_help_reconnect: "Sesyon Google la ekspire : dekonekte epi rekonekte ak Google (kont pwopriyetè a) pou w wè mesaj yo.",
         adm_help_not_ready: "Tab mesaj yo poko egziste : egzekite fichye help-messages-sql.sql la nan Supabase (SQL Editor), apre retounen isit la.",
         adm_help_load_fail: "Nou pa ka chaje mesaj yo. Verifye koneksyon Google pwopriyetè w la, apre aktyalize.",
         adm_help_reply_ok: "Repons la voye.", adm_help_resolved_ok: "Konvèsasyon an make rezoud.",
@@ -5723,7 +5751,11 @@
           var token = params.get("access_token");
           if (!token) return;
           AUTH_TOKEN = token;
-          try { sessionStorage.setItem("flix-auth-token", token); } catch (e) {}
+          try {
+            sessionStorage.setItem("flix-auth-token", token);
+            var rtok = params.get("refresh_token");
+            if (rtok) localStorage.setItem("flix-refresh-token", rtok);
+          } catch (e) {}
           fetch(SUPABASE_URL + "/auth/v1/user", { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + token } })
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (u) {
@@ -6418,6 +6450,7 @@
         function renderAdminHelp() {
           var list = document.getElementById("adm-help-list");
           if (!list) return;
+          ensureAdminToken().then(function (hasToken) {
           fetch(SUPABASE_URL + "/rest/v1/help_messages?select=id,conversation_id,sender,name,email,message,resolved,created_at&order=created_at.desc&limit=500", {
             headers: supaAdminHeaders()
           }).then(function (r) {
@@ -6437,7 +6470,7 @@
                        last: last, resolved: msgs.some(function (m) { return m.resolved; }) && last.sender === "admin" };
             });
             list.innerHTML = "";
-            if (!admHelpConvs.length) { admHelpStatus(t("adm_help_empty")); }
+            if (!admHelpConvs.length) { admHelpStatus(hasToken ? t("adm_help_empty") : t("adm_help_reconnect"), hasToken ? "" : "err"); }
             else admHelpStatus("");
             admHelpConvs.forEach(function (conv) {
               var b = document.createElement("button");
@@ -6458,8 +6491,11 @@
             if (admHelpCurrent) admHelpOpenThread(admHelpCurrent, true);
           }).catch(function (err) {
             list.innerHTML = "";
-            admHelpStatus(String(err && err.message).indexOf("404") !== -1 || String(err && err.message).indexOf("400") !== -1
-              ? t("adm_help_not_ready") : t("adm_help_load_fail"), "err");
+            var m = String(err && err.message);
+            admHelpStatus(m.indexOf("404") !== -1 || m.indexOf("400") !== -1
+              ? t("adm_help_not_ready")
+              : (m.indexOf("401") !== -1 || m.indexOf("403") !== -1 || !hasToken ? t("adm_help_reconnect") : t("adm_help_load_fail")), "err");
+          });
           });
         }
         function admHelpOpenThread(cid, keepStatus) {
@@ -6496,6 +6532,7 @@
             var message = ta.value.trim();
             if (!admHelpCurrent || message.length < 1 || message.length > 1200) return;
             var btn = this; btn.disabled = true;
+            ensureAdminToken().then(function () {
             fetch(SUPABASE_URL + "/rest/v1/help_messages", {
               method: "POST",
               headers: supaAdminHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
@@ -6509,6 +6546,7 @@
             }).catch(function () {
               btn.disabled = false;
               admHelpStatus(t("adm_help_reply_fail"), "err");
+            });
             });
           });
           document.getElementById("adm-help-resolve").addEventListener("click", function () {
