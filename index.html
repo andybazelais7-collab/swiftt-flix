@@ -2539,7 +2539,17 @@
         return h;
       }
       function publicVideoUrl(filePath) {
+        if (!filePath) return "";
+        /* URL absolue (Cloudflare R2) : utilisée telle quelle. */
+        if (/^https?:\/\//i.test(filePath)) return filePath;
         return SUPABASE_URL + "/storage/v1/object/public/videos/" + encodeURI(filePath);
+      }
+      function posterUrl(filePath) {
+        if (!filePath) return "";
+        if (/^https?:\/\//i.test(filePath)) {
+          return filePath.replace("/videos/", "/posters/").replace(/\.(mp4|mov|webm|m4v)$/i, ".jpg");
+        }
+        return publicVideoUrl(filePath.replace(/\.(mp4|mov|webm|m4v)$/i, ".jpg"));
       }
       function formatDuration(sec) {
         var n = parseInt(sec, 10);
@@ -2552,12 +2562,12 @@
          première image de la vidéo, jamais une image cassée. */
       document.addEventListener("error", function (e) {
         var img = e.target;
-        if (!img || img.tagName !== "IMG" || !img.src || img.src.indexOf("/storage/v1/object/public/videos/") === -1) return;
+        if (!img || img.tagName !== "IMG" || !img.src || (img.src.indexOf("/storage/v1/object/public/videos/") === -1 && img.src.indexOf(".r2.dev/") === -1)) return;
         if (!/\.jpg(\?|$)/i.test(img.src)) return;
         var vid = document.createElement("video");
         vid.className = img.className || "";
         if (img.parentNode && img.parentNode.id === "detail-hero") vid.className = "detail-video";
-        vid.src = img.src.replace(/\.jpg(\?.*)?$/i, ".mp4") + "#t=0.5";
+        vid.src = img.src.replace("/posters/", "/videos/").replace(/\.jpg(\?.*)?$/i, ".mp4") + "#t=0.5";
         vid.muted = true; vid.setAttribute("playsinline", ""); vid.preload = "metadata";
         vid.setAttribute("aria-hidden", "true");
         if (img.getAttribute("style")) vid.setAttribute("style", img.getAttribute("style"));
@@ -2572,7 +2582,7 @@
           duration: formatDuration(r.duration_seconds),
           duration_seconds: r.duration_seconds,
           description: r.description || "",
-          poster: r.file_path ? publicVideoUrl(r.file_path.replace(/\.(mp4|mov|webm|m4v)$/i, ".jpg")) : "",
+          poster: posterUrl(r.file_path),
           type: "file",
           source: publicVideoUrl(r.file_path),
           file_path: r.file_path,
