@@ -43,16 +43,34 @@
          l'expérience TikTok du lecteur.
          ================================================================ */
       window.SWIFTT_ADS = {
-        enabled: true,             // Adsterra actif (Native rows + Banner 320x50 playerOverlay)
+        enabled: true,             // Adsterra actif (Native rows + Banner 320x50 playerOverlay + Banner 300x250 hero + Banner 468x60 footer)
         network: "adsterra",       // réseau actif
         prerollSkipSeconds: 5,     // bouton Passer après X secondes
         prerollEveryMinutes: 10,   // pré-roll au maximum toutes les X minutes / visiteur
         overlayDelaySeconds: 8,    // bannière lecteur après X secondes de lecture
         slots: {
-          hero: ``,          // bannière sous le hero (accueil)
+          hero: `<script>
+  atOptions = {
+    'key' : '385f85ba640fa8108618b21f7c4a4b5a',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+<\/script>
+<script data-cfasync="false" src="https://czernik.org/22/385f85ba640fa8108618b21f7c4a4b5a"><\/script>`, // Adsterra Banner 300x250 sous le hero (injecté en iframe isolée : son atOptions ne touche pas celui du lecteur)
           rows: `<script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/e4a982671fecd42005814cf4416a7fdd"><\/script>
 <div id="container-e4a982671fecd42005814cf4416a7fdd"></div>`, // Adsterra Native Banner (un seul container id : ne pas dupliquer)
-          footer: ``,        // bannière bas de page
+          footer: `<script>
+  atOptions = {
+    'key' : 'feac18bd5d78aef60b2379c8d4ee6f70',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+<\/script>
+<script data-cfasync="false" src="https://czernik.org/22/feac18bd5d78aef60b2379c8d4ee6f70"><\/script>`, // Adsterra Banner 468x60 bas de page, ID 33242933 (injecté en iframe isolée : son atOptions ne touche pas celui du lecteur)
           playerOverlay: `<script>
   atOptions = {
     'key' : '63c56de28ad4aca51c0825fb6e2e78a6',
@@ -6929,10 +6947,36 @@
           document.querySelectorAll("[data-ad-slot]").forEach(function (box) {
             var name = box.getAttribute("data-ad-slot");
             if (!has(name)) { box.hidden = true; box.querySelector(".ad-body").innerHTML = ""; return; }
-            if (box.hidden) { inject(box.querySelector(".ad-body"), slots[name]); box.hidden = false; }
+            if (box.hidden) { inject(box.querySelector(".ad-body"), slots[name], name); box.hidden = false; }
           });
         }
-        function inject(el, html) {
+        function inject(el, html, name) {
+          /* Bannières hero 300x250 / footer 468x60 : iframe isolée pour
+             que leur atOptions global ne remplace pas celui du lecteur
+             (320x50), et mise à l'échelle pour tenir sur le téléphone. */
+          if (name === "footer" || name === "hero") {
+            var W = name === "hero" ? 300 : 468;
+            var H = name === "hero" ? 250 : 60;
+            el.innerHTML = "";
+            var wrap = document.createElement("div");
+            wrap.style.cssText = "position:relative;width:100%;overflow:hidden";
+            var frame = document.createElement("iframe");
+            frame.setAttribute("scrolling", "no");
+            frame.setAttribute("title", "Publicité");
+            frame.style.cssText = "width:" + W + "px;height:" + H + "px;border:0;display:block;position:absolute;left:50%;top:0;transform-origin:top center";
+            frame.srcdoc = "<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;overflow:hidden;text-align:center;background:transparent}</style></head><body>" + html + "</body></html>";
+            wrap.appendChild(frame);
+            el.appendChild(wrap);
+            function fit() {
+              var avail = el.clientWidth || W;
+              var scale = Math.min(1, avail / W);
+              frame.style.transform = "translateX(-50%) scale(" + scale + ")";
+              wrap.style.height = Math.ceil(H * scale) + "px";
+            }
+            fit();
+            window.addEventListener("resize", fit);
+            return;
+          }
           el.innerHTML = html;
           /* Ré-exécuter les <script> collés par le réseau pub. */
           el.querySelectorAll("script").forEach(function (old) {
